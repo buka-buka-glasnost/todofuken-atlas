@@ -247,6 +247,12 @@ button, select, input { font: inherit; color: inherit; }
 .search-list { position: absolute; z-index: 8; top: calc(100% + 6px); left: 0; width: max(100%, 320px); max-width: calc(100vw - 32px); max-height: min(380px, 60vh); overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 6px; list-style: none; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: var(--shadow-float); }
 .search-list [role="option"] { display: grid; grid-template-columns: 12px minmax(0, 1fr); align-items: center; gap: 1px 10px; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
 .search-list [role="option"][aria-selected="true"] { background: var(--ai-soft); }
+/* the list drops in (fade, 4px slide) and leaves faster than it came; composite-only, so it never fights the map's flight */
+.search-list { transition: opacity 140ms var(--ease-out), translate 180ms var(--ease-out), display 140ms allow-discrete; }
+.search-list[hidden] { display: none; opacity: 0; translate: 0 -4px; transition-duration: 90ms; }
+@starting-style { .search-list:not([hidden]) { opacity: 0; translate: 0 -4px; } }
+/* touch has no hover: a tapped result darkens at once, before the map moves */
+@media (pointer: coarse) { .search-list [role="option"]:active { background: var(--ai-soft); } }
 .search-list .sr-nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; }
 .search-list .sr-nm [lang="ja"] { margin-left: 6px; font-weight: 400; color: var(--muted); }
 .search-list .sr-sub { grid-column: 2; font-size: 12px; color: var(--muted); }
@@ -492,6 +498,7 @@ h2 { font-family: var(--f-display); font-size: 24px; font-weight: 800; margin: 0
   .modes-ink { transition: none; }
   .hanko { animation: fade 200ms ease 150ms backwards; }   /* no stamp, but the moment still arrives */
   .tab-ink.slide { transition: none; }
+  .search-list, .search-list[hidden] { translate: none; transition-property: opacity, display; }   /* the results still fade, without sliding */
 }
 @keyframes fade { from { opacity: 0; } }
 </style>
@@ -2554,7 +2561,10 @@ function frameSelection(id, force, at) {             // at: a place to centre on
   w = Math.min(Math.max(w, BASE.w / 16), BASE.w);
   const h = w * BASE.h / BASE.w, k = fitW / w;
   const cx = (at ? at[0] : b[0] + b[2] / 2) + (card + drawer) / 2 / k, cy = at ? at[1] : b[1] + b[3] / 2;   // shift west so the card (and drawer) fit east
-  animateTo({ x: cx - w / 2, y: cy - h / 2, w });
+  // a long jump (a search from Sapporo to Naha, a 10× zoom) gets a little longer, so it reads as a flight, not a cut
+  const from = animTarget || view, wide = Math.max(from.w, w);
+  const far = Math.log2(1 + Math.hypot(cx - (from.x + from.w / 2), cy - (from.y + from.w * BASE.h / BASE.w / 2)) / wide) + Math.abs(Math.log2(w / from.w)) / 2;
+  animateTo({ x: cx - w / 2, y: cy - h / 2, w }, Math.min(380 + 140 * far, 700));
 }
 const TABS = [['overview', 'Overview'], ['history', 'History'], ['sights', 'Sights'], ['food', 'Food'], ['omiyage', 'Omiyage']];
 
@@ -2598,9 +2608,10 @@ const SEARCH = [];
     const ja = p.capJa.replace(/[（(].*$/, ''), ctx = [...prefKeys[p.id], ...words(p.region)];   // "nagano castle": a landmark can be narrowed by its prefecture
     add({ kind: 'capital', id: PLACES.find(q => q.pref === p.id && q.kind === 'capital')?.id, pref: p, name: p.cap, ja: p.capJa, sub: `Capital of ${p.en}`,
       keys: [norm(p.cap), norm(ja), norm(ja.replace(/[市区]$/, '')), ...words(p.cap)], words: [...words(p.cap), 'capital'], ctx });
-    p.sights.forEach(([nm], i) => {
+    p.sights.forEach(([nm, note], i) => {
       const pl = placeById[`${p.id}-${i}`];
-      add({ kind: 'sight', id: pl ? pl.id : null, pref: p, name: nm, ja: pl?.ja || '', sub: `Landmark · ${p.en}`, keys: [norm(nm), ...(pl?.ja ? [norm(pl.ja)] : [])], words: [...words(nm), ...kinds(words(nm))], ctx });
+      add({ kind: 'sight', id: pl ? pl.id : null, pref: p, name: nm, ja: pl?.ja || '', sub: `Landmark · ${p.en}`, keys: [norm(nm), ...(pl?.ja ? [norm(pl.ja)] : [])], words: [...words(nm), ...kinds(words(nm))], ctx,
+        note, noteWords: words(note) });   // the short note knows other names and what is there: "Miyajima", "deer", "snow monkeys"
     });
   });
 }
@@ -2627,6 +2638,8 @@ function searchFor(text) {
       }
       if (all) s = own ? 3 : 4;
     }
+    // last of all: words in a landmark's note, shown as its second line so it is clear why it came up
+    if (s > 4 && e.noteWords && qWords.every(w => w.length > 2 && e.noteWords.some(x => x.startsWith(w)))) { hits.push([5, { ...e, sub: `${e.note} · ${e.pref.en}` }]); continue; }
     if (s < 9) hits.push([s, e]);
   }
   hits.sort((a, b) => a[0] - b[0] || KIND_ORDER[a[1].kind] - KIND_ORDER[b[1].kind] || a[1].name.length - b[1].name.length);
@@ -2665,7 +2678,7 @@ function chooseResult(e) {
     chip.focus({ preventScroll: true }); return;
   }
   if (e.kind === 'pref') { selectPref(e.id, { zoom: true }); $('#co-more')?.focus({ preventScroll: true }); return; }
-  if (e.id) { openPlace(e.id, true); frameSelection(e.pref.id, true, placeById[e.id].xy); return; }
+  if (e.id) { openPlace(e.id, true); stopAnim(); frameSelection(e.pref.id, true, placeById[e.id].xy); return; }   // one flight, from where the map is now
   // a landmark with no marker (Ogasawara is beyond the map): its prefecture, open at Sights
   tab = 'sights'; store.set('tab', tab); selectPref(e.pref.id, { zoom: true }); setDrawer(true, true);
 }
@@ -2764,7 +2777,7 @@ function renderCallout() {
   } else {
     callout.setAttribute('aria-label', 'Getting started');
     callout.innerHTML = `<div class="co-head"><h2 class="co-name" style="margin:0">Pick a prefecture</h2><div class="co-top">${CLOSE}</div></div>
-      <p class="co-hint">Tap any prefecture on the map, choose a region above, or find one in the list.</p>`;
+      <p class="co-hint">Tap any prefecture on the map, choose a region above, or search for a prefecture or place.</p>`;
   }
   $('#co-close').onclick = () => cardView === 'place' ? closePlace(true) : clearSelection(true);   // a place card closes back to its prefecture
   restore();
