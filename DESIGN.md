@@ -2,46 +2,46 @@
 name: Todōfuken Atlas
 description: A bilingual atlas of Japan's 47 prefectures, where the map is the page and the chosen place speaks from where it lies.
 colors:
-  ai-indigo: "#284a8b"
-  ai-soft: "#e3e9f4"
+  ai-indigo: "#223f6b"
+  ai-soft: "#dce2ea"
   ai-ink: "#ffffff"
-  shu-vermilion: "#cc4a2c"
-  washi-ground: "#e8edf0"
-  paper-surface: "#fbfcfc"
-  sea: "#d3dfe7"
-  graticule: "#b9c9d5"
-  quiz-land: "#f8f7f2"
-  border-edge: "#75828e"
-  region-separator: "#6c7884"
-  sumi-ink: "#1b2230"
-  muted-ink: "#5a6474"
-  rule: "#d2dae0"
-  label-halo: "#fbfcfc"
-  ok: "#26754a"
-  bad: "#b5372a"
-  ok-fill: "#a5d6b5"
-  late-fill: "#f0d48e"
-  bad-fill: "#dc7a68"
-  region-hokkaido: "#9dd1c5"
-  region-tohoku: "#c8db8b"
-  region-kanto: "#f2cd74"
-  region-chubu: "#c0b4eb"
-  region-kansai: "#f3b6c6"
-  region-chugoku: "#f4b582"
-  region-shikoku: "#9dd3a5"
-  region-kyushu: "#eca394"
-  dark-ground: "#0b1118"
-  dark-surface: "#121a24"
-  dark-sea: "#0f1824"
-  dark-graticule: "#1d2b3b"
-  dark-land: "#283345"
-  dark-edge: "#7a8ca6"
-  dark-ink: "#e6ebf1"
-  dark-muted: "#9aa6b5"
-  dark-rule: "#243142"
-  dark-ai: "#8fb1f0"
-  dark-ai-soft: "#1b2a44"
-  dark-shu: "#ff7b5a"
+  shu-vermilion: "#c23b22"
+  washi-ground: "#ebe4d4"
+  paper-surface: "#f8f4ea"
+  sea: "#cad8d5"
+  graticule: "#a9bcb8"
+  quiz-land: "#f4efe2"
+  border-edge: "#7c7364"
+  region-separator: "#6e6455"
+  sumi-ink: "#2a251f"
+  muted-ink: "#675e51"
+  rule: "#d9cfbc"
+  label-halo: "#f8f4ea"
+  ok: "#3d6b35"
+  bad: "#a8322a"
+  ok-fill: "#b8cf9c"
+  late-fill: "#e6cd86"
+  bad-fill: "#d88a75"
+  region-hokkaido: "#9cc4bf"
+  region-tohoku: "#c0c788"
+  region-kanto: "#e3c27b"
+  region-chubu: "#bcb0d2"
+  region-kansai: "#e8b4ae"
+  region-chugoku: "#e8b68b"
+  region-shikoku: "#a9c8a2"
+  region-kyushu: "#dc9c88"
+  dark-ground: "#13100d"
+  dark-surface: "#1c1814"
+  dark-sea: "#121a1e"
+  dark-graticule: "#24323a"
+  dark-land: "#2e2823"
+  dark-edge: "#8e8370"
+  dark-ink: "#ece3d2"
+  dark-muted: "#a99d89"
+  dark-rule: "#322b24"
+  dark-ai: "#a7bbdf"
+  dark-ai-soft: "#252a36"
+  dark-shu: "#e5603f"
 typography:
   display:
     fontFamily: "Shippori Mincho B1, Hiragino Mincho ProN, Yu Mincho, Noto Serif JP, serif"
@@ -93,12 +93,10 @@ typography:
     fontWeight: 500
     lineHeight: 1.4
 rounded:
-  swatch: "4px"
-  xs: "6px"
-  sm: "8px"
-  md: "10px"
-  lg: "12px"
-  sheet: "16px"
+  swatch: "2px"
+  sm: "4px"
+  lg: "6px"
+  sheet: "8px"
   pill: "999px"
 spacing:
   xs: "6px"
@@ -129,12 +127,12 @@ components:
   mode-toggle:
     backgroundColor: "{colors.paper-surface}"
     textColor: "{colors.sumi-ink}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.lg}"
     padding: "6px 18px"
   mode-toggle-active:
     backgroundColor: "{colors.ai-indigo}"
     textColor: "{colors.ai-ink}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.sm}"
   tool-toggle:
     backgroundColor: "{colors.paper-surface}"
     textColor: "{colors.sumi-ink}"
@@ -147,7 +145,7 @@ components:
   region-chip:
     backgroundColor: "{colors.paper-surface}"
     textColor: "{colors.sumi-ink}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.sm}"
     padding: "3px 10px 3px 7px"
   region-chip-active:
     backgroundColor: "{colors.ai-soft}"
@@ -168,7 +166,7 @@ components:
     rounded: "{rounded.lg}"
   answer-choice:
     backgroundColor: "{colors.paper-surface}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.lg}"
     padding: "10px 12px"
   answer-choice-right:
     backgroundColor: "{colors.ok-fill}"
@@ -180,7 +178,7 @@ components:
     padding: "10px 12px"
   seal:
     textColor: "{colors.shu-vermilion}"
-    rounded: "{rounded.xs}"
+    rounded: "{rounded.sm}"
     padding: "6px 7px 4px"
   hanko:
     textColor: "{colors.shu-vermilion}"
@@ -189,7 +187,7 @@ components:
   map-tooltip:
     backgroundColor: "{colors.sumi-ink}"
     textColor: "{colors.paper-surface}"
-    rounded: "{rounded.xs}"
+    rounded: "{rounded.sm}"
     padding: "4px 10px"
 ---
 
@@ -197,11 +195,11 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Survey Sheet and Its Seal"**
+**Creative North Star: "The Woodblock Survey Sheet and Its Seal"**
 
-The page is a survey sheet of Japan laid on cool washi-grey paper. The map is not an illustration beside the content; it is the stage, framed edge to edge in a pale sea with a fine graticule, and everything else either sits on a thin paper strip above it (tools, regions) or speaks from inside it (the callout card, tied to its prefecture by an ink leader line). Reading in depth happens one step away, in a drawer that slides over the map's right edge rather than claiming a permanent column.
+The page is a survey sheet of Japan printed on unbleached washi, in the manner of an Edo or Meiji woodblock map: warm sumi ink, mineral-pigment colours, a sea drawn in 青海波 seigaiha waves and a double neat line round the sheet. It looks to classic Japanese print and craft, not to the glossy, gradient-heavy "modern Japan" of early-2000s web design. The map is not an illustration beside the content; it is the stage, framed edge to edge in a pale wave-patterned sea with a fine graticule, and everything else either sits on a thin paper strip above it (tools, regions) or speaks from inside it (the callout card, tied to its prefecture by an ink leader line). Reading in depth happens one step away, in a drawer that slides over the map's right edge rather than claiming a permanent column.
 
-Colour is quiet and assigned by meaning. Indigo 藍 is the hand of the interface: controls, pressed states, focus, progress. Vermilion 朱 is the seal: it marks the one chosen place, the active reading tab, the prefecture code seal and the perfect-score hanko, and nothing else. Region pastels carry geography on the Explore map; on the Quiz map the land goes neutral so the learner's own marks (found, late, missed) carry the colour. Japanese is set as content, in a heavy Mincho, at the largest size on the screen.
+Colour is quiet and assigned by meaning. Indigo 藍 is the hand of the interface: controls, pressed states, focus, progress. Vermilion 朱 is the seal: it marks the one chosen place, the active reading tab, the prefecture code seal and the perfect-score hanko, and nothing else. Region pigments carry geography on the Explore map; on the Quiz map the land goes neutral so the learner's own marks (found, late, missed) carry the colour. Japanese is set as content, in a heavy Mincho, at the largest size on the screen.
 
 The density is a field atlas's: compact controls, tabular figures, small sentence-case labels over large bold numbers, hairline rules between groups. Depth comes from paper on paper with thin borders; only floating things (the callout and the drawer) cast a soft ambient shadow.
 
@@ -210,38 +208,39 @@ The density is a field atlas's: compact controls, tabular figures, small sentenc
 - Two inks only: indigo for controls, vermilion for selection and seals.
 - Kanji in Shippori Mincho B1 is the biggest type on any screen; UI is Zen Kaku Gothic New.
 - Hairline borders and tonal paper, not shadows, separate surfaces.
-- Light and dark themes are full token sets, switched by the system setting (`prefers-color-scheme`).
+- Light and dark themes are full token sets, switched by the system setting (`prefers-color-scheme`): washi and sumi by day, 漆 urushi lacquer by night (lacquer-black ground, ivory ink, pigments deepened as if under lacquer).
+- Nearly square paper corners (6px frames and cards, 4px controls); no pills.
 
 ## Colors
 
-A cool, desaturated paper-and-sea palette, with one indigo and one vermilion doing all the pointing, and eight soft region pastels for geography.
+A warm washi-and-sumi palette with a pale indigo-green sea, one indigo and one vermilion doing all the pointing, and eight mineral pigments (岩絵具) for geography.
 
 ### Primary
-- **Ai Indigo 藍** (`ai-indigo`): the interface's hand. Primary buttons, the sliding mode thumb, pressed tool and region toggles (as text on `ai-soft`), quiz progress fill, checked quiz-type cards, links, the keyboard focus outline and the map focus ring. Dark theme lifts it to a pale periwinkle (#8fb1f0) with dark ink on top (#0b1118).
-- **Ai Soft** (`ai-soft`): the tint behind pressed segments, active region chips and the selected quiz type. Dark: #1b2a44.
+- **Ai Indigo 藍** (`ai-indigo`): the interface's hand. Primary buttons, the sliding mode thumb, pressed tool and region toggles (as text on `ai-soft`), quiz progress fill, checked quiz-type cards, links, the keyboard focus outline and the map focus ring. Dark theme lifts it to a pale 縹 hanada blue (#a7bbdf) with lacquer-black ink on top (#13100d).
+- **Ai Soft** (`ai-soft`): the tint behind pressed segments, active region chips and the selected quiz type. Dark: #252a36.
 
 ### Secondary
-- **Shu Vermilion 朱** (`shu-vermilion`): the seal colour. The selected prefecture's fill on the Explore map for the moment before its flag fades in, and the quiz target, the underline of the active reading tab, the prefecture-code seal border and the 全問正解 hanko. Selected shapes take a stroke mixed 55% vermilion with ink. Dark: #ff7b5a.
+- **Shu Vermilion 朱** (`shu-vermilion`): the seal colour. The selected prefecture's fill on the Explore map for the moment before its flag fades in, and the quiz target, the underline of the active reading tab, the prefecture-code seal border and the 全問正解 hanko. Selected shapes take a stroke mixed 55% vermilion with ink. Dark: #e5603f.
 
-### Tertiary (region pastels)
-- **Region pastels** (`region-hokkaido` mint, `region-tohoku` pea, `region-kanto` mustard, `region-chubu` lavender, `region-kansai` sakura, `region-chugoku` apricot, `region-shikoku` leaf, `region-kyushu` coral): fill the Explore map by region and appear as 12px swatches in region chips, the callout's region line and the reading drawer. Two of them double as the youth and elderly segments of the age bar. Dark theme uses deeper, mid-value versions (for example Kantō #b8923a, Chūbu #7568b5).
+### Tertiary (region pigments)
+- **Region pigments** (`region-hokkaido` 白群 byakugun, `region-tohoku` 萌黄 moegi, `region-kanto` 黄土 ōdo, `region-chubu` 藤 fuji, `region-kansai` 薄紅 usubeni, `region-chugoku` 洗柿 araigaki, `region-shikoku` 青磁 seiji, `region-kyushu` 珊瑚 sango): softened traditional colour names, as on a hand-coloured print. They fill the Explore map by region and appear as 12px swatches in region chips, the callout's region line and the reading drawer. Two of them double as the youth and elderly segments of the age bar. Dark theme uses deeper, mid-value versions (for example Kantō #a0803a, Chūbu #6b6392).
 
 ### Neutral
-- **Washi Ground** (`washi-ground`): the page behind everything. Dark: #0b1118.
-- **Paper Surface** (`paper-surface`): every card, strip, drawer and control face. Dark: #121a24.
-- **Sea** (`sea`): the map frame's background and the Okinawa inset. Dark: #0f1824.
-- **Graticule** (`graticule`): the 0.8px latitude/longitude lines. Dark: #1d2b3b.
-- **Quiz Land** (`quiz-land`): neutral land on the Quiz map. Dark: #283345.
-- **Border Edge** (`border-edge`): prefecture borders on neutral land (3:1 against it), the dashed inset frame, hover borders on controls, the type-in field's 1.5px stroke. Dark: #7a8ca6.
-- **Region Separator** (`region-separator`): prefecture borders on the coloured Explore map. Dark: #0b1118, so borders read as cuts into the ground.
-- **Sumi Ink** (`sumi-ink`): text, the leader line and dot outline, the quiz target ring, the scale bar, the tooltip ground. Dark: #e6ebf1.
-- **Muted Ink** (`muted-ink`): kana readings, secondary lines, labels, captions. Dark: #9aa6b5.
-- **Rule** (`rule`): every hairline: card borders, dividers between fact groups, segment separators, the progress track. Dark: #243142.
+- **Washi Ground** (`washi-ground`): 生成 kinari, the page behind everything. Dark: #13100d, urushi black.
+- **Paper Surface** (`paper-surface`): every card, strip, drawer and control face. Dark: #1c1814.
+- **Sea** (`sea`) and **Waves** (`--waves`): the map frame's background is the sea colour under a 青海波 seigaiha pattern (a 48 × 24 SVG tile drawn at 40 × 20px, its rings one step darker than the sea; in dark one step lighter). The waves belong to the frame, not the map, so they stay still while the map pans and cost nothing per frame. The Okinawa inset is plain sea, a cartouche on the waves. Dark: #121a1e.
+- **Graticule** (`graticule`): the 0.8px latitude/longitude lines. Dark: #24323a.
+- **Quiz Land** (`quiz-land`): neutral land on the Quiz map. Dark: #2e2823.
+- **Border Edge** (`border-edge`): prefecture borders on neutral land (3:1 against it), the inset frame, hover borders on controls, the type-in field's 1.5px stroke. Dark: #8e8370.
+- **Region Separator** (`region-separator`): prefecture borders on the coloured Explore map. Dark: #13100d, so borders read as cuts into the lacquer.
+- **Sumi Ink** (`sumi-ink`): text, the leader line and dot outline, the quiz target ring, the scale bar, the tooltip ground. Dark: #ece3d2.
+- **Muted Ink** (`muted-ink`): kana readings, secondary lines, labels, captions. Dark: #a99d89.
+- **Rule** (`rule`): every hairline: card borders, dividers between fact groups, segment separators, the progress track. Dark: #322b24.
 - **Label Halo** (`label-halo`): the paint-order stroke behind map names. Tracks the surface in each theme.
 
 ### Feedback
-- **OK / Bad** (`ok`, `bad`): answer feedback text, the population change arrows, the arm-to-confirm button. Dark: #62cc90 / #ff7567.
-- **Fills** (`ok-fill`, `late-fill`, `bad-fill`): found, found-late and missed prefectures on the Quiz map, and the right/wrong answer cards. Missed prefectures are hatched: `bad` lines over `bad-fill` at 45°, so a miss reads without relying on hue. Dark: #2d6946 / #76622a / #b04e43.
+- **OK / Bad** (`ok`, `bad`): answer feedback text, the population change arrows, the arm-to-confirm button. Dark: #86c08a / #f07a64.
+- **Fills** (`ok-fill`, `late-fill`, `bad-fill`): found, found-late and missed prefectures on the Quiz map, and the right/wrong answer cards. Missed prefectures are hatched: `bad` lines over `bad-fill` at 45°, so a miss reads without relying on hue. Dark: #3b6340 / #7a6530 / #9c4a3c.
 
 ### Named Rules
 **The Two Inks Rule.** Indigo points at what you can do; vermilion marks what is chosen or sealed. Never use vermilion for a control or indigo for a selection.
@@ -257,15 +256,15 @@ A cool, desaturated paper-and-sea palette, with one indigo and one vermilion doi
 **Display Font:** Shippori Mincho B1 (with Hiragino Mincho ProN, Yu Mincho, Noto Serif JP, serif), weights 700 and 800
 **Body Font:** Zen Kaku Gothic New (with Hiragino Sans, Yu Gothic, Segoe UI, system-ui), weights 400, 500, 700
 
-**Character:** A heavy brush-like Mincho for the Japanese that is being learned, set against a clean Japanese gothic for everything operational. The serif is reserved for kanji, the wordmark, panel headings and the score; it never sets UI copy.
+**Character:** A heavy brush-like Mincho for the Japanese that is being learned, set against a clean Japanese gothic for everything operational. The serif is the printed voice: kanji, the wordmark, headings, place names, fact figures, map labels and the score. It never sets UI copy (buttons, chips, labels, body text), which stays in the gothic.
 
 ### Hierarchy
 - **Display** (800, 48px, 1.05, +0.04em): the prefecture or region kanji in the callout card, the reading drawer and the quiz prompt, on every screen size; region names of five characters or more (九州・沖縄) drop to 40px, place names to 34px from five characters and 26px from eight.
 - **Score** (800, 54px, 1, tabular): the quiz result number, with its denominator at 24px muted.
-- **Wordmark** (800, 26px, 1, +0.06em): 都道府県 in the top bar.
-- **Headline** (800, 24px, 1.25, balanced wrap): headings in the reading drawer and quiz panel. Section headings inside tabs drop to the body face at 15px/700.
-- **Title** (700, 18px, 1.3): the romaji name under the kanji, in the card and the drawer, with kana beside it at 400 muted (13px in the card, 15px in the drawer).
-- **Figure** (700, 17px, 1.25, tabular): fact values (capital, population, area, density), 18px in the drawer, each with a 12px muted rank line beneath.
+- **Wordmark** (800, 26px, 1, +0.06em): 都道府県 in the top bar, after a 30px vermilion seal with 都 in paper colour (the favicon's mark).
+- **Headline** (800, 24px, 1.25, balanced wrap): headings in the reading drawer and quiz panel. Section headings inside tabs are Mincho at 17px/800.
+- **Title** (Mincho 700, 19px, 1.3): the romaji name under the kanji, in the card and the drawer, with kana beside it at 400 muted (13px in the card, 15px in the drawer).
+- **Figure** (Mincho 700, 17px, 1.25, tabular): fact values (capital, population, area, density), 18px in the drawer, each with a 12px muted rank line beneath.
 - **Body** (400, 15px, 1.6): running text; the tagline is 15px in the card and 17px in the drawer.
 - **Control** (500, 13px): tool toggles, region chips, selects, small buttons. Buttons proper inherit 15px.
 - **Label** (500, 12px, sentence case, muted): term labels over fact figures, form field labels, the tool-strip group label. Labels name a value directly beneath them; they are never placed above a heading. No tracked uppercase anywhere: the kanji carries the character, the labels stay quiet.
@@ -281,17 +280,17 @@ A single full-height grid: a top bar (wordmark left, Explore/Quiz toggle right) 
 
 - **Explore:** the map frame takes the full width. Its first row is the tool strip (search, Names Off/ABC/漢字, zoom, scale bar) with the region chips as a second, horizontally scrolling line (with a mouse, a thin scrollbar appears when they overflow and the wheel scrolls them sideways); its second row is the map. The callout card (336px) is positioned in map space beside the selected prefecture with a 48px gap, preferring the open-sea east side and flipping west when it will not fit; it docks to the bottom-right (16px inset, over open Pacific) when there is no selection box. The reading drawer (up to 440px) slides over the right edge.
 - **Quiz:** the map frame plus a 320–420px panel column, 16px gap. The setup panel ends with the learner's record, so the column is never half empty.
-- **Phones (≤860px):** everything stacks; the tool strip runs in three rows (the search; names and zoom; the region chips, scrolling sideways); the map is capped at 50svh with a 1 : 0.8 aspect; the callout becomes an in-flow strip docked under the map (top hairline, no radius, no shadow) that scrolls with the page, never on its own, so a swipe on the card scrolls the page, and its button row (step, Read more, Wikipedia, Back) sticks to the bottom edge of the screen while any of the card shows; the drawer becomes a bottom sheet (max 85dvh, 16px top corners, a grabber, a dimming scrim that closes it, and swipe-down to dismiss: a flick faster than 0.11px/ms or a drag past a quarter of its height); quiz setup and results come before the map, and during play the map sticks to the top of the screen (42svh) above the question. At ≤420px panel padding tightens to 16px and the English subtitle of the wordmark hides.
+- **Phones (≤860px):** everything stacks; the tool strip runs in three rows (the search; names and zoom; the region chips, scrolling sideways); the map is capped at 50svh with a 1 : 0.8 aspect; the callout becomes an in-flow strip docked under the map (top hairline, no radius, no shadow) that scrolls with the page, never on its own, so a swipe on the card scrolls the page, and its button row (step, Read more, Wikipedia, Back) sticks to the bottom edge of the screen while any of the card shows; the drawer becomes a bottom sheet (max 85dvh, 8px top corners, a grabber, a dimming scrim that closes it, and swipe-down to dismiss: a flick faster than 0.11px/ms or a drag past a quarter of its height); quiz setup and results come before the map, and during play the map sticks to the top of the screen (42svh) above the question. At ≤420px panel padding tightens to 16px and the English subtitle of the wordmark hides.
 - **Touch:** under `pointer: coarse` every control is at least 44px tall (map tools, chips, card buttons, drawer tabs, Show on map, record cells, Answer by, the search field and its results, quiz selects); the capital link keeps its inline layout with an invisible larger hit area. Markers take a 40px target (a capital only takes taps once its prefecture is chosen or the map is zoomed in, so it never swallows taps meant for a small prefecture). Fields, the search and selects are 16px so iOS never zooms into them. No tap highlight, `touch-action: manipulation` on controls (no double-tap zoom), control labels are not selectable on long press, content text is. The phone map uses `svh` and the sheet `dvh` plus the home-indicator inset; the page sides clear a landscape notch; `theme-color` matches the ground in each theme.
 - **Rhythm:** 6 / 8 / 12 / 16 / 24px. Card internals use 10–14px gaps; fact grids are always two columns.
 
 ## Elevation & Depth
 
-Flat paper on paper. Surfaces are separated by a 1px `rule` border and a tonal step (ground, surface, sea), not by shadow. Two things float above the map and only they cast shadow, an ambient, cool, unoffset blur.
+Flat paper on paper. Surfaces are separated by a 1px `rule` border and a tonal step (ground, surface, sea), not by shadow. Two things float above the map and only they cast shadow, an ambient, warm (sumi-brown), unoffset blur.
 
 ### Shadow Vocabulary
-- **Callout float** (`box-shadow: 0 12px 32px rgb(15 23 42 / .16)`): the callout card over the map. Removed when docked on phones.
-- **Drawer float** (`box-shadow: 0 18px 48px rgb(15 23 42 / .22)`): the reading drawer over the map.
+- **Callout float** (`box-shadow: 0 10px 28px rgb(52 38 22 / .16), 0 1px 2px rgb(52 38 22 / .08)`): the callout card over the map. Removed when docked on phones.
+- **Drawer float** (`box-shadow: 0 18px 48px rgb(52 38 22 / .22)`): the reading drawer over the map.
 - **Swatch keyline** (`box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12)`): keeps pale region swatches visible on paper.
 
 ### Named Rules
@@ -299,7 +298,7 @@ Flat paper on paper. Surfaces are separated by a 1px `rule` border and a tonal s
 
 ## Shapes
 
-Gently rounded rectangles throughout, scaled to the object: 12px for frames and floating cards, 10px for quiz cards and answers, 8px for buttons, inputs, selects and segmented groups, 6px for the seal and tooltip, 4px for swatches and the age bar. Pills (999px) are reserved for the mode toggle, region chips, callout list chips and missed-name chips. Segmented groups clip their children and separate them with a 1px rule.
+Nearly square, like cut paper: 6px (`--radius`) for frames, floating cards, quiz cards and answers and the mode track; 4px (`--r-ctl`) for buttons, inputs, selects, segmented groups, chips and the mode thumb; 6px for the seal and tooltip, 4px for the age bar, 2px for swatches; 8px for the phone sheet's top corners. No pills. Segmented groups clip their children and separate them with a 1px rule. The map frame has a 3px double border (two 1px lines, `border-edge` mixed 75% into `rule`), the neat line of a printed map sheet; the Okinawa inset is a solid 1px frame.
 
 The seals are the one exception to the upright grid: the prefecture-code seal is rotated −3° and the hanko is a 76px circle with a 3px vermilion ring rotated −8°, as if stamped. Map strokes use `vector-effect: non-scaling-stroke` so borders stay hairline at every zoom.
 
@@ -307,7 +306,7 @@ The seals are the one exception to the upright grid: the prefecture-code seal is
 
 ### Buttons
 Calm, paper-faced, and they give way slightly when pressed.
-- **Shape:** gently rounded (8px), 1px border, 8px × 14px padding, 6px icon gap; small variant 4px × 10px at 13px.
+- **Shape:** 4px corners, 1px border, 8px × 14px padding, 6px icon gap; small variant 4px × 10px at 13px.
 - **Primary:** indigo face, white text, 700. One per group (Read more, Start, Check, Play again).
 - **Secondary:** paper face, rule border, ink text, 500.
 - **Ghost:** no border or fill, muted text (Close, I don't know, Change game).
@@ -315,18 +314,18 @@ Calm, paper-faced, and they give way slightly when pressed.
 - **Hover / Active:** on fine pointers the border darkens to `border-edge`; on press the button scales to 0.97 over 160ms with the out-curve. Focus is a 2px indigo outline, 2px offset.
 
 ### Chips
-- **Region chips:** pill, paper face, 13px text with a 12px region swatch; pressed state is indigo text on `ai-soft` with an indigo border. Selecting one zooms the map to the region and lists its prefectures in the callout.
-- **Callout list chips:** pill, 13px, English name with muted kanji after it.
-- **Drawer chips:** static pills for region and suffix (県/府/都/道), 13px.
+- **Region chips:** 4px corners, paper face, 13px text with a 12px region swatch; pressed state is indigo text on `ai-soft` with an indigo border. Selecting one zooms the map to the region and lists its prefectures in the callout.
+- **Callout list chips:** 4px corners, 13px, English name with muted kanji after it.
+- **Drawer chips:** static 4px-cornered tags for region and suffix (県/府/都/道), 13px.
 
 ### Segmented toggles
-- **Mode toggle:** a pill track on paper with an indigo thumb that slides 250ms (in-out curve) between Explore and Quiz. The thumb is an indigo copy of both labels clipped to one half, so the text turns white exactly where the indigo arrives.
+- **Mode toggle:** a 6px-cornered track on paper with an indigo thumb that slides 250ms (in-out curve) between Explore and Quiz. The thumb is an indigo copy of both labels clipped to one half, so the text turns white exactly where the indigo arrives.
 - **Segment presses:** segments inside clipped groups (map tools, Answer by, drawer tabs) and the record's cells darken on press instead of scaling; the press lands instantly and the release fades over 150ms.
-- **Tool groups:** 8px-rounded segments with rule dividers; the pressed segment is indigo-on-`ai-soft`, 700, the same as in the quiz's Answer by toggle. Icons are drawn 16px stroke SVGs (1.75 stroke, round caps); the arrow on links that leave the app is 14px.
+- **Tool groups:** 4px-cornered segments with rule dividers; the pressed segment is indigo-on-`ai-soft`, 700, the same as in the quiz's Answer by toggle. Icons are drawn 16px stroke SVGs (1.75 stroke, round caps); the arrow on links that leave the app is 14px.
 
 ### Callout card (signature)
 The selected prefecture speaks from where it lies.
-- **Body:** 336px paper card, 12px radius, rule border, callout float shadow, 16/18/14px padding, 12px gaps.
+- **Body:** 336px paper card, 6px radius, rule border, callout float shadow, 16/18/14px padding, 12px gaps.
 - **Head:** kanji at display size on one line (40px for a five-character region name such as 九州・沖縄) with only a ghost close (×) button beside it, the romaji title with kana under it, and the region swatch and name on a muted 13px line of their own, so a long region never squeezes the kanji.
 - **Closing:** the ×, Escape (when the drawer is shut), or a second click on the chosen prefecture clears the selection, region and drawer and leaves the map bare. The second click also eases the map back to the view it had before the first pick (moving between prefectures in the meantime doesn't change that view); the × and Escape leave the map where it is. The card stays away until something is picked again; focus returns to that prefecture on the map.
 - **Facts:** a two-column definition grid (Capital, Population, Area, Density), sentence-case labels over bold tabular figures, a muted "#n of 47" rank beneath each, separated from the head by a hairline.
@@ -343,7 +342,7 @@ The same card, speaking from a capital or landmark instead of the whole prefectu
 Paper panel up to 440px over the map's right edge, sliding in 300ms and out 200ms with the out-curve. Opening it reframes the map when needed so the chosen prefecture and its card sit in the strip left of the drawer, never underneath it. Holds the full prefecture page: kanji head with the code seal, chips, tagline, a facts grid between hairlines, the age-structure bar with a national marker, and tabs whose active tab carries a 2px vermilion underline that slides 200ms to a clicked tab (arrow keys move it instantly). The tab bar sticks to the top of the panel while a long topic scrolls under it, and picking another topic from there starts it at its first line; stepping to the next prefecture while partway through a topic opens that topic from its start. On phones it is a bottom sheet.
 
 ### Map
-- **Frame:** sea ground, 12px radius, rule border, 0.8px graticule, dashed inset box for Okinawa.
+- **Frame:** seigaiha sea, 6px radius, a 3px double neat line, 0.8px graticule, a solid inset box for Okinawa. Map labels are Mincho 800 with a paper halo.
 - **Explore fills:** region pastels with `region-separator` borders; the selection in its prefectural flag (vermilion until the flag fades in); non-region prefectures fade to 0.35 when a region is chosen.
 - **Quiz fills:** neutral land with `border-edge` borders; prefectures outside the round's region fade to 0.28 and take no clicks (in setup too, as a preview of the chosen region); found, late and hatched-missed fills; a pulsing 2.5px ink ring around the target; a 0.6s bad-red flash on a wrong tap; a green-to-ink pop on a newly named label.
 - **Labels:** 700 gothic in ink with a surface-coloured halo stroke; colliding labels are culled.
@@ -351,12 +350,12 @@ Paper panel up to 440px over the map's right edge, sliding in 300ms and out 200m
 - **Hover:** fine pointers only, a brightness filter (0.92 light, 1.25 dark).
 - **Zooming:** wheel or pinch at the cursor, the +/− buttons and keys (Ctrl/⌘ with them stays the browser's zoom), and a double click or double tap, which zooms in 2× where it lands; its second click selects nothing, so it never deselects or opens what slid under the cursor.
 - **Focus:** a 3px indigo outline path drawn above all prefectures.
-- **Tooltip:** ink pill (6px) with paper text, the name in 700 and its kanji at 75% opacity. Places use the same tooltip.
+- **Tooltip:** ink tag (6px) with paper text, the name in 700 and its kanji at 75% opacity. Places use the same tooltip.
 - **Places:** every prefectural capital is a ◎ (an 11px ink ring with a dot, the symbol Japanese maps use for prefectural capitals) and always shows in Explore. Each landmark is a 9px indigo dot with a paper ring; landmarks show for the chosen prefecture, and for all prefectures once the map is zoomed in past a sixth of its full width. Markers keep their screen size at every zoom (`--u`, one pixel in map units) and have a 24px hit area (their own `phit` circle; never the prefectures' `.hit` class, whose stroke edge would widen it). A capital's ◎ takes clicks only once its prefecture is chosen or the map is zoomed in past a third of its width; zoomed out it is a symbol and clicks go to the prefecture under it, which it would otherwise cover on most small prefectures. The open place turns vermilion (ring and dot for a capital). Places are hidden on the Quiz map.
 
 ### Inputs / Fields
 - **Selects:** paper face, rule border, 8px radius.
-- **Search:** the first item in the Explore tool strip (up to 260px; its own full-width row on phones), a 13px field (16px under touch) with a muted magnifier, the placeholder "Search prefectures and places", a small "/" keycap on the right while it is idle (mouse and keyboard only) and a × that clears it once there is text (a 40px target under touch); focus turns its border indigo; hidden in Quiz, where it would give answers away. Results drop below it in a floating paper list (12px radius, `shadow-float`, up to 380px or 60vh, 45svh on phones), each row a region swatch for a prefecture or the map's own ◎ / dot for a capital or landmark, then the name, its Japanese in muted text, and a 12px line saying what it is ("Landmark · Kyōto"). The highlighted row takes `ai-soft`, and under touch a tapped row takes it at once, before the map moves. The list fades in with a 4px drop (140ms opacity, 180ms slide) and leaves in 90ms; both are opacity and translate only, so they never compete with the map. Empty, the list shows the 47 by region under 12px bold muted region headings (sentence case, kanji beside); with no hit it says what can be searched. Matching uses the quiz's spelling rules (`norm()`): exact, then start of the name or a whole word, then start of a word, then inside the name or its kanji (four letters or more in romaji, so short queries stay clean), then several words in any order, which may name the prefecture or region, and last the words of a landmark's short note ("miyajima", "deer", "snow monkey"), whose note then replaces its second line so the reason shows; "temple", "shrine" and "hot spring" are hidden words for names that only say so in Japanese; prefectures rank before regions, capitals and landmarks; the pointer moves the highlight as the arrow keys do; with no hit, a prefecture within the quiz's typo distance is offered. A result zooms to its prefecture's framing, centred on the place, and moves focus into the card.
+- **Search:** the first item in the Explore tool strip (up to 260px; its own full-width row on phones), a 13px field (16px under touch) with a muted magnifier, the placeholder "Search prefectures and places", a small "/" keycap on the right while it is idle (mouse and keyboard only) and a × that clears it once there is text (a 40px target under touch); focus turns its border indigo; hidden in Quiz, where it would give answers away. Results drop below it in a floating paper list (6px radius, `shadow-float`, up to 380px or 60vh, 45svh on phones), each row a region swatch for a prefecture or the map's own ◎ / dot for a capital or landmark, then the name, its Japanese in muted text, and a 12px line saying what it is ("Landmark · Kyōto"). The highlighted row takes `ai-soft`, and under touch a tapped row takes it at once, before the map moves. The list fades in with a 4px drop (140ms opacity, 180ms slide) and leaves in 90ms; both are opacity and translate only, so they never compete with the map. Empty, the list shows the 47 by region under 12px bold muted region headings (sentence case, kanji beside); with no hit it says what can be searched. Matching uses the quiz's spelling rules (`norm()`): exact, then start of the name or a whole word, then start of a word, then inside the name or its kanji (four letters or more in romaji, so short queries stay clean), then several words in any order, which may name the prefecture or region, and last the words of a landmark's short note ("miyajima", "deer", "snow monkey"), whose note then replaces its second line so the reason shows; "temple", "shrine" and "hot spring" are hidden words for names that only say so in Japanese; prefectures rank before regions, capitals and landmarks; the pointer moves the highlight as the arrow keys do; with no hit, a prefecture within the quiz's typo distance is offered. A result zooms to its prefecture's framing, centred on the place, and moves focus into the card.
 - **Type-in:** 17px text, 1.5px `border-edge` stroke, 8px radius; focus turns the border indigo instead of drawing an outline.
 - **Quiz type cards:** 10px cards with a radio; the checked card turns indigo-bordered on `ai-soft`.
 
@@ -366,7 +365,7 @@ The learner's ledger under the game choices: one row per scope (All Japan and th
 ### Quiz feedback
 - **Answer cards:** two-column 10px cards with a key hint, bold name and muted reading; right answers fill `ok-fill` with an `ok` border, wrong ones `bad-fill` with a `bad` border.
 - **Progress:** a 6px rule track with an indigo fill that grows 300ms.
-- **Result:** the Mincho score, missed names grouped as pill chips bordered in `bad-fill`, and for a perfect round the 全問正解 hanko, stamped in over 320ms (scale 1.35 to 1).
+- **Result:** the Mincho score, missed names grouped as chips bordered in `bad-fill`, and for a perfect round the 全問正解 hanko, stamped in over 320ms (scale 1.35 to 1).
 
 ### Motion
 Two curves: `cubic-bezier(0.23, 1, 0.32, 1)` for responses (press, enter, drawer, progress, stamp) and `cubic-bezier(0.77, 0, 0.175, 1)` for things travelling across the screen (the mode thumb). The map view tweens 380ms with a quintic ease-out; framing a prefecture or a searched place lengthens the tween with the jump (by how many view-widths it travels and how far it zooms) up to 700ms, so Sapporo to Naha reads as one flight rather than a cut; on such a long flight (over 480ms) the floating desktop card and its leader wait out the first half, since the card is pinned to a place that starts the flight off-screen, then fade in over 200ms as the map settles (the docked phone card stays put); mouse-wheel notches tween 240ms and stack on the pending target, trackpads zoom directly. A released pan glides on with 0.95-per-frame friction, a held map pulled past its limits gives with rubber-band resistance and eases back in 300ms. The phone sheet uses `cubic-bezier(0.32, 0.72, 0, 1)`, 360ms in and 240ms out. Colour changes run 150–200ms ease. Under `prefers-reduced-motion: reduce` the drawer, thumb, progress, tab underline and map tween are instant, the search results fade without sliding, pan momentum and press-scaling are off, and the hanko fades in without the stamp; colour and opacity changes that carry meaning remain.
