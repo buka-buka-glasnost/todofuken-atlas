@@ -258,6 +258,8 @@ A warm washi-and-sumi palette with a pale indigo-green sea, one indigo and one v
 
 **Character:** A heavy brush-like Mincho for the Japanese that is being learned, set against a clean Japanese gothic for everything operational. The serif is the printed voice: kanji, the wordmark, headings, place names, fact figures, map labels and the score. It never sets UI copy (buttons, chips, labels, body text), which stays in the gothic.
 
+**Loading:** the fonts come from Google Fonts (`display=swap`). The first paint waits for them, so the page never flashes in system fonts: the app stays transparent over the page ground until the five faces have loaded (with the first-screen kanji, since Google serves Japanese fonts in slices by character), then fades in over 160ms, and the map labels, the card and the tab underline are measured again. The wait is capped at 1.2s; on a slow or offline connection the page shows in the fallback fonts and swaps when the webfonts arrive.
+
 ### Hierarchy
 - **Display** (800, 48px, 1.05, +0.04em): the prefecture or region kanji in the callout card, the reading drawer and the quiz prompt, on every screen size; region names of five characters or more (九州・沖縄) drop to 40px, place names to 34px from five characters and 26px from eight.
 - **Score** (800, 54px, 1, tabular): the quiz result number, with its denominator at 24px muted.
