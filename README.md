@@ -11,7 +11,9 @@ A single-page web app for learning Japan's 47 prefectures (都道府県).
   - *Name them all*: type every prefecture you can against the clock.
   Answers accept romaji with or without long vowels (Kyoto / Kyōto / Kyouto, and passport-style Kyohto or Ohsaka), with or without -ken/-fu, kanji (京都府 / 京都) and kana. After a round you can practise just the ones you missed. Best scores are kept in localStorage and shown in a record table (every game × every region) under the game choices; a round you give up is not saved.
 
-No framework and no runtime dependencies: plain HTML, CSS and JavaScript, with the map drawn as inline SVG and all data inlined into the page. The only thing loaded from elsewhere is the two typefaces (Shippori Mincho B1 and Zen Kaku Gothic New, from Google Fonts).
+No framework and no runtime dependencies: plain HTML, CSS and JavaScript, with the map drawn as inline SVG and all data inlined into the page. The only thing loaded from elsewhere is the two typefaces (Shippori Mincho B1 and Zen Kaku Gothic New, from Google Fonts). The page waits for them before it first appears (at most 1.2 s), so it never flashes in system fonts; offline it shows at once in the system fonts.
+
+The look follows a traditional Japanese woodblock-printed map rather than modern app styling: washi paper and sumi ink, regions coloured in traditional mineral-pigment tones, a sea drawn in 青海波 (seigaiha) waves, a double border round the map and nearly square corners. The dark theme is black lacquer (urushi) with ivory ink. Colours, type and components are documented in `DESIGN.md`.
 
 Phones get their own layout: the card docks under the map with its buttons kept on screen, the reading panel is a bottom sheet you can swipe away (its topic tabs stay at the top as you read), the quiz map stays in view while you answer, and every control is at least 44px tall.
 
