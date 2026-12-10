@@ -1402,6 +1402,7 @@ function anchorBox() {
   if (cardView === 'region' && exploreRegion) return unionBox(PREFS.filter(q => q.region === exploreRegion).map(q => q.id));
   return sel ? SHAPES.shapes[sel].b : null;
 }
+const anchorKey = () => `${cardView}:${cardView === 'place' ? placeOn : cardView === 'region' ? exploreRegion : sel}`;
 function positionCallout() {
   const hide = () => { leaderLine.setAttribute('x1', -9); leaderLine.setAttribute('x2', -9); leaderDot.setAttribute('cx', -99); };
   const box = mode === 'explore' && !callout.hidden ? anchorBox() : null;
@@ -1425,10 +1426,38 @@ function positionCallout() {
     const W = callout.offsetWidth, H = callout.offsetHeight, pad = 16, gap = 48;
     const room = drawerOpen ? wrap.width - $('#panel').offsetWidth - 8 : wrap.width;
     const right = x1 + gap, left = x0 - gap - W;
-    const fitsR = right + W <= room - pad, fitsL = left >= pad, moreR = room - x1 >= x0;
-    // east of a prefecture is usually the Pacific, so the card prefers that side; west only when it won't fit
-    const x = fitsR ? right : fitsL ? left : moreR ? room - pad - W : pad;
-    const y = Math.max(Math.min(Math.max(ay - H / 2, top + pad), bottom - pad - H), top + pad);   // never above the map's top edge
+    const fitsR = right + W <= room - pad, fitsL = left >= pad;
+    const clampY = v => Math.max(Math.min(v, bottom - pad - H), top + pad);   // never above the map's top edge
+    /* zoomed in, the card sits beside its prefecture (east first: usually the Pacific). Zoomed out, "beside" can be the middle of
+       Honshū, so a few spots are weighed (beside it, higher or lower, or out at the map's edges) and the card takes the one that
+       covers the least land and never the chosen place, staying close to it when the cover is about even */
+    const ys = { mid: clampY(ay - H / 2), top: top + pad, bottom: bottom - pad - H };
+    const xs = { right: fitsR ? right : null, left: fitsL ? left : null, edgeR: room - pad - W, edgeL: pad };
+    const land = PREFS.map(q => { const b = SHAPES.shapes[q.id].b, [a, c] = px(b[0], b[1]), [d, e] = px(b[0] + b[2], b[1] + b[3]); return [a, c, d, e]; });
+    { const [a, c] = px(SHAPES.inset.x, SHAPES.inset.y), [d, e] = px(SHAPES.inset.x + SHAPES.inset.w, SHAPES.inset.y + SHAPES.inset.h); land.push([a, c, d, e, .5]); }   // covering the Okinawa inset counts half
+    const [, y1] = px(box[0] + box[2], box[1] + box[3]);
+    const cover = (x, y, r) => Math.max(0, Math.min(x + W, r[2]) - Math.max(x, r[0])) * Math.max(0, Math.min(y + H, r[3]) - Math.max(y, r[1]));
+    const diag = Math.hypot(room, bottom - top), area = W * H;
+    const score = (x, y) => {
+      const landCover = Math.min(1, land.reduce((n, r) => n + cover(x, y, r) * (r[4] || 1), 0) / area);
+      const onSel = cover(x, y, [x0 - 8, y0 - 8, x1 + 8, y1 + 8]) > 0 ? 2 : 0;   // the chosen prefecture (or place) stays in view
+      const far = Math.hypot((x > ax ? x : x + W) - ax, Math.min(Math.max(ay, y), y + H) - ay) / diag;
+      return landCover + onSel + far * 1.5;
+    };
+    let best = null;
+    for (const kx in xs) for (const ky in ys) {
+      if (xs[kx] === null) continue;
+      const s = score(xs[kx], ys[ky]) + (kx === 'left' || kx === 'edgeL' ? .03 : 0);   // east first, all else equal
+      if (!best || s < best.s - 1e-6) best = { kx, ky, s };
+    }
+    // as the map moves or zooms the card keeps the same kind of spot unless another is clearly better, so it never hops between near-equal ones
+    const last = positionCallout.last, key = anchorKey();
+    if (last && last.key === key && (last.kx !== best.kx || last.ky !== best.ky) && xs[last.kx] !== null) {
+      const s = score(xs[last.kx], ys[last.ky]) + (last.kx === 'left' || last.kx === 'edgeL' ? .03 : 0);
+      if (s <= best.s + .015) best = { kx: last.kx, ky: last.ky, s };
+    }
+    positionCallout.last = { kx: best.kx, ky: best.ky, key };
+    const x = xs[best.kx], y = ys[best.ky];
     callout.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
     ex = x > ax ? x : x + W; ey = Math.min(Math.max(ay, y + 24), y + H - 24);
   }
