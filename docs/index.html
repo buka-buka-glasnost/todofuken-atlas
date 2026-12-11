@@ -99,6 +99,10 @@ html.fonts-wait .app { opacity: 0; }
 .brand-seal { align-self: center; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 3px; background: var(--shu); color: var(--surface); font-family: var(--f-display); font-weight: 800; font-size: 20px; line-height: 1; }
 .brand-ja { font-family: var(--f-display); font-weight: 800; font-size: 26px; letter-spacing: .06em; line-height: 1; }
 .brand-en { font-size: 13px; color: var(--muted); letter-spacing: .04em; }
+/* the language switch sits before the mode toggle, the same height: EN | 日本語 */
+.bar-end { display: flex; align-items: center; gap: 10px; }
+.lang { align-self: stretch; }
+.lang button { padding-inline: 10px; }
 .modes { position: relative; isolation: isolate; display: inline-grid; grid-template-columns: 1fr 1fr; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 3px; }
 .modes button { border: 0; background: none; padding: 6px 18px; border-radius: var(--r-ctl); cursor: pointer; font-weight: 500; }
 .modes button[aria-pressed="true"] { background: var(--ai); color: var(--ai-ink); }
@@ -529,40 +533,46 @@ h2 { font-family: var(--f-display); font-size: 24px; font-weight: 800; margin: 0
 
 <div class="app">
   <header class="bar">
-    <div class="brand"><span class="brand-seal" aria-hidden="true" lang="ja">都</span><h1><span class="brand-ja" lang="ja">都道府県</span><span class="brand-en">Todōfuken Atlas · Japan's 47 prefectures</span></h1></div>
-    <nav class="modes" aria-label="Mode">
-      <button type="button" id="mode-explore" aria-pressed="true">Explore</button>
-      <button type="button" id="mode-quiz" aria-pressed="false">Quiz</button>
-      <span class="modes-ink" aria-hidden="true"><span>Explore</span><span>Quiz</span></span>
-    </nav>
+    <div class="brand"><span class="brand-seal" aria-hidden="true" lang="ja">都</span><h1><span class="brand-ja" lang="ja">都道府県</span><span class="brand-en" data-t="brandSub">Todōfuken Atlas · Japan's 47 prefectures</span></h1></div>
+    <div class="bar-end">
+      <div class="tool-group lang" role="group" aria-label="Language" data-t-label="langGroup">
+        <button type="button" id="lang-en" lang="en" aria-pressed="true">EN</button>
+        <button type="button" id="lang-ja" lang="ja" aria-pressed="false">日本語</button>
+      </div>
+      <nav class="modes" aria-label="Mode" data-t-label="modeGroup">
+        <button type="button" id="mode-explore" aria-pressed="true" data-t="explore">Explore</button>
+        <button type="button" id="mode-quiz" aria-pressed="false" data-t="quiz">Quiz</button>
+        <span class="modes-ink" aria-hidden="true"><span data-t="explore">Explore</span><span data-t="quiz">Quiz</span></span>
+      </nav>
+    </div>
   </header>
   <main class="layout explore" id="layout">
-    <section class="mapwrap" id="mapwrap" aria-label="Map">
+    <section class="mapwrap" id="mapwrap" aria-label="Map" data-t-label="mapRegion">
       <!-- the tool strip comes first in the source so Tab goes tools, map, card, drawer, as they appear on screen -->
       <div class="map-tools">
         <div class="search" id="search">
           <svg class="ico" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="M10.4 10.4 13.5 13.5" /></svg>
-          <input id="q" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-list" aria-label="Search prefectures, capitals and landmarks"
-            placeholder="Search prefectures and places" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" title="Search (/)">
+          <input id="q" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-list" aria-label="Search prefectures, capitals and landmarks" data-t-label="searchLabel"
+            placeholder="Search prefectures and places" data-t-ph="searchPh" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" title="Search (/)" data-t-title="searchTitle">
           <kbd class="search-key" aria-hidden="true">/</kbd>
-          <button type="button" class="search-clear" id="q-clear" aria-label="Clear search" title="Clear"><svg class="ico" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg></button>
-          <ul id="q-list" class="search-list" role="listbox" aria-label="Results" hidden></ul>
+          <button type="button" class="search-clear" id="q-clear" aria-label="Clear search" data-t-label="clearSearch" title="Clear" data-t-title="clear"><svg class="ico" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg></button>
+          <ul id="q-list" class="search-list" role="listbox" aria-label="Results" data-t-label="results" hidden></ul>
         </div>
-        <div class="tool-group" id="names-group" role="group" aria-label="Names on map">
-          <span class="tool-label">Names</span>
-          <button type="button" id="names-off" aria-pressed="true">Off</button>
+        <div class="tool-group" id="names-group" role="group" aria-label="Names on map" data-t-label="namesGroup">
+          <span class="tool-label" data-t="names">Names</span>
+          <button type="button" id="names-off" aria-pressed="true" data-t="off">Off</button>
           <button type="button" id="names-romaji" aria-pressed="false">ABC</button>
           <button type="button" id="names-kanji" aria-pressed="false" lang="ja">漢字</button>
         </div>
-        <div class="tool-group" role="group" aria-label="Zoom">
-          <button type="button" id="zoom-in" aria-label="Zoom in" title="Zoom in (+)"><svg class="ico" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" /></svg></button>
-          <button type="button" id="zoom-out" aria-label="Zoom out" title="Zoom out (−)"><svg class="ico" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9" /></svg></button>
-          <button type="button" id="zoom-reset" title="Show all of Japan">Reset</button>
+        <div class="tool-group" role="group" aria-label="Zoom" data-t-label="zoomGroup">
+          <button type="button" id="zoom-in" aria-label="Zoom in" data-t-label="zoomIn" title="Zoom in (+)" data-t-title="zoomInTitle"><svg class="ico" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" /></svg></button>
+          <button type="button" id="zoom-out" aria-label="Zoom out" data-t-label="zoomOut" title="Zoom out (−)" data-t-title="zoomOutTitle"><svg class="ico" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9" /></svg></button>
+          <button type="button" id="zoom-reset" title="Show all of Japan" data-t-title="resetTitle" data-t="reset">Reset</button>
         </div>
         <div class="scale" aria-hidden="true"><span id="scale-label">200 km</span><div class="scale-bar" id="scale-bar"></div></div>
-        <div class="legend" id="legend" role="group" aria-label="Regions"></div>
+        <div class="legend" id="legend" role="group" aria-label="Regions" data-t-label="regions"></div>
       </div>
-      <svg id="map" class="m-explore" role="group" aria-label="Map of Japan's 47 prefectures. Use the arrow keys to move between prefectures and Enter to choose one." preserveAspectRatio="xMidYMid meet"></svg>
+      <svg id="map" class="m-explore" role="group" aria-label="Map of Japan's 47 prefectures. Use the arrow keys to move between prefectures and Enter to choose one." data-t-label="mapLabel" preserveAspectRatio="xMidYMid meet"></svg>
       <span class="cull-hint" id="cull-hint" hidden></span>
       <svg class="leader" id="leader" aria-hidden="true"><line id="leader-line" /><circle id="leader-dot" r="3.5" /></svg>
       <article class="callout" id="callout" aria-label="Selected prefecture"></article>
@@ -2015,6 +2025,167 @@ const store = {
 };
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ================= interface language ================= */
+/* English or Japanese for the interface itself: buttons, labels, hints, quiz feedback, announcements. The written content
+   (taglines, climate, history, notes, Wikipedia summaries) exists in English only and stays English, marked lang="en".
+   First visit: Japanese if the browser prefers it. Names keep both scripts in lists; sentences use the interface's own. */
+let lang = store.get('lang', null);
+if (lang !== 'en' && lang !== 'ja') lang = /^ja\b/i.test(navigator.language || '') ? 'ja' : 'en';
+const isJa = () => lang === 'ja';
+const pn = p => isJa() ? p.ja : p.en;                                   // a prefecture's name inside a sentence
+const rn = key => key === 'all' ? t('allJapan') : isJa() ? REGION[key].ja : key;   // a region (or all of Japan) inside a sentence
+const capWord = p => isJa() ? SUFFIX[p.suf].ja + '庁所在地' : 'Capital';   // 県庁所在地, 都庁所在地, 府庁所在地, 道庁所在地
+const rank = n => isJa() ? `全国${n}位` : `#${n} of 47`;
+const I18N = {
+  en: {
+    title: 'Todōfuken Atlas', brandSub: "Todōfuken Atlas · Japan's 47 prefectures", langGroup: 'Language',
+    modeGroup: 'Mode', explore: 'Explore', quiz: 'Quiz', mapRegion: 'Map',
+    searchLabel: 'Search prefectures, capitals and landmarks', searchPh: 'Search prefectures and places', searchTitle: 'Search (/)',
+    clearSearch: 'Clear search', clear: 'Clear', results: 'Results',
+    namesGroup: 'Names on map', names: 'Names', off: 'Off',
+    zoomGroup: 'Zoom', zoomIn: 'Zoom in', zoomInTitle: 'Zoom in (+)', zoomOut: 'Zoom out', zoomOutTitle: 'Zoom out (−)', reset: 'Reset', resetTitle: 'Show all of Japan',
+    regions: 'Regions', mapLabel: "Map of Japan's 47 prefectures. Use the arrow keys to move between prefectures and Enter to choose one.", selectedPref: 'Selected prefecture',
+    inset: 'Okinawa & Amami Islands (inset)',
+    culled: n => `${n} ${n === 1 ? 'name' : 'names'} hidden. Zoom in to see them.`,
+    unnamed: 'Unnamed prefecture',
+    chosen: p => `${p.en} ${p.ja}, ${p.region}. Capital: ${p.cap}.`,
+    tabs: { overview: 'Overview', history: 'History', sights: 'Sights', food: 'Food', omiyage: 'Omiyage' },
+    sightsHead: 'Landmarks &amp; monuments', showOnMap: 'Show on map', foodHead: 'Local food',
+    omiyageIntro: 'Omiyage (お土産) are the gifts people bring back from a trip for family and co-workers, usually something only sold in that region.',
+    omiyageHead: 'Popular omiyage', climateHead: 'Climate &amp; weather', whenToGo: 'When to go:',
+    forecast: p => `Today's forecast for ${esc(p.cap.replace(/ \(.*\)/, ''))} · Japan Meteorological Agency`,
+    newTab: ' (opens in a new tab)',
+    subRegion: n => `Region · ${n} prefectures`, subPref: p => `Prefecture · ${p.region}`, subCapital: p => `Capital of ${p.en}`, subSight: p => `Landmark · ${p.en}`,
+    noHits: q => `Nothing found for “${q}”. Try a prefecture, city or landmark, in English, romaji, kanji or kana.`,
+    closeCard: 'Close card', closeEsc: 'Close (Esc)',
+    prevPlace: n => `Previous place: ${n}`, nextPlace: n => `Next place: ${n}`, prev: n => `Previous: ${n}`, next: n => `Next: ${n}`,
+    placeAria: (name, cap, p) => `${name}, ${cap ? 'capital' : 'landmark'} of ${p.en}`,
+    placeKind: (cap, p) => cap ? 'Prefectural capital' : 'Landmark',
+    fromWiki: link => `From Wikipedia, ${link}`, cityPop: 'City population', inYear: y => `in ${y}`, backTo: p => `Back to ${p.en}`,
+    regionAria: r => `${r.key} region`, region: 'Region', regionSub: (n, pop) => `${n} ${n === 1 ? 'prefecture' : 'prefectures'} · ${pop} people`,
+    prefAria: p => `${p.en}, selected prefecture`, population: 'Population', area: 'Area', density: 'Density',
+    readMore: 'Read more', closeDetails: 'Close details',
+    gettingStarted: 'Getting started', pickPref: 'Pick a prefecture',
+    hint: (touch, kbd) => `${touch ? 'Tap' : 'Click'} any prefecture on the map, choose a region above, or search for a prefecture or place${kbd}.`,
+    cardClosed: 'Card closed.',
+    placeOpened: (name, cap, p) => `${name}, ${cap ? 'capital' : 'landmark'} of ${p.en}.`,
+    close: 'Close', prefCode: id => `Prefecture code JP-${id}`, prefCodeTitle: id => `Prefecture code JP-${id} (ISO 3166-2)`,
+    sufChip: s => `<span lang="ja">${s.ja}</span>&nbsp;${esc(s.en)}`,
+    popSmall: (r, chg) => `${rank(r)} · ${chg} since 2020`, share: 'Share of Japan', ofPeople: n => `of ${n} people`,
+    ages: 'Age structure', agesAria: (a, b, c) => `Under 15: ${a}%, 15 to 64: ${b}%, 65 and over: ${c}%`, natTitle: 'National share aged 65+',
+    u15: 'Under 15', mid: '15–64', o65: '65+', marker: n => `Marker: Japan's 65+ share, ${n}%`, topics: 'Topics',
+    sources: 'Population: 2025 Census preliminary counts (Statistics Bureau of Japan, May 2026). Ages: population estimates for 1 Oct 2024. Area: GSI. Boundaries: GSI Global Map Japan.',
+    flagSource: link => ` Flag: ${link}.`, disclaimer: 'This atlas is not affiliated with or endorsed by any prefecture.',
+    qtypes: { find: ['Find it', 'We name a prefecture; you find it on the map.'], name: ['Name it', 'A prefecture lights up. Pick or type its name.'], all: ['Name them all', 'Type every prefecture you can remember. The clock shows how long you take.'] },
+    allJapan: 'All Japan',
+    askFind: p => `Find ${p.en}.`, askName: (i, n) => `Question ${i} of ${n}. Which prefecture is circled on the map?`,
+    yesBtn: p => `Yes, ${esc(p.en)} <span lang="ja">${esc(p.ja)}</span>`,
+    foundFirst: p => `Yes, that's ${p.en}.`, foundLate: p => `Got it: ${p.en}.`,
+    outOfTries: (c, p) => `That's ${c.en}. ${p.en} is the one circled.`,
+    tryAgain: (c, n) => `That's ${c.en}. Try again (${n} ${n === 1 ? 'try' : 'tries'} left).`,
+    correct: p => `Correct: ${p.en} ${p.ja}.`, notQuite: p => `Not quite. It's ${p.en} ${p.ja}.`, itWas: p => `It was ${p.en} ${p.ja}.`,
+    named: p => `${p.en} ${p.ja}`, already: p => `You already found ${p.en}.`, notInScope: (p, s) => `${p.en} is not in ${s}.`,
+    noSuchNear: (v, p) => `No prefecture called “${v}”. Did you mean ${p.en}?`, noSuch: v => `No prefecture called “${v}”. Check the spelling, or type it in kanji or kana.`,
+    notPrefNear: (v, p) => `“${v}” isn't a prefecture name. Did you mean ${p.en}?`, notPref: v => `“${v}” isn't a prefecture name. Check the spelling, or type it in kanji or kana.`,
+    circled: p => `${p.en} is the one circled.`,
+    progAll: (d, n) => `${d} of ${n} named`, progQ: (d, n, f) => `${d} of ${n} answered · ${f} first try`,
+    setupHead: 'How well do you know the map?', game: 'Game', scope: 'Region', allOption: 'All Japan (47)',
+    answerBy: 'Answer by', choice: 'Multiple choice', typing: 'Typing',
+    typingNote: 'Typing accepts romaji with or without long vowels (Kyoto, Kyōto, Kyouto), with or without -ken, as well as kanji (京都府, 京都) and kana.',
+    start: title => `Start ${title}`, best: (p, m) => `Best: ${p}% in ${m}`, noBest: 'No best score yet',
+    firstTry: 'First try', foundAfter: 'Found after a miss', missed: 'Missed',
+    record: 'Your record', played: (p, n) => `${p} of ${n} played`, allRow: `All Japan <span lang="ja">日本</span>`,
+    cellAria: (title, scope, b) => `${title}, ${scope}: ${b ? `best ${b}` : 'not played yet'}`, inTime: (p, m) => `${p}% in ${m}`,
+    findOnMap: 'Find it on the map.', showSkip: 'Show me &amp; skip', whichCircled: 'Which prefecture is circled on the map?',
+    prefName: 'Prefecture name', typeName: 'Type the name…', typePref: 'Type a prefecture…', check: 'Check', dontKnow: "I don't know", add: 'Add',
+    giveUp: 'Give up &amp; show the rest', quit: 'Quit', practiceMisses: 'Practice your misses',
+    keyFound: 'green is right first time', keyLate: 'yellow is found after a miss', keyMissed: 'red hatching is missed', keyJoin: ', ', onMap: k => `On the map, ${k}.`,
+    gaveUpLine: 'Given up, so this round is not saved as a best score. The misses below are a good place to start.',
+    practiceLine: 'Practice round — not counted for best scores.', firstScore: 'First score saved for this game.',
+    newBest: (p, m) => `New best! Previous: ${p}% in ${m}.`, bestSoFar: (p, m) => `Best so far: ${p}% in ${m}.`,
+    perfectRound: 'A perfect round · ', resultLine: (pct, all, m) => `${pct}% ${all ? 'named' : 'right on the first try'} · ${m}`,
+    hankoAria: '全問正解, perfect score', perfect: 'Perfect score',
+    again: 'Play again', practice: n => `Practice the ${n} ${n === 1 ? 'miss' : 'misses'}`, changeGame: 'Change game',
+    review: n => `Review the ${n} misses: choose a name to read about it`, chooseName: 'Choose a name to read about it',
+    quitAsk: 'Quit? Press again', endAsk: 'End the round? Press again'
+  },
+  ja: {
+    title: '都道府県アトラス', brandSub: 'Todōfuken Atlas · 日本の47都道府県', langGroup: '言語',
+    modeGroup: 'モード', explore: '地図', quiz: 'クイズ', mapRegion: '地図',
+    searchLabel: '都道府県・県庁所在地・名所を検索', searchPh: '都道府県や名所を検索', searchTitle: '検索 (/)',
+    clearSearch: '検索をクリア', clear: 'クリア', results: '検索結果',
+    namesGroup: '地図上の名前', names: '名前', off: 'なし',
+    zoomGroup: 'ズーム', zoomIn: '拡大', zoomInTitle: '拡大 (+)', zoomOut: '縮小', zoomOutTitle: '縮小 (−)', reset: '全体', resetTitle: '日本全体を表示',
+    regions: '地方', mapLabel: '日本の47都道府県の地図。矢印キーで都道府県を移動し、Enterで選びます。', selectedPref: '選択中の都道府県',
+    inset: '沖縄・奄美諸島（挿入図）',
+    culled: n => `${n}件の名前を省略中。拡大すると表示されます。`,
+    unnamed: '名前を伏せた都道府県',
+    chosen: p => `${p.ja}（${p.en}）、${REGION[p.region].ja}地方。${capWord(p)}：${p.capJa}。`,
+    tabs: { overview: '概要', history: '歴史', sights: '名所', food: 'グルメ', omiyage: 'お土産' },
+    sightsHead: '名所・旧跡', showOnMap: '地図で見る', foodHead: 'ご当地グルメ',
+    omiyageIntro: 'お土産は、旅先から家族や職場の人へ持ち帰る贈り物です。多くはその地域でしか買えません。',
+    omiyageHead: '人気のお土産', climateHead: '気候と天気', whenToGo: 'おすすめの時期：',
+    forecast: p => `${esc(p.capJa.replace(/[（(].*$/, ''))}の天気予報 · 気象庁`,
+    newTab: '（新しいタブで開きます）',
+    subRegion: n => `地方 · ${n}都道府県`, subPref: p => `都道府県 · ${REGION[p.region].ja}`, subCapital: p => `${p.ja}の${capWord(p)}`, subSight: p => `名所 · ${p.ja}`,
+    noHits: q => `「${q}」は見つかりませんでした。都道府県・市・名所を、英語・ローマ字・漢字・かなで検索できます。`,
+    closeCard: 'カードを閉じる', closeEsc: '閉じる (Esc)',
+    prevPlace: n => `前の場所：${n}`, nextPlace: n => `次の場所：${n}`, prev: n => `前へ：${n}`, next: n => `次へ：${n}`,
+    placeAria: (name, cap, p) => `${name}、${p.ja}の${cap ? capWord(p) : '名所'}`,
+    placeKind: (cap, p) => cap ? capWord(p) : '名所',
+    fromWiki: link => `出典：英語版ウィキペディア（${link}）`, cityPop: '市の人口', inYear: y => `${y}年`, backTo: p => `${p.ja}に戻る`,
+    regionAria: r => `${r.ja}地方`, region: '地方', regionSub: (n, pop) => `${n}都道府県 · 人口${pop}人`,
+    prefAria: p => `${p.ja}、選択中の都道府県`, population: '人口', area: '面積', density: '人口密度',
+    readMore: '詳しく見る', closeDetails: '詳細を閉じる',
+    gettingStarted: 'はじめに', pickPref: '都道府県を選ぶ',
+    hint: (touch, kbd) => `地図上の都道府県を${touch ? 'タップ' : 'クリック'}するか、上の地方を選ぶか、都道府県や場所を検索してください${kbd}。`,
+    cardClosed: 'カードを閉じました。',
+    placeOpened: (name, cap, p) => `${name}、${p.ja}の${cap ? capWord(p) : '名所'}。`,
+    close: '閉じる', prefCode: id => `都道府県コード JP-${id}`, prefCodeTitle: id => `都道府県コード JP-${id}（ISO 3166-2）`,
+    sufChip: s => `<span lang="ja">${s.ja}（${s.kana}）</span>`,
+    popSmall: (r, chg) => `${rank(r)} · 2020年比 ${chg}`, share: '全国に占める割合', ofPeople: n => `総人口${n}人のうち`,
+    ages: '年齢構成', agesAria: (a, b, c) => `15歳未満 ${a}%、15〜64歳 ${b}%、65歳以上 ${c}%`, natTitle: '全国の65歳以上の割合',
+    u15: '15歳未満', mid: '15〜64歳', o65: '65歳以上', marker: n => `目印：全国の65歳以上の割合 ${n}%`, topics: 'トピック',
+    sources: '人口：2025年国勢調査 速報値（総務省統計局、2026年5月）。年齢：2024年10月1日現在の人口推計。面積：国土地理院。境界：国土地理院 地球地図日本。',
+    flagSource: link => `旗：${link}。`, disclaimer: 'このアトラスは、いずれの都道府県とも提携しておらず、承認も受けていません。',
+    qtypes: { find: ['地図で探す', '都道府県名が出ます。地図上で見つけてください。'], name: ['名前を当てる', '都道府県が光ります。名前を選ぶか入力してください。'], all: ['全部答える', '思い出せる都道府県をすべて入力します。かかった時間を計ります。'] },
+    allJapan: '全国',
+    askFind: p => `${p.ja}を探してください。`, askName: (i, n) => `第${i}問（全${n}問）。地図上で丸く囲まれた都道府県は？`,
+    yesBtn: p => `はい、<span lang="ja">${esc(p.ja)}</span> ${esc(p.en)}`,
+    foundFirst: p => `正解！${p.ja}です。`, foundLate: p => `見つけました：${p.ja}。`,
+    outOfTries: (c, p) => `それは${c.ja}です。丸く囲んだのが${p.ja}です。`,
+    tryAgain: (c, n) => `それは${c.ja}です。もう一度（残り${n}回）。`,
+    correct: p => `正解：${p.ja}（${p.en}）。`, notQuite: p => `残念。正解は${p.ja}（${p.en}）です。`, itWas: p => `正解は${p.ja}（${p.en}）でした。`,
+    named: p => `${p.ja}（${p.en}）`, already: p => `${p.ja}はもう答えました。`, notInScope: (p, s) => `${p.ja}は${s}に含まれません。`,
+    noSuchNear: (v, p) => `「${v}」という都道府県はありません。${p.ja}（${p.en}）のことですか？`, noSuch: v => `「${v}」という都道府県はありません。つづりを確かめるか、漢字かかなで入力してください。`,
+    notPrefNear: (v, p) => `「${v}」は都道府県名ではありません。${p.ja}（${p.en}）のことですか？`, notPref: v => `「${v}」は都道府県名ではありません。つづりを確かめるか、漢字かかなで入力してください。`,
+    circled: p => `丸く囲んだのが${p.ja}です。`,
+    progAll: (d, n) => `${d} / ${n} 回答`, progQ: (d, n, f) => `${d} / ${n}問 回答 · 一発正解 ${f}`,
+    setupHead: '地図をどれだけ知っていますか？', game: 'ゲーム', scope: '範囲', allOption: '全国（47）',
+    answerBy: '答え方', choice: '選択式', typing: '入力式',
+    typingNote: '入力は、長音の有無を問わないローマ字（Kyoto、Kyōto、Kyouto）、「-ken」の有無、漢字（京都府、京都）、かなで受け付けます。',
+    start: title => `「${title}」を始める`, best: (p, m) => `自己ベスト：${p}%（${m}）`, noBest: 'まだ記録はありません',
+    firstTry: '一発正解', foundAfter: 'ミスの後に正解', missed: '不正解',
+    record: 'あなたの記録', played: (p, n) => `${n}中${p}プレイ済み`, allRow: '<span lang="ja">全国</span>',
+    cellAria: (title, scope, b) => `${title}、${scope}：${b ? `自己ベスト${b}` : '未プレイ'}`, inTime: (p, m) => `${p}%（${m}）`,
+    findOnMap: '地図上で見つけてください。', showSkip: '答えを見てスキップ', whichCircled: '地図上で丸く囲まれた都道府県は？',
+    prefName: '都道府県名', typeName: '名前を入力…', typePref: '都道府県を入力…', check: '答える', dontKnow: 'わからない', add: '追加',
+    giveUp: '降参して残りを見る', quit: 'やめる', practiceMisses: 'ミスの復習',
+    keyFound: '緑は一発正解', keyLate: '黄色はミスの後に正解', keyMissed: '赤い斜線は不正解', keyJoin: '、', onMap: k => `地図上では、${k}。`,
+    gaveUpLine: '降参したため、このラウンドは記録されません。まずは下のミスから復習しましょう。',
+    practiceLine: '練習ラウンドのため、記録には含まれません。', firstScore: 'このゲームの初記録です。',
+    newBest: (p, m) => `自己ベスト更新！前回：${p}%（${m}）。`, bestSoFar: (p, m) => `これまでのベスト：${p}%（${m}）。`,
+    perfectRound: '全問正解 · ', resultLine: (pct, all, m) => `${all ? '回答' : '一発正解'} ${pct}% · ${m}`,
+    hankoAria: '全問正解', perfect: 'パーフェクト',
+    again: 'もう一度', practice: n => `ミス${n}問を練習`, changeGame: 'ゲームを変える',
+    review: n => `ミス${n}問を見直す：名前を選ぶと詳しく読めます`, chooseName: '名前を選ぶと詳しく読めます',
+    quitAsk: 'やめる？もう一度押す', endAsk: '終了する？もう一度押す'
+  }
+};
+const t = (k, ...a) => { const v = k in I18N[lang] ? I18N[lang][k] : I18N.en[k]; return typeof v === 'function' ? v(...a) : v; };
+const tr = (...a) => t(...a);   // for templates where t names a prefecture
+
+
 /* ================= data ================= */
 const REGIONS = [
   { key: 'Hokkaidō', slug: 'hokkaido', ja: '北海道' },
@@ -2104,7 +2275,8 @@ mk('rect', { class: 'sea', x: VX - 3000, y: VY - 3000, width: VW + 6000, height:
 mk('path', { class: 'grat', d: SHAPES.grat }, svg);
 const ib = SHAPES.inset;
 mk('rect', { class: 'inset-box', x: ib.x, y: ib.y, width: ib.w, height: ib.h, rx: 2 }, svg);
-mk('text', { class: 'inset-cap', x: ib.x + ib.w - 14, y: ib.y + ib.h - 14, 'text-anchor': 'end' }, svg).textContent = 'Okinawa & Amami Islands (inset)';
+const insetCap = mk('text', { class: 'inset-cap', x: ib.x + ib.w - 14, y: ib.y + ib.h - 14, 'text-anchor': 'end' }, svg);
+insetCap.textContent = t('inset');
 { // diagonal hatch for missed prefectures, sized to stay ~5px apart at full view
   const defs = mk('defs', {}, svg), h = VW / 220;
   const pat = mk('pattern', { id: 'hatch-missed', patternUnits: 'userSpaceOnUse', width: h, height: h, patternTransform: 'rotate(45)' }, defs);
@@ -2235,7 +2407,7 @@ function cullLabels() {
   }
   const hidden = namesOn ? shown.length - kept.length : 0, hint = $('#cull-hint');
   hint.hidden = !hidden;
-  hint.textContent = hidden ? `${hidden} ${hidden === 1 ? 'name' : 'names'} hidden. Zoom in to see them.` : '';
+  hint.textContent = hidden ? t('culled', hidden) : '';
 }
 let anim = 0, animTarget = null;                 // one frame loop for tweens and pan momentum; the target lets wheel notches stack
 function stopAnim() { cancelAnimationFrame(anim); animTarget = null; }
@@ -2438,7 +2610,7 @@ function paint() {
     prefEl[p.id].setAttribute('class', cls.join(' '));
     if (edgeEl[p.id]) edgeEl[p.id].classList.toggle('dim', cls.includes('dim'));   // a dimmed prefecture's edge takes no clicks either
     const named = !quiz || !Q || Q.phase === 'done' || Q.status[p.id];
-    prefEl[p.id].setAttribute('aria-label', named ? `${p.en} ${p.ja}` : 'Unnamed prefecture');
+    prefEl[p.id].setAttribute('aria-label', named ? `${p.en} ${p.ja}` : t('unnamed'));
     prefEl[p.id].toggleAttribute('aria-current', !quiz && p.id === sel);
     labelEl[p.id].classList.toggle('on', labOn);
   });
@@ -2556,7 +2728,7 @@ function selectPref(id, opts = {}) {
   paint(); renderExplore();
   if (drawerOpen) topicFromTop();   // reading a topic and stepping on: the next prefecture opens at the start of that topic
   const p = byId[id];
-  announce(`${p.en} ${p.ja}, ${p.region}. Capital: ${p.cap}.`);
+  announce(t('chosen', p));
   frameSelection(id, !!opts.zoom);
 }
 /* keep the chosen prefecture big enough to see, with its neighbours around it and room for the card on the open side.
@@ -2598,25 +2770,25 @@ function frameSelection(id, force, at) {             // at: a place to centre on
   }
   animateTo({ x: cx - w / 2, y: cy - h / 2, w }, dur);
 }
-const TABS = [['overview', 'Overview'], ['history', 'History'], ['sights', 'Sights'], ['food', 'Food'], ['omiyage', 'Omiyage']];
+const TABS = [['overview'], ['history'], ['sights'], ['food'], ['omiyage']];
 
 /* the line icons and new-tab links that the card and drawer templates share */
 const ICONS = { prev: 'M10 3.5 5.5 8l4.5 4.5', next: 'M6 3.5 10.5 8 6 12.5', close: 'M4 4l8 8M12 4l-8 8', out: 'M6.5 3.5h6v6M12.5 3.5 4 12' };
 const icon = (name, size = 16) => `<svg class="ico" width="${size}" height="${size}" viewBox="0 0 16 16" aria-hidden="true"><path d="${ICONS[name]}" /></svg>`;
-const extLink = (href, html, cls) => `<a${cls ? ` class="${cls}"` : ''} href="${href}" target="_blank" rel="noopener">${html}<span class="sr-only"> (opens in a new tab)</span></a>`;
+const extLink = (href, html, cls) => `<a${cls ? ` class="${cls}"` : ''} href="${href}" target="_blank" rel="noopener">${html}<span class="sr-only">${t('newTab')}</span></a>`;
 
 function itemList(rows, withJa) {
-  return `<ul class="items">${rows.map(r => `<li><div><span class="nm">${esc(r[0])}</span>${withJa ? `<span class="jp" lang="ja">${esc(r[1])}</span>` : ''}</div><span class="ds">${esc(withJa ? r[2] : r[1])}</span></li>`).join('')}</ul>`;
+  return `<ul class="items">${rows.map(r => `<li><div><span class="nm" lang="en">${esc(r[0])}</span>${withJa ? `<span class="jp" lang="ja">${esc(r[1])}</span>` : ''}</div><span class="ds" lang="en">${esc(withJa ? r[2] : r[1])}</span></li>`).join('')}</ul>`;
 }
 function tabBody(p) {
-  if (tab === 'history') return `<p>${esc(p.history)}</p>`;
-  if (tab === 'sights') return `<h2>Landmarks &amp; monuments</h2><ul class="items">${p.sights.map(([nm, ds], i) => `<li class="has-map"><div><span class="nm">${esc(nm)}</span>${placeById[`${p.id}-${i}`]?.ja ? `<span class="jp" lang="ja">${esc(placeById[`${p.id}-${i}`].ja)}</span>` : ''}</div><span class="ds">${esc(ds)}</span>${placeById[`${p.id}-${i}`] ? `<button type="button" class="btn small ghost onmap" data-place="${p.id}-${i}"><span class="pmark sight" aria-hidden="true"></span>Show on map<span class="sr-only">: ${esc(nm)}</span></button>` : ''}</li>`).join('')}</ul>`;
-  if (tab === 'food') return `<h2>Local food</h2>${itemList(p.food, true)}`;
-  if (tab === 'omiyage') return `<p class="muted">Omiyage (お土産) are the gifts people bring back from a trip for family and co-workers, usually something only sold in that region.</p><h2>Popular omiyage</h2>${itemList(p.omiyage, true)}`;
-  const forecast = `https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=${jmaCode(p.id)}&lang=en`;
-  return `<h2>Climate &amp; weather</h2><p>${esc(p.climate)}</p>
-    <p><b>When to go:</b> ${esc(p.season)}</p>
-    ${extLink(forecast, `Today's forecast for ${esc(p.cap.replace(/ \(.*\)/, ''))} · Japan Meteorological Agency${icon('out', 14)}`, 'forecast')}`;
+  if (tab === 'history') return `<p lang="en">${esc(p.history)}</p>`;
+  if (tab === 'sights') return `<h2>${t('sightsHead')}</h2><ul class="items">${p.sights.map(([nm, ds], i) => `<li class="has-map"><div><span class="nm" lang="en">${esc(nm)}</span>${placeById[`${p.id}-${i}`]?.ja ? `<span class="jp" lang="ja">${esc(placeById[`${p.id}-${i}`].ja)}</span>` : ''}</div><span class="ds" lang="en">${esc(ds)}</span>${placeById[`${p.id}-${i}`] ? `<button type="button" class="btn small ghost onmap" data-place="${p.id}-${i}"><span class="pmark sight" aria-hidden="true"></span>${t('showOnMap')}<span class="sr-only">: ${esc(nm)}</span></button>` : ''}</li>`).join('')}</ul>`;
+  if (tab === 'food') return `<h2>${t('foodHead')}</h2>${itemList(p.food, true)}`;
+  if (tab === 'omiyage') return `<p class="muted">${t('omiyageIntro')}</p><h2>${t('omiyageHead')}</h2>${itemList(p.omiyage, true)}`;
+  const forecast = `https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=${jmaCode(p.id)}${isJa() ? '' : '&lang=en'}`;
+  return `<h2>${t('climateHead')}</h2><p lang="en">${esc(p.climate)}</p>
+    <p><b>${t('whenToGo')}</b> <span lang="en">${esc(p.season)}</span></p>
+    ${extLink(forecast, `${t('forecast', p)}${icon('out', 14)}`, 'forecast')}`;
 }
 /* ---- callout card ---- */
 const callout = $('#callout'), leaderLine = $('#leader-line'), leaderDot = $('#leader-dot');
@@ -2633,16 +2805,16 @@ const SEARCH = [];
   const prefKeys = {};
   for (const [k, id] of NAMES) (prefKeys[id] = prefKeys[id] || []).push(k);
   const add = e => SEARCH.push({ ...e, full: norm(e.name), fullJa: e.ja ? norm(e.ja) : '' });
-  REGIONS.forEach(r => add({ kind: 'region', id: r.key, region: r, name: r.key, ja: r.ja, sub: `Region · ${PREFS.filter(p => p.region === r.key).length} prefectures`,
+  REGIONS.forEach(r => add({ kind: 'region', id: r.key, region: r, name: r.key, ja: r.ja, count: PREFS.filter(p => p.region === r.key).length,
     keys: [norm(r.key), norm(r.ja)], words: words(r.key), ctx: [] }));
-  PREFS.forEach(p => add({ kind: 'pref', id: p.id, pref: p, name: p.en, ja: p.ja, sub: `Prefecture · ${p.region}`, keys: prefKeys[p.id], words: words(p.en), ctx: words(p.region) }));
+  PREFS.forEach(p => add({ kind: 'pref', id: p.id, pref: p, name: p.en, ja: p.ja, keys: prefKeys[p.id], words: words(p.en), ctx: words(p.region) }));
   PREFS.forEach(p => {
     const ja = p.capJa.replace(/[（(].*$/, ''), ctx = [...prefKeys[p.id], ...words(p.region)];   // "nagano castle": a landmark can be narrowed by its prefecture
-    add({ kind: 'capital', id: PLACES.find(q => q.pref === p.id && q.kind === 'capital')?.id, pref: p, name: p.cap, ja: p.capJa, sub: `Capital of ${p.en}`,
+    add({ kind: 'capital', id: PLACES.find(q => q.pref === p.id && q.kind === 'capital')?.id, pref: p, name: p.cap, ja: p.capJa,
       keys: [norm(p.cap), norm(ja), norm(ja.replace(/[市区]$/, '')), ...words(p.cap)], words: [...words(p.cap), 'capital'], ctx });
     p.sights.forEach(([nm, note], i) => {
       const pl = placeById[`${p.id}-${i}`];
-      add({ kind: 'sight', id: pl ? pl.id : null, pref: p, name: nm, ja: pl?.ja || '', sub: `Landmark · ${p.en}`, keys: [norm(nm), ...(pl?.ja ? [norm(pl.ja)] : [])], words: [...words(nm), ...kinds(words(nm))], ctx,
+      add({ kind: 'sight', id: pl ? pl.id : null, pref: p, name: nm, ja: pl?.ja || '', keys: [norm(nm), ...(pl?.ja ? [norm(pl.ja)] : [])], words: [...words(nm), ...kinds(words(nm))], ctx,
         note, noteWords: words(note) });   // the short note knows other names and what is there: "Miyajima", "deer", "snow monkeys"
     });
   });
@@ -2671,7 +2843,7 @@ function searchFor(text) {
       if (all) s = own ? 3 : 4;
     }
     // last of all: words in a landmark's note, shown as its second line so it is clear why it came up
-    if (s > 4 && e.noteWords && qWords.every(w => w.length > 2 && e.noteWords.some(x => x.startsWith(w)))) { hits.push([5, { ...e, sub: `${e.note} · ${e.pref.en}` }]); continue; }
+    if (s > 4 && e.noteWords && qWords.every(w => w.length > 2 && e.noteWords.some(x => x.startsWith(w)))) { hits.push([5, { ...e, noteHit: true }]); continue; }
     if (s < 9) hits.push([s, e]);
   }
   hits.sort((a, b) => a[0] - b[0] || KIND_ORDER[a[1].kind] - KIND_ORDER[b[1].kind] || a[1].name.length - b[1].name.length);
@@ -2680,12 +2852,14 @@ function searchFor(text) {
 }
 const qInput = $('#q'), qList = $('#q-list');
 let qShown = [], qActive = -1;
+/* what a result is, under its name: worked out when shown, so it follows the interface language */
+const subOf = e => e.noteHit ? `${e.note} · ${pn(e.pref)}` : e.kind === 'region' ? t('subRegion', e.count) : e.kind === 'pref' ? t('subPref', e.pref) : e.kind === 'capital' ? t('subCapital', e.pref) : t('subSight', e.pref);
 function renderSearchList() {
   const text = qInput.value;
   qShown = text.trim() ? searchFor(text) : SEARCH.filter(e => e.kind === 'pref');
   const mark = e => e.kind === 'pref' || e.kind === 'region' ? `<span class="swatch${e.kind === 'region' ? ' wide' : ''}" style="background:var(--r-${(e.region || e.pref).slug})"></span>` : `<span class="pmark ${e.kind}" aria-hidden="true"></span>`;
-  const option = (e, i) => `<li role="option" id="q-opt-${i}" data-i="${i}" aria-selected="${i === qActive}">${mark(e)}<span class="sr-nm">${esc(e.name)}${e.ja ? `<span lang="ja">${esc(e.ja)}</span>` : ''}</span><span class="sr-sub">${esc(e.sub)}</span></li>`;
-  qList.innerHTML = !qShown.length ? `<li class="sr-none" role="presentation">Nothing found for “${esc(text.trim())}”. Try a prefecture, city or landmark, in English, romaji, kanji or kana.</li>`
+  const option = (e, i) => `<li role="option" id="q-opt-${i}" data-i="${i}" aria-selected="${i === qActive}">${mark(e)}<span class="sr-nm">${esc(e.name)}${e.ja ? `<span lang="ja">${esc(e.ja)}</span>` : ''}</span><span class="sr-sub">${esc(subOf(e))}</span></li>`;
+  qList.innerHTML = !qShown.length ? `<li class="sr-none" role="presentation">${t('noHits', esc(text.trim()))}</li>`
     : text.trim() ? qShown.map(option).join('')
     : REGIONS.map(r => `<li class="sr-group" role="presentation">${esc(r.key)} <span lang="ja">${esc(r.ja)}</span></li>` + qShown.map((e, i) => e.pref.region === r.key ? option(e, i) : '').join('')).join('');
   if (qActive >= 0) { qInput.setAttribute('aria-activedescendant', 'q-opt-' + qActive); $('#q-opt-' + qActive)?.scrollIntoView({ block: 'nearest' }); }
@@ -2745,7 +2919,7 @@ document.addEventListener('keydown', e => {
 });
 function renderPick() { $('#search').hidden = mode !== 'explore'; if (mode !== 'explore') closeSearch(); }
 const stepButton = (dir, label, title) => `<button type="button" class="btn small co-step" id="co-${dir}" aria-label="${label}" title="${title}">${icon(dir)}</button>`;
-const CLOSE = `<button type="button" class="btn ghost small co-close" id="co-close" aria-label="Close card" title="Close (Esc)">${icon('close')}</button>`;
+const closeBtn = () => `<button type="button" class="btn ghost small co-close" id="co-close" aria-label="${t('closeCard')}" title="${t('closeEsc')}">${icon('close')}</button>`;
 function renderCallout() {
   callout.hidden = mode !== 'explore' || (dismissed && !sel && !exploreRegion);   // a closed card stays closed until something is picked
   if (callout.hidden) return positionCallout();
@@ -2756,60 +2930,62 @@ function renderCallout() {
     const list = PLACES.filter(q => q.pref === pl.pref), at = list.indexOf(pl);
     const prev = list[(at + list.length - 1) % list.length], next = list[(at + 1) % list.length];
     const len = ja ? [...ja].length : 0, size = len > 7 ? ' longer' : len > 4 ? ' long' : '';
-    callout.setAttribute('aria-label', `${name}, ${cap ? 'capital' : 'landmark'} of ${p.en}`);
+    callout.setAttribute('aria-label', t('placeAria', isJa() && ja ? ja : name, cap, p));
+    const stepName = q => esc(isJa() && placeJa(q) ? placeJa(q) : placeName(q));
     callout.innerHTML = `<div class="co-head">${ja
-        ? `<h2 class="co-kanji co-place${size}" lang="ja">${esc(ja)}</h2><div class="co-top">${CLOSE}</div><div class="co-name">${esc(name)}</div>`
-        : `<h2 class="co-name co-place-title">${esc(name)}</h2><div class="co-top">${CLOSE}</div>`}
-        <div class="co-region"><span class="pmark ${pl.kind}" aria-hidden="true"></span>${cap ? 'Prefectural capital' : 'Landmark'} · ${esc(p.en)} <span lang="ja">${esc(p.ja)}</span></div></div>
-      <p class="co-note">${esc(note)}</p>
-      ${pl.summary ? `<p class="co-summary">${esc(pl.summary)}</p><p class="co-credit">From Wikipedia, ${extLink('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA 4.0')}</p>` : ''}
-      ${cap && pl.pop ? `<dl class="co-facts"><div><dt>City population</dt><dd>${fmt(pl.pop)}<small>${pl.popYear ? `in ${pl.popYear}` : ''}</small></dd></div></dl>` : ''}
+        ? `<h2 class="co-kanji co-place${size}" lang="ja">${esc(ja)}</h2><div class="co-top">${closeBtn()}</div><div class="co-name">${esc(name)}</div>`
+        : `<h2 class="co-name co-place-title" lang="en">${esc(name)}</h2><div class="co-top">${closeBtn()}</div>`}
+        <div class="co-region"><span class="pmark ${pl.kind}" aria-hidden="true"></span>${t('placeKind', cap, p)} · ${esc(p.en)} <span lang="ja">${esc(p.ja)}</span></div></div>
+      <p class="co-note" lang="en">${esc(note)}</p>
+      ${pl.summary ? `<p class="co-summary" lang="en">${esc(pl.summary)}</p><p class="co-credit">${t('fromWiki', extLink('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA 4.0'))}</p>` : ''}
+      ${cap && pl.pop ? `<dl class="co-facts"><div><dt>${t('cityPop')}</dt><dd>${fmt(pl.pop)}<small>${pl.popYear ? t('inYear', pl.popYear) : ''}</small></dd></div></dl>` : ''}
       <div class="co-foot">
-        ${stepButton('prev', `Previous place: ${esc(placeName(prev))}`, `Previous: ${esc(placeName(prev))}`)}
-        ${stepButton('next', `Next place: ${esc(placeName(next))}`, `Next: ${esc(placeName(next))}`)}
+        ${stepButton('prev', t('prevPlace', stepName(prev)), t('prev', stepName(prev)))}
+        ${stepButton('next', t('nextPlace', stepName(next)), t('next', stepName(next)))}
         ${pl.wiki ? extLink(`https://en.wikipedia.org/wiki/${encodeURIComponent(pl.wiki.replace(/ /g, '_'))}`, `${pl.wikiBroader ? `Wikipedia: ${esc(pl.wiki.replace(/,.*| (.*)/, ''))}` : 'Wikipedia'}${icon('out', 14)}`, 'btn ghost small co-wiki') : ''}
-        <button type="button" class="btn primary small" id="co-back">Back to ${esc(p.en)}</button>
+        <button type="button" class="btn primary small" id="co-back">${esc(t('backTo', p))}</button>
       </div>`;
     $('#co-prev').onclick = () => openPlace(prev.id);
     $('#co-next').onclick = () => openPlace(next.id);
     $('#co-back').onclick = () => closePlace(true);
   } else if (cardView === 'region' && exploreRegion) {
     const r = REGION[exploreRegion], ps = PREFS.filter(q => q.region === exploreRegion);
-    callout.setAttribute('aria-label', `${r.key} region`);
+    callout.setAttribute('aria-label', t('regionAria', r));
     callout.innerHTML = `<div class="co-head"><h2 class="co-kanji${[...r.ja].length > 4 ? ' long' : ''}" lang="ja">${esc(r.ja)}</h2>
-        <div class="co-top">${CLOSE}</div>
+        <div class="co-top">${closeBtn()}</div>
         <div class="co-name">${esc(r.key)}</div>
-        <div class="co-region"><span class="swatch" style="background:var(--r-${r.slug})"></span>Region</div></div>
-      <p class="co-sub">${ps.length} ${ps.length === 1 ? 'prefecture' : 'prefectures'} · ${fmt(ps.reduce((n, q) => n + q.pop, 0))} people</p>
+        <div class="co-region"><span class="swatch" style="background:var(--r-${r.slug})"></span>${t('region')}</div></div>
+      <p class="co-sub">${t('regionSub', ps.length, fmt(ps.reduce((n, q) => n + q.pop, 0)))}</p>
       <div class="co-list">${ps.map(q => `<button type="button" data-pick="${q.id}">${esc(q.en)}<span lang="ja">${esc(q.ja)}</span></button>`).join('')}</div>`;
     callout.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => selectPref(b.dataset.pick, { zoom: true }));
   } else if (sel) {
     const p = byId[sel], [prev, next] = stepPrefs();
-    callout.setAttribute('aria-label', `${p.en}, selected prefecture`);
+    callout.setAttribute('aria-label', t('prefAria', p));
     callout.innerHTML = `<div class="co-head"><h2 class="co-kanji" lang="ja">${esc(p.ja)}</h2>
-        <div class="co-top">${CLOSE}</div>
+        <div class="co-top">${closeBtn()}</div>
         <div class="co-name">${esc(p.en)}<span class="kana" lang="ja">${esc(p.kana)}</span></div>
         <div class="co-region"><span class="swatch" style="background:var(--r-${p.slug})"></span>${esc(p.region)} <span lang="ja">${esc(REGION[p.region].ja)}</span></div></div>
-      <p class="co-tag">${esc(p.tag)}</p>
+      <p class="co-tag" lang="en">${esc(p.tag)}</p>
       <dl class="co-facts">
-        <div><dt>Capital</dt><dd><button type="button" class="placelink" data-place="${p.id}-c">${esc(p.cap)}</button><small lang="ja">${esc(p.capJa)}</small></dd></div>
-        <div><dt>Population</dt><dd>${fmt(p.pop)}<small>#${p.popRank} of 47</small></dd></div>
-        <div><dt>Area</dt><dd>${fmt(p.area)} km²<small>#${p.areaRank} of 47</small></dd></div>
-        <div><dt>Density</dt><dd>${fmt(p.density)}/km²<small>#${p.densityRank} of 47</small></dd></div>
+        <div><dt>${capWord(p)}</dt><dd><button type="button" class="placelink" data-place="${p.id}-c">${esc(p.cap)}</button><small lang="ja">${esc(p.capJa)}</small></dd></div>
+        <div><dt>${t('population')}</dt><dd>${fmt(p.pop)}<small>${rank(p.popRank)}</small></dd></div>
+        <div><dt>${t('area')}</dt><dd>${fmt(p.area)} km²<small>${rank(p.areaRank)}</small></dd></div>
+        <div><dt>${t('density')}</dt><dd>${fmt(p.density)}/km²<small>${rank(p.densityRank)}</small></dd></div>
       </dl>
       <div class="co-foot">
-        ${stepButton('prev', `Previous: ${esc(prev.en)}`, `Previous: ${esc(prev.en)} ${esc(prev.ja)}`)}
-        ${stepButton('next', `Next: ${esc(next.en)}`, `Next: ${esc(next.en)} ${esc(next.ja)}`)}
-        <button type="button" class="btn primary small" id="co-more" aria-controls="panel" aria-expanded="${drawerOpen}">${drawerOpen ? 'Close details' : 'Read more'}</button>
+        ${stepButton('prev', t('prev', esc(pn(prev))), t('prev', `${esc(prev.en)} ${esc(prev.ja)}`))}
+        ${stepButton('next', t('next', esc(pn(next))), t('next', `${esc(next.en)} ${esc(next.ja)}`))}
+        <button type="button" class="btn primary small" id="co-more" aria-controls="panel" aria-expanded="${drawerOpen}">${drawerOpen ? t('closeDetails') : t('readMore')}</button>
       </div>`;
     $('#co-prev').onclick = () => selectPref(prev.id, { zoom: true });
     $('#co-next').onclick = () => selectPref(next.id, { zoom: true });
     $('#co-more').onclick = () => setDrawer(!drawerOpen, true);
     callout.querySelectorAll('[data-place]').forEach(b => b.onclick = () => openPlace(b.dataset.place, true));
   } else {
-    callout.setAttribute('aria-label', 'Getting started');
-    callout.innerHTML = `<div class="co-head"><h2 class="co-name" style="margin:0">Pick a prefecture</h2><div class="co-top">${CLOSE}</div></div>
-      <p class="co-hint">${matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Click'} any prefecture on the map, choose a region above, or search for a prefecture or place${matchMedia('(pointer: coarse)').matches ? '' : ' (<kbd>/</kbd>)'}.</p>`;
+    const touch = matchMedia('(pointer: coarse)').matches;
+    callout.setAttribute('aria-label', t('gettingStarted'));
+    callout.innerHTML = `<div class="co-head"><h2 class="co-name" style="margin:0">${t('pickPref')}</h2><div class="co-top">${closeBtn()}</div></div>
+      <p class="co-hint">${t('hint', touch, touch ? '' : isJa() ? '（<kbd>/</kbd>）' : ' (<kbd>/</kbd>)')}</p>`;
   }
   $('#co-close').onclick = () => cardView === 'place' ? closePlace(true) : clearSelection(true);   // a place card closes back to its prefecture
   restore();
@@ -2910,7 +3086,7 @@ function clearSelection(fromCard, restoreView) {
   drawerOpen = false; $('#layout').classList.remove('drawer-open');
   sel = null; store.set('sel', null); exploreRegion = null; cardView = 'pref'; placeOn = null; dismissed = true;
   renderLegend(); paint(); renderExplore();
-  announce('Card closed.');
+  announce(t('cardClosed'));
   if (restoreView && back) animateTo(back);
   if (fromCard && was && prefEl[was]) prefEl[was].focus({ preventScroll: true });   // focus goes back to the map, not to the page top
 }
@@ -2928,7 +3104,7 @@ function openPlace(id, moveFocus) {
   placeOn = id; cardView = 'place'; dismissed = false;
   if (drawerOpen && narrow.matches) { drawerOpen = false; $('#layout').classList.remove('drawer-open'); }   // the phone sheet would hide the card
   paint(); renderExplore();
-  announce(`${placeName(pl)}, ${pl.kind === 'capital' ? 'capital' : 'landmark'} of ${byId[pl.pref].en}.`);
+  announce(t('placeOpened', isJa() && placeJa(pl) ? placeJa(pl) : placeName(pl), pl.kind === 'capital', byId[pl.pref]));
   framePlace(pl);
   if (moveFocus) { const b = $('#co-back'); if (b) b.focus({ preventScroll: true }); }
 }
@@ -3013,38 +3189,38 @@ function renderExplore(inkFrom) {
   const mid = (100 - p.u15 - p.o65).toFixed(1);
   const chg = p.change;
   panel.innerHTML = `<div class="panel-inner">
-    <div class="drawer-bar"><button type="button" class="btn ghost small" id="drawer-close">Close</button></div>
+    <div class="drawer-bar"><button type="button" class="btn ghost small" id="drawer-close">${t('close')}</button></div>
     <header class="pf-head">
       <h2 class="pf-kanji" lang="ja" tabindex="-1">${esc(p.ja)}</h2>
-      <div class="seal" title="Prefecture code JP-${p.id} (ISO 3166-2)" aria-label="Prefecture code JP-${p.id}"><small>JP</small><span>${p.id}</span></div>
+      <div class="seal" title="${t('prefCodeTitle', p.id)}" aria-label="${t('prefCode', p.id)}"><small>JP</small><span>${p.id}</span></div>
       <div class="pf-name">${esc(p.en)}<span class="kana" lang="ja">${esc(p.kana)}</span></div>
       <div class="chips">
         <span class="chip"><span class="swatch" style="background:var(--r-${p.slug})"></span>${esc(p.region)} <span lang="ja">${esc(REGION[p.region].ja)}</span></span>
-        <span class="chip"><span lang="ja">${suf.ja}</span>&nbsp;${esc(suf.en)}</span>
+        <span class="chip">${t('sufChip', suf)}</span>
       </div>
     </header>
-    <p class="tagline">${esc(p.tag)}</p>
+    <p class="tagline" lang="en">${esc(p.tag)}</p>
     <dl class="facts">
-      <div class="wide"><dt>Capital</dt><dd><button type="button" class="placelink" data-place="${p.id}-c">${esc(p.cap)}</button> <span class="muted" style="font-weight:400" lang="ja">${esc(p.capJa)}</span></dd></div>
-      <div><dt>Population</dt><dd>${fmt(p.pop)}<small>#${p.popRank} of 47 · <span class="${chg < 0 ? 'down' : 'up'}">${chg > 0 ? '+' : '−'}${Math.abs(chg).toFixed(1)}%</span> since 2020</small></dd></div>
-      <div><dt>Area</dt><dd>${fmt(p.area)} km²<small>#${p.areaRank} of 47</small></dd></div>
-      <div><dt>Density</dt><dd>${fmt(p.density)}/km²<small>#${p.densityRank} of 47</small></dd></div>
-      <div><dt>Share of Japan</dt><dd>${(p.pop / TOTAL_POP * 100).toFixed(1)}%<small>of ${fmt(TOTAL_POP)} people</small></dd></div>
+      <div class="wide"><dt>${capWord(p)}</dt><dd><button type="button" class="placelink" data-place="${p.id}-c">${esc(p.cap)}</button> <span class="muted" style="font-weight:400" lang="ja">${esc(p.capJa)}</span></dd></div>
+      <div><dt>${t('population')}</dt><dd>${fmt(p.pop)}<small>${t('popSmall', p.popRank, `<span class="${chg < 0 ? 'down' : 'up'}">${chg > 0 ? '+' : '−'}${Math.abs(chg).toFixed(1)}%</span>`)}</small></dd></div>
+      <div><dt>${t('area')}</dt><dd>${fmt(p.area)} km²<small>${rank(p.areaRank)}</small></dd></div>
+      <div><dt>${t('density')}</dt><dd>${fmt(p.density)}/km²<small>${rank(p.densityRank)}</small></dd></div>
+      <div><dt>${t('share')}</dt><dd>${(p.pop / TOTAL_POP * 100).toFixed(1)}%<small>${t('ofPeople', fmt(TOTAL_POP))}</small></dd></div>
     </dl>
     <div class="ages">
-      <h2>Age structure</h2>
-      <div class="agebar" role="img" aria-label="Under 15: ${p.u15}%, 15 to 64: ${mid}%, 65 and over: ${p.o65}%">
+      <h2>${t('ages')}</h2>
+      <div class="agebar" role="img" aria-label="${t('agesAria', p.u15, mid, p.o65)}">
         <i class="a1" style="width:${p.u15}%"></i><i class="a2" style="width:${mid}%"></i><i class="a3" style="width:${p.o65}%"></i>
-        <span class="nat" style="left:${100 - NATIONAL.o65}%" title="National share aged 65+"></span>
+        <span class="nat" style="left:${100 - NATIONAL.o65}%" title="${t('natTitle')}"></span>
       </div>
-      <div class="agekey"><span>Under 15 <b>${p.u15}%</b></span><span>15–64 <b>${mid}%</b></span><span>65+ <b>${p.o65}%</b></span><span>Marker: Japan's 65+ share, ${NATIONAL.o65}%</span></div>
+      <div class="agekey"><span>${t('u15')} <b>${p.u15}%</b></span><span>${t('mid')} <b>${mid}%</b></span><span>${t('o65')} <b>${p.o65}%</b></span><span>${t('marker', NATIONAL.o65)}</span></div>
     </div>
     <div class="tabbar">
-      <div class="tabs" role="tablist" aria-label="Topics">${TABS.map(([k, l]) => `<button type="button" role="tab" id="tab-${k}" data-tab="${k}" aria-controls="tabpanel" aria-selected="${tab === k}" tabindex="${tab === k ? 0 : -1}">${l}</button>`).join('')}<span class="tab-ink" aria-hidden="true"></span></div>
+      <div class="tabs" role="tablist" aria-label="${t('topics')}">${TABS.map(([k]) => `<button type="button" role="tab" id="tab-${k}" data-tab="${k}" aria-controls="tabpanel" aria-selected="${tab === k}" tabindex="${tab === k ? 0 : -1}">${t('tabs')[k]}</button>`).join('')}<span class="tab-ink" aria-hidden="true"></span></div>
     </div>
     <div class="tabpanel" role="tabpanel" id="tabpanel" aria-labelledby="tab-${tab}">${tabBody(p)}</div>
-    <p class="note">Population: 2025 Census preliminary counts (Statistics Bureau of Japan, May 2026). Ages: population estimates for 1 Oct 2024. Area: GSI. Boundaries: GSI Global Map Japan.${FLAGS[p.id] ? ` Flag: ${extLink(esc(FLAGS[p.id].url), esc(FLAGS[p.id].source))}.` : ''}</p>
-    <p class="note">This atlas is not affiliated with or endorsed by any prefecture.</p>
+    <p class="note">${t('sources')}${FLAGS[p.id] ? t('flagSource', extLink(esc(FLAGS[p.id].url), esc(FLAGS[p.id].source))) : ''}</p>
+    <p class="note">${t('disclaimer')}</p>
   </div>`;
   $('#drawer-close').onclick = () => setDrawer(false, true);
   panel.querySelectorAll('[data-place]').forEach(b => b.onclick = () => openPlace(b.dataset.place, true));
@@ -3066,13 +3242,10 @@ function renderExplore(inkFrom) {
 }
 
 /* ================= quiz ================= */
-const QTYPES = {
-  find: { title: 'Find it', desc: 'We name a prefecture; you find it on the map.' },
-  name: { title: 'Name it', desc: 'A prefecture lights up. Pick or type its name.' },
-  all: { title: 'Name them all', desc: 'Type every prefecture you can remember. The clock shows how long you take.' }
-};
+/* the three games; their names and descriptions follow the interface language */
+const QTYPES = Object.fromEntries(['find', 'name', 'all'].map(k => [k, { get title() { return t('qtypes')[k][0]; }, get desc() { return t('qtypes')[k][1]; } }]));
 const scopeIds = scope => scope === 'all' ? PREFS.map(p => p.id) : PREFS.filter(p => p.region === scope).map(p => p.id);
-const scopeLabel = scope => scope === 'all' ? 'All Japan' : scope;
+const scopeLabel = rn;
 const bestKey = (type, scope, answer) => `best.${type}.${scope}${type === 'name' ? '.' + answer : ''}`;
 const mmss = ms => { const s = Math.floor(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 let timer = 0;
@@ -3101,7 +3274,7 @@ function nextQuestion() {
   }
   Q.feedback = ''; Q.fbClass = '';
   renderQuiz(); paint();
-  announce(Q.type === 'find' ? `Find ${byId[Q.current].en}.` : `Question ${Q.idx + 1} of ${Q.pool.length}. Which prefecture is circled on the map?`);
+  announce(Q.type === 'find' ? t('askFind', byId[Q.current]) : t('askName', Q.idx + 1, Q.pool.length));
   if (Q.type === 'name' && Q.answer === 'type') $('#answer') && $('#answer').focus();
 }
 /* the next question comes after a pause to read the feedback, but only in the same round: quitting, restarting or
@@ -3112,7 +3285,7 @@ function suggestFix(text, id, accept) {
   const f = $('#feedback'); if (!f) return;
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'btn small suggest';
-  b.innerHTML = `Yes, ${esc(byId[id].en)} <span lang="ja">${esc(byId[id].ja)}</span>`;
+  b.innerHTML = t('yesBtn', byId[id]);
   b.onclick = accept;
   f.append(' ', b);
 }
@@ -3131,7 +3304,7 @@ function findClick(id) {
     const first = Q.tries === 0;
     Q.status[id] = first ? 'found' : 'late';
     if (first) Q.firstTry++;
-    feedback(first ? `Yes, that's ${target.en}.` : `Got it: ${target.en}.`, 'ok');
+    feedback(first ? t('foundFirst', target) : t('foundLate', target), 'ok');
     Q.locked = true; paint(); updateProgress();
     nextAfter(550);
     return;
@@ -3141,11 +3314,11 @@ function findClick(id) {
   const clicked = byId[id];
   if (Q.tries >= 3) {
     Q.status[Q.current] = 'missed'; Q.misses.push(Q.current); Q.reveal = Q.current; Q.locked = true;
-    feedback(`That's ${clicked.en}. ${target.en} is the one circled.`, 'bad');
+    feedback(t('outOfTries', clicked, target), 'bad');
     paint(); updateProgress();
     nextAfter(1900);
   } else {
-    feedback(`That's ${clicked.en}. Try again (${3 - Q.tries} ${3 - Q.tries === 1 ? 'try' : 'tries'} left).`, 'bad');
+    feedback(t('tryAgain', clicked, 3 - Q.tries), 'bad');
   }
 }
 function nameAnswer(id) {
@@ -3154,10 +3327,10 @@ function nameAnswer(id) {
   Q.locked = true;
   if (id === Q.current) {
     Q.status[Q.current] = 'found'; Q.firstTry++;
-    feedback(`Correct: ${target.en} ${target.ja}.`, 'ok');
+    feedback(t('correct', target), 'ok');
   } else {
     Q.status[Q.current] = 'missed'; Q.misses.push(Q.current);
-    feedback(id ? `Not quite. It's ${target.en} ${target.ja}.` : `It was ${target.en} ${target.ja}.`, 'bad');
+    feedback(id ? t('notQuite', target) : t('itWas', target), 'bad');
   }
   if (Q.answer === 'choice') {
     document.querySelectorAll('#answers button').forEach(b => {
@@ -3173,7 +3346,7 @@ function allInput(val, submitted) {
   if (id && Q.scope.has(id) && !Q.status[id]) {
     Q.status[id] = 'found'; Q.lastFound = id;
     $('#answer').value = '';
-    feedback(`${byId[id].en} ${byId[id].ja}`, 'ok');
+    feedback(t('named', byId[id]), 'ok');
     paint();
     labelEl[id].classList.remove('pop'); void labelEl[id].getBBox(); labelEl[id].classList.add('pop');
     updateProgress(); renderRegionsLeft();
@@ -3181,12 +3354,12 @@ function allInput(val, submitted) {
     return;
   }
   if (!submitted || !val.trim()) return;
-  if (id && Q.status[id]) feedback(`You already found ${byId[id].en}.`, '');
-  else if (id) feedback(`${byId[id].en} is not in ${scopeLabel(Q.scopeKey)}.`, 'bad');
+  if (id && Q.status[id]) feedback(t('already', byId[id]), '');
+  else if (id) feedback(t('notInScope', byId[id], scopeLabel(Q.scopeKey)), 'bad');
   else {
     const near = nearName(val);
-    if (near && Q.scope.has(near) && !Q.status[near]) suggestFix(`No prefecture called “${val.trim()}”. Did you mean ${byId[near].en}?`, near, () => { $('#answer').value = ''; allInput(byId[near].en, true); $('#answer').focus(); });
-    else feedback(`No prefecture called “${val.trim()}”. Check the spelling, or type it in kanji or kana.`, 'bad');
+    if (near && Q.scope.has(near) && !Q.status[near]) suggestFix(t('noSuchNear', val.trim(), byId[near]), near, () => { $('#answer').value = ''; allInput(byId[near].en, true); $('#answer').focus(); });
+    else feedback(t('noSuch', val.trim()), 'bad');
   }
 }
 function giveUp() {
@@ -3212,7 +3385,7 @@ function updateProgress() {
   const el = $('#progress'); if (!el || !Q) return;
   const total = Q.type === 'all' ? Q.scope.size : Q.pool.length;
   const done = Object.keys(Q.status).filter(id => Q.type === 'all' ? Q.scope.has(id) : Q.pool.includes(id)).length;
-  el.querySelector('.txt').textContent = Q.type === 'all' ? `${done} of ${total} named` : `${done} of ${total} answered · ${Q.firstTry} first try`;
+  el.querySelector('.txt').textContent = Q.type === 'all' ? t('progAll', done, total) : t('progQ', done, total, Q.firstTry);
   el.querySelector('.fill').style.transform = `scaleX(${done / total})`;
 }
 function renderRegionsLeft() {
@@ -3227,24 +3400,24 @@ function renderRegionsLeft() {
 function quizSetupHTML() {
   const best = store.get(bestKey(setup.type, setup.scope, setup.answer), null);
   return `<div class="panel-inner">
-    <h2>How well do you know the map?</h2>
+    <h2>${t('setupHead')}</h2>
     <fieldset class="choices-type" style="border:0;padding:0;margin:0">
-      <legend class="sr-only">Game</legend>
+      <legend class="sr-only">${t('game')}</legend>
       ${Object.entries(QTYPES).map(([k, t]) => `<label class="qtype"><input type="radio" name="qtype" value="${k}"${setup.type === k ? ' checked' : ''}><b>${t.title}</b><span>${t.desc}</span></label>`).join('')}
     </fieldset>
     <div class="field">
-      <label for="scope">Region</label>
-      <select id="scope"><option value="all"${setup.scope === 'all' ? ' selected' : ''}>All Japan (47)</option>${REGIONS.map(r => `<option value="${esc(r.key)}"${setup.scope === r.key ? ' selected' : ''}>${esc(r.key)} ${esc(r.ja)} (${scopeIds(r.key).length})</option>`).join('')}</select>
+      <label for="scope">${t('scope')}</label>
+      <select id="scope"><option value="all"${setup.scope === 'all' ? ' selected' : ''}>${t('allOption')}</option>${REGIONS.map(r => `<option value="${esc(r.key)}"${setup.scope === r.key ? ' selected' : ''}>${esc(r.key)} ${esc(r.ja)} (${scopeIds(r.key).length})</option>`).join('')}</select>
     </div>
-    ${setup.type === 'name' ? `<div class="field"><span class="lbl">Answer by</span><div class="seg" role="group" aria-label="Answer by">
-      <button type="button" data-answer="choice" aria-pressed="${setup.answer === 'choice'}">Multiple choice</button>
-      <button type="button" data-answer="type" aria-pressed="${setup.answer === 'type'}">Typing</button></div></div>` : ''}
-    ${setup.type === 'all' || (setup.type === 'name' && setup.answer === 'type') ? `<p class="note">Typing accepts romaji with or without long vowels (Kyoto, Kyōto, Kyouto), with or without -ken, as well as kanji (京都府, 京都) and kana.</p>` : ''}
+    ${setup.type === 'name' ? `<div class="field"><span class="lbl">${t('answerBy')}</span><div class="seg" role="group" aria-label="${t('answerBy')}">
+      <button type="button" data-answer="choice" aria-pressed="${setup.answer === 'choice'}">${t('choice')}</button>
+      <button type="button" data-answer="type" aria-pressed="${setup.answer === 'type'}">${t('typing')}</button></div></div>` : ''}
+    ${setup.type === 'all' || (setup.type === 'name' && setup.answer === 'type') ? `<p class="note">${t('typingNote')}</p>` : ''}
     <div class="row">
-      <button type="button" class="btn primary" id="start">Start ${QTYPES[setup.type].title}</button>
-      <span class="best">${best ? `Best: ${best.pct}% in ${mmss(best.ms)}` : 'No best score yet'}</span>
+      <button type="button" class="btn primary" id="start">${t('start', QTYPES[setup.type].title)}</button>
+      <span class="best">${best ? t('best', best.pct, mmss(best.ms)) : t('noBest')}</span>
     </div>
-    <div class="legend-q"><span><i style="background:var(--ok-fill)"></i>First try</span>${setup.type === 'find' ? `<span><i style="background:var(--late-fill)"></i>Found after a miss</span>` : ''}<span><i class="missed"></i>Missed</span></div>
+    <div class="legend-q"><span><i style="background:var(--ok-fill)"></i>${t('firstTry')}</span>${setup.type === 'find' ? `<span><i style="background:var(--late-fill)"></i>${t('foundAfter')}</span>` : ''}<span><i class="missed"></i>${t('missed')}</span></div>
     ${recordHTML()}
   </div>`;
 }
@@ -3259,17 +3432,17 @@ function recordHTML() {
   const played = scopes.reduce((n, s) => n + types.filter(t => bestOf(t, s)).length, 0);
   const rows = scopes.map(s => {
     const r = REGION[s];
-    const name = r ? `<span class="swatch" style="background:var(--r-${r.slug})"></span>${esc(r.key)} <span lang="ja">${esc(r.ja)}</span>` : `All Japan <span lang="ja">日本</span>`;
+    const name = r ? `<span class="swatch" style="background:var(--r-${r.slug})"></span>${esc(r.key)} <span lang="ja">${esc(r.ja)}</span>` : t('allRow');
     return `<tr${s === setup.scope ? ' class="cur"' : ''}><th scope="row"><button type="button" data-scope="${esc(s)}" aria-pressed="${s === setup.scope}">${name}</button></th>${types.map(t => {
       const b = bestOf(t, s);
-      const label = `${QTYPES[t].title}, ${scopeLabel(s)}: ${b ? `best ${b.pct}% in ${mmss(b.ms)}` : 'not played yet'}`;
+      const label = I18N[lang].cellAria(QTYPES[t].title, scopeLabel(s), b ? I18N[lang].inTime(b.pct, mmss(b.ms)) : null);
       return `<td class="num${t === setup.type ? ' on' : ''}"><button type="button" data-scope="${esc(s)}" data-type="${t}" aria-label="${esc(label)}" title="${b ? esc(mmss(b.ms)) : ''}">${b ? `${b.pct}%${b.pct === 100 ? '<span class="zen" lang="ja" aria-hidden="true">全</span>' : ''}` : '<span class="none">–</span>'}</button></td>`;
     }).join('')}</tr>`;
   }).join('');
   if (recordOpen === null) recordOpen = !narrow.matches;   // folded on phones, where it would push the map down
   return `<details class="record"${recordOpen ? ' open' : ''}>
-    <summary><span>Your record</span><span class="best">${played} of ${scopes.length * types.length} played</span></summary>
-    <table><thead><tr><th scope="col"><span class="sr-only">Region</span></th>${types.map(t => `<th scope="col" class="num${t === setup.type ? ' on' : ''}">${QTYPES[t].title}</th>`).join('')}</tr></thead>
+    <summary><span>${t('record')}</span><span class="best">${t('played', played, scopes.length * types.length)}</span></summary>
+    <table><thead><tr><th scope="col"><span class="sr-only">${t('region')}</span></th>${types.map(t => `<th scope="col" class="num${t === setup.type ? ' on' : ''}">${QTYPES[t].title}</th>`).join('')}</tr></thead>
     <tbody>${rows}</tbody></table>
   </details>`;
 }
@@ -3277,58 +3450,58 @@ function quizRunHTML() {
   const t = byId[Q.current];
   let body = '';
   if (Q.type === 'find') {
-    body = `<div class="prompt"><div class="big" lang="ja">${esc(t.ja)}</div><div class="sub">${esc(t.en)}</div><p class="context">Find it on the map.</p></div>
+    body = `<div class="prompt"><div class="big" lang="ja">${esc(t.ja)}</div><div class="sub">${esc(t.en)}</div><p class="context">${tr('findOnMap')}</p></div>
       <div class="feedback ${Q.fbClass}" id="feedback" aria-live="polite">${esc(Q.feedback)}</div>
-      <div class="row"><button type="button" class="btn" id="skip">Show me &amp; skip</button></div>`;
+      <div class="row"><button type="button" class="btn" id="skip">${tr('showSkip')}</button></div>`;
   } else if (Q.type === 'name') {
-    body = `<div class="prompt"><div class="sub">Which prefecture is circled on the map?</div></div>
+    body = `<div class="prompt"><div class="sub">${tr('whichCircled')}</div></div>
       ${Q.answer === 'choice'
         ? `<div class="answers" id="answers">${Q.choices.map((id, i) => `<button type="button" data-id="${id}"><span class="k">${i + 1}</span><b>${esc(byId[id].en)}</b><span lang="ja">${esc(byId[id].ja)}</span></button>`).join('')}</div>`
-        : `<form class="typein" id="typein" autocomplete="off"><input id="answer" aria-label="Prefecture name" placeholder="Type the name…" autocapitalize="off" spellcheck="false"><button class="btn primary" type="submit">Check</button></form>
-           <div class="row"><button type="button" class="btn ghost small" id="skip">I don't know</button></div>`}
+        : `<form class="typein" id="typein" autocomplete="off"><input id="answer" aria-label="${tr('prefName')}" placeholder="${tr('typeName')}" autocapitalize="off" spellcheck="false"><button class="btn primary" type="submit">${tr('check')}</button></form>
+           <div class="row"><button type="button" class="btn ghost small" id="skip">${tr('dontKnow')}</button></div>`}
       <div class="feedback ${Q.fbClass}" id="feedback" aria-live="polite">${esc(Q.feedback)}</div>`;
   } else {
-    body = `<form class="typein" id="typein" autocomplete="off"><input id="answer" aria-label="Prefecture name" placeholder="Type a prefecture…" autocapitalize="off" spellcheck="false"><button class="btn" type="submit">Add</button></form>
+    body = `<form class="typein" id="typein" autocomplete="off"><input id="answer" aria-label="${tr('prefName')}" placeholder="${tr('typePref')}" autocapitalize="off" spellcheck="false"><button class="btn" type="submit">${tr('add')}</button></form>
       <div class="feedback ${Q.fbClass}" id="feedback" aria-live="polite">${esc(Q.feedback)}</div>
       <div class="regions-left" id="regions-left"></div>
-      <div class="row"><button type="button" class="btn" id="giveup">Give up &amp; show the rest</button></div>`;
+      <div class="row"><button type="button" class="btn" id="giveup">${tr('giveUp')}</button></div>`;
   }
   return `<div class="panel-inner">
     <div class="status">
       <div class="progress" id="progress"><span class="txt"></span><div class="track"><div class="fill" style="transform:scaleX(0)"></div></div></div>
       <span class="clock" id="clock">${mmss(Date.now() - Q.t0)}</span>
-      <button type="button" class="btn small" id="quit">Quit</button>
+      <button type="button" class="btn small" id="quit">${tr('quit')}</button>
     </div>
     ${body}
-    <p class="context">${esc(QTYPES[Q.type].title)} · ${esc(Q.practice ? 'Practice your misses' : scopeLabel(Q.scopeKey))}</p>
+    <p class="context">${esc(QTYPES[Q.type].title)} · ${esc(Q.practice ? tr('practiceMisses') : scopeLabel(Q.scopeKey))}</p>
   </div>`;
 }
 function quizDoneHTML() {
   const r = Q.result, perfect = r.correct === r.total;
   const stamp = perfect && (r.total >= 7 || Q.type === 'all' || Q.answer === 'type');   // the hanko is kept for rounds that took real recall
   const seen = new Set(Object.values(Q.status));
-  const key = [seen.has('found') && 'green is right first time', seen.has('late') && 'yellow is found after a miss', seen.has('missed') && 'red hatching is missed'].filter(Boolean).join(', ');
+  const key = [seen.has('found') && t('keyFound'), seen.has('late') && t('keyLate'), seen.has('missed') && t('keyMissed')].filter(Boolean).join(t('keyJoin'));
   const missed = [...new Set(Q.misses)];
   const missGroups = REGIONS.map(g => [g, missed.filter(id => byId[id].region === g.key)]).filter(([, ids]) => ids.length)
     .map(([g, ids]) => `<div class="missgroup"><span>${esc(g.key)} <span lang="ja">${esc(g.ja)}</span> · ${ids.length}</span><div class="misslist">${ids.map(id => `<button type="button" data-open="${id}">${esc(byId[id].en)} <span lang="ja">${esc(byId[id].ja)}</span></button>`).join('')}</div></div>`).join('');
   const missBtns = missed.length ? `<div class="missgroups">${missGroups}</div>` : '';
   const prev = r.prevBest;
-  let bestLine = Q.gaveUp ? 'Given up, so this round is not saved as a best score. The misses below are a good place to start.' : Q.practice ? 'Practice round — not counted for best scores.' : (!prev ? 'First score saved for this game.' : (r.pct > prev.pct || (r.pct === prev.pct && r.ms < prev.ms)) ? `New best! Previous: ${prev.pct}% in ${mmss(prev.ms)}.` : `Best so far: ${prev.pct}% in ${mmss(prev.ms)}.`);
+  let bestLine = Q.gaveUp ? t('gaveUpLine') : Q.practice ? t('practiceLine') : (!prev ? t('firstScore') : (r.pct > prev.pct || (r.pct === prev.pct && r.ms < prev.ms)) ? t('newBest', prev.pct, mmss(prev.ms)) : t('bestSoFar', prev.pct, mmss(prev.ms)));
   return `<div class="panel-inner">
     <div class="result">
-      <div><div class="score">${r.correct}<small> / ${r.total}</small></div><div class="muted">${perfect && !stamp ? 'A perfect round · ' : ''}${r.pct}% ${Q.type === 'all' ? 'named' : 'right on the first try'} · ${mmss(r.ms)}</div><p class="context">${esc(QTYPES[Q.type].title)} · ${esc(Q.practice ? 'Practice your misses' : scopeLabel(Q.scopeKey))}</p></div>
-      ${stamp ? `<div class="hanko-wrap"><div class="hanko" lang="ja" role="img" aria-label="全問正解, perfect score">全問<br>正解</div><span>Perfect score</span></div>` : ''}
+      <div><div class="score">${r.correct}<small> / ${r.total}</small></div><div class="muted">${perfect && !stamp ? t('perfectRound') : ''}${t('resultLine', r.pct, Q.type === 'all', mmss(r.ms))}</div><p class="context">${esc(QTYPES[Q.type].title)} · ${esc(Q.practice ? t('practiceMisses') : scopeLabel(Q.scopeKey))}</p></div>
+      ${stamp ? `<div class="hanko-wrap"><div class="hanko" lang="ja" role="img" aria-label="${t('hankoAria')}">全問<br>正解</div><span>${t('perfect')}</span></div>` : ''}
     </div>
     <p class="muted" style="margin:0">${esc(bestLine)}</p>
     <div class="row">
-      <button type="button" class="btn primary" id="again">Play again</button>
-      ${missBtns ? `<button type="button" class="btn" id="practice">Practice the ${missed.length} ${missed.length === 1 ? 'miss' : 'misses'}</button>` : ''}
-      <button type="button" class="btn ghost" id="settings">Change game</button>
+      <button type="button" class="btn primary" id="again">${t('again')}</button>
+      ${missBtns ? `<button type="button" class="btn" id="practice">${t('practice', missed.length)}</button>` : ''}
+      <button type="button" class="btn ghost" id="settings">${t('changeGame')}</button>
     </div>
     ${!missBtns ? '' : missed.length > 12
-      ? `<details class="field misses"><summary>Review the ${missed.length} misses: choose a name to read about it</summary>${missBtns}</details>`
-      : `<div class="field"><span class="lbl">Choose a name to read about it</span>${missBtns}</div>`}
-    ${key ? `<p class="note">On the map, ${key}.</p>` : ''}
+      ? `<details class="field misses"><summary>${t('review', missed.length)}</summary>${missBtns}</details>`
+      : `<div class="field"><span class="lbl">${t('chooseName')}</span>${missBtns}</div>`}
+    ${key ? `<p class="note">${t('onMap', key)}</p>` : ''}
   </div>`;
 }
 /* destructive quiz exits ask once, inline: the first click arms the button for 3 seconds */
@@ -3366,8 +3539,8 @@ function renderQuizPanel() {
   }
   if (Q.phase === 'running') {
     panel.innerHTML = quizRunHTML();
-    twoStep($('#quit'), 'Quit? Press again', () => { clearInterval(timer); Q = null; renderQuiz(); paint(); previewScope(); }, () => Object.keys(Q.status).length > 0);
-    if (Q.type === 'find') $('#skip').onclick = () => { if (Q.locked) return; Q.tries = 2; const t = byId[Q.current]; Q.status[Q.current] = 'missed'; Q.misses.push(Q.current); Q.reveal = Q.current; Q.locked = true; feedback(`${t.en} is the one circled.`, 'bad'); paint(); updateProgress(); nextAfter(1700); };
+    twoStep($('#quit'), t('quitAsk'), () => { clearInterval(timer); Q = null; renderQuiz(); paint(); previewScope(); }, () => Object.keys(Q.status).length > 0);
+    if (Q.type === 'find') $('#skip').onclick = () => { if (Q.locked) return; Q.tries = 2; const t = byId[Q.current]; Q.status[Q.current] = 'missed'; Q.misses.push(Q.current); Q.reveal = Q.current; Q.locked = true; feedback(tr('circled', t), 'bad'); paint(); updateProgress(); nextAfter(1700); };
     if (Q.type === 'name') {
       if (Q.answer === 'choice') panel.querySelectorAll('#answers button').forEach(b => b.onclick = () => nameAnswer(b.dataset.id));
       else {
@@ -3377,8 +3550,8 @@ function renderQuizPanel() {
           const id = matchName(v);
           if (!id) {                                                             // a typo is not a wrong answer
             const near = nearName(v);
-            if (near) suggestFix(`“${v.trim()}” isn't a prefecture name. Did you mean ${byId[near].en}?`, near, () => nameAnswer(near));
-            else feedback(`“${v.trim()}” isn't a prefecture name. Check the spelling, or type it in kanji or kana.`, 'bad');
+            if (near) suggestFix(t('notPrefNear', v.trim(), byId[near]), near, () => nameAnswer(near));
+            else feedback(t('notPref', v.trim()), 'bad');
             return;
           }
           nameAnswer(id);
@@ -3390,7 +3563,7 @@ function renderQuizPanel() {
       const inp = $('#answer');
       inp.oninput = () => allInput(inp.value, false);
       $('#typein').onsubmit = e => { e.preventDefault(); allInput(inp.value, true); };
-      twoStep($('#giveup'), 'End the round? Press again', giveUp);
+      twoStep($('#giveup'), t('endAsk'), giveUp);
       renderRegionsLeft();
       inp.focus({ preventScroll: true });
     }
@@ -3428,6 +3601,31 @@ function setMode(m) {
   if (m === 'explore') renderExplore();
   else { renderQuiz(); previewScope(); }
 }
+/* the interface language: the static labels, then everything drawn from state, in the new words */
+function applyStatic() {
+  document.documentElement.lang = lang;
+  document.title = t('title');
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+  document.querySelectorAll('[data-t-label]').forEach(el => el.setAttribute('aria-label', t(el.dataset.tLabel)));
+  document.querySelectorAll('[data-t-title]').forEach(el => el.setAttribute('title', t(el.dataset.tTitle)));
+  document.querySelectorAll('[data-t-ph]').forEach(el => el.setAttribute('placeholder', t(el.dataset.tPh)));
+  $('#lang-en').setAttribute('aria-pressed', String(lang === 'en'));
+  $('#lang-ja').setAttribute('aria-pressed', String(lang === 'ja'));
+  insetCap.textContent = t('inset');
+}
+function setLang(l) {
+  if (l === lang) return;
+  lang = l; store.set('lang', l);
+  applyStatic();
+  const view0 = { ...(animTarget || view) };
+  setMode(mode);
+  if (mode === 'quiz' && !Q) { stopAnim(); setView(view0); }   // a new language is not a reason to move the map
+  if (!qList.hidden) renderSearchList();
+  scheduleCull();
+  if (document.fonts) document.fonts.ready.then(() => { cullLabels(); positionCallout(); placeTabInk(); });   // Japanese words may pull in new font slices
+}
+$('#lang-en').onclick = () => setLang('en');
+$('#lang-ja').onclick = () => setLang('ja');
 $('#mode-explore').onclick = () => setMode('explore');
 $('#mode-quiz').onclick = () => setMode('quiz');
 
@@ -3438,6 +3636,7 @@ if (!['off', 'romaji', 'kanji'].includes(names)) names = 'off';
 if (!QTYPES[setup.type]) setup.type = 'find';
 if (setup.scope !== 'all' && !REGION[setup.scope]) setup.scope = 'all';
 if (!['choice', 'type'].includes(setup.answer)) setup.answer = 'choice';
+applyStatic();
 setLabelText();
 setView(BASE);
 if (sel) gPrefs.appendChild(prefEl[sel]);

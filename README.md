@@ -15,6 +15,8 @@ No framework and no runtime dependencies: plain HTML, CSS and JavaScript, with t
 
 The look follows a traditional Japanese woodblock-printed map rather than modern app styling: washi paper and sumi ink, regions coloured in traditional mineral-pigment tones, a sea drawn in 青海波 (seigaiha) waves, a double border round the map and nearly square corners. The dark theme is black lacquer (urushi) with ivory ink. Colours, type and components are documented in `DESIGN.md`.
 
+The interface comes in English or Japanese (the EN | 日本語 switch in the top bar; a first visit follows the browser's language). Every button, label, hint and quiz message is translated; the written descriptions (taglines, climate, history, landmark notes and Wikipedia summaries) are in English only.
+
 Phones get their own layout: the card docks under the map with its buttons kept on screen, the reading panel is a bottom sheet you can swipe away (its topic tabs stay at the top as you read), the quiz map stays in view while you answer, and every control is at least 44px tall.
 
 ## Controls
