@@ -178,8 +178,11 @@ html.fonts-wait .app { opacity: 0; }
 .leader circle { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5px; }
 
 /* ---------- map ---------- */
-#map { grid-row: 2; display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+/* the map's frame: it clips the drawing while a zoom slides and scales it as one picture */
+.mapview { grid-row: 2; grid-column: 1; min-height: 0; overflow: hidden; }
+#map { display: block; width: 100%; height: 100%; transform-origin: 0 0; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 #map.panning { cursor: grabbing; }
+#map.tween { will-change: transform; }   /* a zoom in flight is moved by the GPU, not redrawn */
 #map .sea { fill: transparent; }   /* the waves are the frame's own background, so they stay still and cost nothing as the map moves */
 #map .grat { fill: none; stroke: var(--grat); stroke-width: .8px; vector-effect: non-scaling-stroke; }
 #map .inset-box { fill: var(--sea); stroke: var(--edge); stroke-width: 1px; vector-effect: non-scaling-stroke; }
@@ -297,7 +300,6 @@ html.fonts-wait .app { opacity: 0; }
 .legend button[aria-pressed="true"] { border-color: var(--ai); background: var(--ai-soft); color: var(--ai); font-weight: 700; }
 .swatch { flex: none; width: 12px; height: 12px; border-radius: 2px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12); }
 .cull-hint { grid-row: 2; grid-column: 1; align-self: start; justify-self: start; position: relative; z-index: 3; margin: 10px; padding: 3px 9px; font-size: 13px; color: var(--muted); background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-ctl); pointer-events: none; }
-#map { grid-column: 1; }
 .scale { margin-left: auto; font-size: 11px; color: var(--muted); display: grid; justify-items: start; gap: 2px; padding-left: 2px; font-variant-numeric: tabular-nums; pointer-events: none; }
 .scale-bar { height: 6px; border: 1.5px solid var(--ink); border-top: 0; }
 .tip { position: absolute; z-index: 3; pointer-events: none; background: var(--ink); color: var(--surface); padding: 4px 10px; border-radius: 6px; font-size: 13px; white-space: nowrap; }
@@ -567,7 +569,9 @@ h2 { font-family: var(--f-display); font-size: 24px; font-weight: 800; margin: 0
         <div class="scale" aria-hidden="true"><span id="scale-label">200 km</span><div class="scale-bar" id="scale-bar"></div></div>
         <div class="legend" id="legend" role="group" aria-label="Regions" data-t-label="regions"></div>
       </div>
-      <svg id="map" class="m-explore" role="group" aria-label="Map of Japan's 47 prefectures. Use the arrow keys to move between prefectures and Enter to choose one." data-t-label="mapLabel" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="mapview" id="mapview">
+        <svg id="map" class="m-explore" role="group" aria-label="Map of Japan's 47 prefectures. Use the arrow keys to move between prefectures and Enter to choose one." data-t-label="mapLabel" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
       <span class="cull-hint" id="cull-hint" hidden></span>
       <svg class="leader" id="leader" aria-hidden="true"><line id="leader-line" /><circle id="leader-dot" r="3.5" /></svg>
       <article class="callout" id="callout" aria-label="Selected prefecture"></article>
@@ -2348,7 +2352,16 @@ function setLabelText() {
 
 /* ---- view (zoom & pan via viewBox) ---- */
 let view = { ...BASE };
-const pxPerUnit = () => { const r = svg.getBoundingClientRect(); return Math.min(r.width / view.w, r.height / view.h) || 1; };
+const mapview = $('#mapview');
+const mapBox = () => mapview.getBoundingClientRect();   // the map's frame: unlike the svg, it never takes the zoom's transform
+const fitK = (r, v) => Math.min(r.width / v.w, r.height / v.h) || 1;
+/* map units → screen pixels for a view, as the svg's "xMidYMid meet" lays it out; used instead of getScreenCTM so
+   every position (cards, clicks, framing) follows the view on screen, also while a zoom shows it by transform */
+function viewMatrix(v = view, r = mapBox()) {
+  const k = fitK(r, v), h = v.h ?? v.w * BASE.h / BASE.w;
+  return new DOMMatrix([k, 0, 0, k, r.left + (r.width - v.w * k) / 2 - v.x * k, r.top + (r.height - h * k) / 2 - v.y * k]);
+}
+const pxPerUnit = () => fitK(mapBox(), view);
 function clampView(v) {
   const w = Math.min(Math.max(v.w, BASE.w / 16), BASE.w), h = w * BASE.h / BASE.w;
   return {
@@ -2368,21 +2381,37 @@ const outOfBounds = () => { const c = clampView(view); return Math.abs(c.x - vie
 /* how: 'soft' while a finger holds the map, 'raw' for tweens between valid views, otherwise hard-clamped */
 function setView(v, how) {
   view = how === 'soft' ? softView(v) : how === 'raw' ? { ...v, h: v.w * BASE.h / BASE.w } : clampView(v);
-  svg.setAttribute('viewBox', `${view.x.toFixed(2)} ${view.y.toFixed(2)} ${view.w.toFixed(2)} ${view.h.toFixed(2)}`);
-  const k = pxPerUnit();
+  draw(view);
+  showView();
+}
+/* the view the svg is drawn at. Usually it is the view on screen; during a zoom it is a wider one, and showView slides
+   and scales that drawing (one GPU transform) until the zoom needs a fresh one, so most frames redraw nothing */
+let drawn = null;
+function draw(v) {
+  drawn = v;
+  svg.setAttribute('viewBox', `${v.x.toFixed(2)} ${v.y.toFixed(2)} ${v.w.toFixed(2)} ${v.h.toFixed(2)}`);
+  const k = fitK(mapBox(), v);
   gLabels.setAttribute('font-size', (12 / k).toFixed(2));
   gLabels.setAttribute('stroke-width', (3.2 / k).toFixed(2));
   ring.setAttribute('r', (22 / k).toFixed(2));
   gPlaces.style.setProperty('--u', (1 / k).toFixed(4) + 'px');   // one screen pixel in map units: markers keep their size at any zoom
-  svg.classList.toggle('deep', view.w < BASE.w / 6);             // zoomed well in: every landmark shows
-  svg.classList.toggle('near', view.w < BASE.w / 3);             // zoomed in enough that every capital can take clicks
+  svg.classList.toggle('deep', v.w < BASE.w / 6);                // zoomed well in: every landmark shows
+  svg.classList.toggle('near', v.w < BASE.w / 3);                // zoomed in enough that every capital can take clicks
+  scheduleCull();
+}
+function showView() {
+  if (drawn === view) svg.style.transform = '';
+  else {
+    const r = mapBox(), a = viewMatrix(drawn, r), b = viewMatrix(view, r), s = b.a / a.a;
+    svg.style.transform = `translate(${(b.e - r.left - s * (a.e - r.left)).toFixed(2)}px, ${(b.f - r.top - s * (a.f - r.top)).toFixed(2)}px) scale(${s.toFixed(5)})`;
+  }
+  const k = pxPerUnit();
   // scale bar: pick a round distance that fits ~120px
   const pxPerKm = SHAPES.km200 / 200 * k;
   const km = [10, 20, 50, 100, 200, 500].reverse().find(d => d * pxPerKm <= 120) || 10;
   $('#scale-bar').style.width = (km * pxPerKm).toFixed(1) + 'px';
   $('#scale-label').textContent = km + ' km';
   positionCallout();
-  scheduleCull();
 }
 /* hide labels that would overlap a bigger prefecture's label at the current zoom */
 let cullFrame = 0;
@@ -2393,7 +2422,7 @@ function cullLabels() {
   PREFS.forEach(p => labelEl[p.id].classList.remove('cull'));
   const first = mode === 'explore' ? sel : (Q && Q.lastFound);
   shown.sort((a, b) => ((b.id === first) - (a.id === first)) || (b.pop - a.pop));   // the names learners look for first win
-  const pad = 2 / pxPerUnit(), kept = [];
+  const pad = 2 / fitK(mapBox(), drawn || view), kept = [];   // label boxes are measured as drawn
   for (const p of shown) {
     let bb; try { bb = labelEl[p.id].getBBox(); } catch (e) { continue; }
     const r = [bb.x - pad, bb.y - pad, bb.x + bb.width + pad, bb.y + bb.height + pad];
@@ -2405,18 +2434,44 @@ function cullLabels() {
   hint.textContent = hidden ? t('culled', hidden) : '';
 }
 let anim = 0, animTarget = null;                 // one frame loop for tweens and pan momentum; the target lets wheel notches stack
-function stopAnim() { cancelAnimationFrame(anim); animTarget = null; }
+function stopAnim() {
+  cancelAnimationFrame(anim); animTarget = null;
+  svg.classList.remove('tween');
+  if (drawn && drawn !== view) { draw(view); showView(); }   // stopped mid-zoom: draw what is on screen
+}
+/* the smallest view of the map's shape (BASE's aspect) that holds both views */
+function viewUnion(a, b) {
+  const x0 = Math.min(a.x, b.x), y0 = Math.min(a.y, b.y), x1 = Math.max(a.x + a.w, b.x + b.w), y1 = Math.max(a.y + a.h, b.y + b.h);
+  const ar = BASE.h / BASE.w, w = Math.max(x1 - x0, (y1 - y0) / ar), h = w * ar;
+  return { x: (x0 + x1 - w) / 2, y: (y0 + y1 - h) / 2, w, h };
+}
+const STRETCH = 1.6;   // how far a drawing may be scaled up before the zoom draws afresh: names and markers grow at most this much for a moment
 function animateTo(target, dur = 380) {
   target = clampView(target);
   stopAnim();
   if (reduceMotion) return setView(target);
   const from = { ...view }, t0 = performance.now();
   animTarget = target;
+  const at = e => { const w = from.w + (target.w - from.w) * e; return { x: from.x + (target.x - from.x) * e, y: from.y + (target.y - from.y) * e, w, h: w * BASE.h / BASE.w }; };
+  // a drawing for the stretch from e on: it holds every view up to e2 (corners move in straight lines, so holding both ends
+  // holds the rest), and e2 is as far as it can go while no frame scales it up more than STRETCH
+  const fits = (e, e2) => { const a = at(e), b = at(e2); return viewUnion(a, b).w / Math.min(a.w, b.w) <= STRETCH; };
+  const drawFrom = e => {
+    let lo = e, hi = 1;
+    if (fits(e, 1)) lo = 1; else for (let i = 0; i < 12; i++) { const mid = (lo + hi) / 2; if (fits(e, mid)) lo = mid; else hi = mid; }
+    draw(viewUnion(at(e), at(lo)));
+  };
+  const holds = v => drawn !== view && drawn.x <= v.x + 1e-6 && drawn.y <= v.y + 1e-6 && drawn.x + drawn.w >= v.x + v.w - 1e-6 && drawn.y + drawn.h >= v.y + v.h - 1e-6 && drawn.w / v.w <= STRETCH + 1e-6;
+  svg.classList.add('tween');
   const step = now => {
     const t = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - t, 5);   // strong ease-out: the map answers at once, then settles
     // (a frame's timestamp can be a little earlier than t0; unclamped, the curve would overshoot backwards, even to a negative width)
-    setView({ x: from.x + (target.x - from.x) * e, y: from.y + (target.y - from.y) * e, w: from.w + (target.w - from.w) * e }, 'raw');
-    if (t < 1) anim = requestAnimationFrame(step); else animTarget = null;
+    if (t >= 1) { animTarget = null; svg.classList.remove('tween'); return setView(target, 'raw'); }   // the last frame is drawn sharp
+    const v = at(e);
+    if (!holds(v)) drawFrom(e);
+    view = v;
+    showView();
+    anim = requestAnimationFrame(step);
   };
   anim = requestAnimationFrame(step);
 }
@@ -2446,7 +2501,7 @@ function unionBox(ids) {
   return [x0, y0, x1 - x0, y1 - y0];
 }
 const resetView = () => animateTo({ ...BASE });
-const toSvg = (cx, cy) => new DOMPoint(cx, cy).matrixTransform(svg.getScreenCTM().inverse());
+const toSvg = (cx, cy) => new DOMPoint(cx, cy).matrixTransform(viewMatrix().inverse());
 function zoomedView(p, f, from = view) {                 // keep the point under the cursor still; p is in the current view's units
   const fx = (p.x - view.x) / view.w, fy = (p.y - view.y) / view.h;
   const w = Math.min(Math.max(from.w / f, BASE.w / 16), BASE.w), h = w * BASE.h / BASE.w;
@@ -2737,7 +2792,7 @@ function frameBox(id) {                                  // the mainland outline
   return (mainlandBox[id] = bb.width ? [bb.x, bb.y, bb.width, bb.height] : sh.b);
 }
 function frameSelection(id, force, at) {             // at: a place to centre on instead of the prefecture (from search)
-  const b = frameBox(id), r = svg.getBoundingClientRect(), m = svg.getScreenCTM();
+  const b = frameBox(id), r = mapBox(), m = viewMatrix(view, r);
   if (!m || !r.width) return;
   const card = narrow.matches ? 0 : callout.offsetWidth + 64;
   const drawer = drawerOpen && !narrow.matches ? panel.offsetWidth + 8 : 0;          // the open drawer covers the map's east side
@@ -2998,7 +3053,7 @@ function positionCallout() {
   const box = mode === 'explore' && !callout.hidden ? anchorBox() : null;
   callout.classList.toggle('docked', !box);
   if (!box) return hide();
-  const wrap = $('#mapwrap').getBoundingClientRect(), m = svg.getScreenCTM(), sv = svg.getBoundingClientRect();
+  const wrap = $('#mapwrap').getBoundingClientRect(), sv = mapBox(), m = viewMatrix(view, sv);
   if (!m || !wrap.width) return hide();
   const px = (x, y) => { const q = new DOMPoint(x, y).matrixTransform(m); return [q.x - wrap.left, q.y - wrap.top]; };
   const regionPts = cardView === 'region' ? PREFS.filter(q => q.region === exploreRegion).map(q => SHAPES.shapes[q.id].l) : null;
@@ -3111,7 +3166,7 @@ function closePlace(moveFocus) {
 }
 /* pan (never zoom) so the place sits in the open part of the map, with room for its card beside it */
 function framePlace(pl) {
-  const r = svg.getBoundingClientRect(), m = svg.getScreenCTM();
+  const r = mapBox(), m = viewMatrix(view, r);
   if (!m || !r.width) return;
   const k = pxPerUnit(), card = narrow.matches ? 0 : callout.offsetWidth + 64;
   const drawer = drawerOpen && !narrow.matches ? panel.offsetWidth + 8 : 0;
