@@ -2,7 +2,7 @@
 
 A single-page web app for learning Japan's 47 prefectures (都道府県).
 
-- **Explore** – click any prefecture for its capital, population, area, density, age structure, climate, history, landmarks, local food and omiyage. The chosen prefecture is drawn in its own prefectural flag. Region chips zoom to a region; the Names toggle shows romaji or kanji labels.
+- **Explore** – click any prefecture for its capital, population, area, density, age structure, climate, history, landmarks, local food and omiyage. The chosen prefecture is drawn in its own prefectural flag. Region chips zoom to a region and fade the rest (choosing a prefecture or place outside it lets the region go); the Names toggle shows romaji or kanji labels.
   - **Search** – the box above the map finds any region, prefecture, capital or landmark by English name, romaji (long vowels optional, so "senso" or "sensouji" finds Sensō-ji), kanji or kana, and forgives a small typo in a prefecture name ("Hokaido"). Several words work in any order and can name the prefecture ("nagano castle", "mount fuji"), and "temple", "shrine" and "hot spring" find places whose names only say so in Japanese (-ji, -dera, Jingū, Onsen). As a last resort it looks in each landmark's short note, so "miyajima", "deer" or "snow monkey" still lead somewhere. Choosing a result zooms the map there and opens its card. Left empty, the box lists all 47 prefectures by region.
   - **Places** – every capital (◎) and 281 landmarks (six per prefecture; Tokyo's Ogasawara Islands lie outside the map) are marked on the map. Click one (or a capital link, or "Show on map" in the Sights tab) for its own card: Japanese and English name, a short note, the opening of its Wikipedia article, and the city population for capitals.
 - **Quiz** – three games, each playable for all of Japan or one region:
@@ -82,6 +82,7 @@ Run the build after any of these.
 ## How the map works (worth reading in app.html)
 
 - Zoom and pan change the SVG `viewBox`; strokes use `vector-effect: non-scaling-stroke` so borders stay thin at any zoom, and place markers keep their size through a CSS variable set on every zoom.
+- Animated zooms and flights do not redraw the map every frame: the map is drawn once at a view wide enough for the next part of the flight, and that drawing is slid and scaled with a CSS transform (moved by the GPU) until it would be enlarged more than 1.6×, when it is drawn again; the last frame is always a fresh drawing. While it scales, names and markers briefly grow or shrink with it. Everything that needs screen positions (the card, clicks, framing) works them out from the view itself (`viewMatrix`), not from the transformed element.
 - A click is only treated as a click if the pointer moved less than 6px, so dragging never selects a prefecture. A second click on the same spot within 400ms zooms in instead of selecting again.
 - The six smallest prefectures and the inset islands have a wider invisible click edge, drawn beneath all the land so it catches clicks in the sea but never takes them from a neighbour.
 - Labels are culled at each zoom level: bigger prefectures win, overlapping smaller labels are hidden until you zoom in.

@@ -1355,8 +1355,13 @@ function renderLegend() {
 
 /* ================= explore panel ================= */
 const panel = $('#panel');
+/* a pick outside the chosen region leaves the region: its chip lets go and the map stops fading the rest (a pick inside keeps it) */
+function leaveRegionFor(id) {
+  if (exploreRegion && byId[id].region !== exploreRegion) { exploreRegion = null; renderLegend(); }
+}
 function selectPref(id, opts = {}) {
   if (!sel) viewBeforeSel = { ...(animTarget || view) };   // mid-tween, the view it was heading to
+  leaveRegionFor(id);
   sel = id; store.set('sel', id); cardView = 'pref'; placeOn = null; dismissed = false;
   const hadFocus = document.activeElement === prefEl[id];
   gPrefs.appendChild(prefEl[id]);              // draw selected border on top (moving it drops focus, so restore it)
@@ -1732,6 +1737,7 @@ $('#scrim').onclick = () => setDrawer(false, true);
 function openPlace(id, moveFocus) {
   const pl = placeById[id];
   if (!pl || mode !== 'explore') return;
+  leaveRegionFor(pl.pref);
   if (sel !== pl.pref) {
     if (!sel) viewBeforeSel = { ...(animTarget || view) };
     sel = pl.pref; store.set('sel', sel);

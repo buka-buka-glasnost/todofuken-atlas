@@ -316,7 +316,7 @@ Calm, paper-faced, and they give way slightly when pressed.
 - **Hover / Active:** on fine pointers the border darkens to `border-edge`; on press the button scales to 0.97 over 160ms with the out-curve. Focus is a 2px indigo outline, 2px offset.
 
 ### Chips
-- **Region chips:** 4px corners, paper face, 13px text with a 12px region swatch; pressed state is indigo text on `ai-soft` with an indigo border. Selecting one zooms the map to the region and lists its prefectures in the callout.
+- **Region chips:** 4px corners, paper face, 13px text with a 12px region swatch; pressed state is indigo text on `ai-soft` with an indigo border. Selecting one zooms the map to the region and lists its prefectures in the callout. Choosing a prefecture or place inside the region keeps it chosen; choosing one outside it (on the map, by search or by stepping) releases the chip and the fades, so the pick is never shown dimmed.
 - **Callout list chips:** 4px corners, 13px, English name with muted kanji after it.
 - **Drawer chips:** static 4px-cornered tags for region and suffix (県/府/都/道), 13px.
 
