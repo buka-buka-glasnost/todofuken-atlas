@@ -379,6 +379,10 @@ h2 { font-family: var(--f-display); font-size: 24px; font-weight: 800; margin: 0
 .qtype b { font-size: 15px; }
 .qtype span { font-size: 13px; color: var(--muted); }
 .field { display: grid; gap: 6px; }
+.tricky { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; width: fit-content; }
+.tricky input { accent-color: var(--ai); width: 16px; height: 16px; margin: 0; }
+.tricky .muted { color: var(--muted); }
+@media (pointer: coarse) { .tricky { min-height: 44px; } }
 .field select { padding: 8px 10px; border: 1px solid var(--rule); border-radius: var(--r-ctl); background: var(--surface); }
 .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: var(--r-ctl); overflow: hidden; width: fit-content; }
 .seg button { border: 0; background: none; padding: 6px 14px; cursor: pointer; }
@@ -2091,12 +2095,12 @@ const I18N = {
     outOfTries: (c, p) => `That's ${c.en}. ${p.en} is the one circled.`,
     tryAgain: (c, n) => `That's ${c.en}. Try again (${n} ${n === 1 ? 'try' : 'tries'} left).`,
     correct: p => `Correct: ${p.en} ${p.ja}.`, notQuite: p => `Not quite. It's ${p.en} ${p.ja}.`, itWas: p => `It was ${p.en} ${p.ja}.`,
-    named: p => `${p.en} ${p.ja}`, already: p => `You already found ${p.en}.`, notInScope: (p, s) => `${p.en} is not in ${s}.`,
+    named: p => `${p.en} ${p.ja}`, already: p => `You already found ${p.en}.`, notInScope: (p, s) => `${p.en} is not in ${s}.`, notTricky: p => `${p.en} shares its prefecture's name, so it isn't one of the tricky ones.`,
     noSuchNear: (v, p) => `No prefecture called “${v}”. Did you mean ${p.en}?`, noSuch: v => `No prefecture called “${v}”. Check the spelling, or type it in kanji or kana.`,
     notPrefNear: (v, p) => `“${v}” isn't a prefecture name. Did you mean ${p.en}?`, notPref: v => `“${v}” isn't a prefecture name. Check the spelling, or type it in kanji or kana.`,
     circled: p => `${p.en} is the one circled.`,
     progAll: (d, n) => `${d} of ${n} named`, progQ: (d, n, f) => `${d} of ${n} answered · ${f} first try`,
-    setupHead: 'How well do you know the map?', game: 'Game', scope: 'Region', allOption: 'All Japan (47)',
+    setupHead: 'How well do you know the map?', game: 'Game', scope: 'Region', allOption: n => `All Japan (${n})`,
     answerBy: 'Answer by', choice: 'Multiple choice', typing: 'Typing',
     typingNote: 'Typing accepts romaji with or without long vowels (Kyoto, Kyōto, Kyouto), with or without -ken, as well as kanji (京都府, 京都) and kana.',
     start: title => `Start ${title}`, best: (p, m) => `Best: ${p}% in ${m}`, noBest: 'No best score yet',
@@ -2105,6 +2109,7 @@ const I18N = {
     cellAria: (title, scope, b) => `${title}, ${scope}: ${b ? `best ${b}` : 'not played yet'}`, inTime: (p, m) => `${p}% in ${m}`,
     findOnMap: 'Find it on the map.', showSkip: 'Show me &amp; skip', whichCircled: 'Which prefecture is circled on the map?',
     subject: 'Ask about', subjPref: 'Prefectures', subjCap: 'Capitals',
+    trickyOnly: 'Tricky ones only', trickyHint: n => `the ${n} not named like their prefecture`, subjTricky: 'Tricky capitals',
     qtypesCap: { find: ['Find it', 'We name a prefectural capital; you find its prefecture on the map.'], name: ['Name it', 'A prefecture lights up. Pick or type its capital.'], all: ['Name them all', 'Type every prefectural capital you can remember. The clock shows how long you take.'] },
     capTypingNote: 'Typing accepts romaji with or without long vowels (Kofu, Kōfu, Koufu), with or without -shi or “city”, as well as kanji (甲府市, 甲府) and kana.',
     askFindCap: p => `Find the prefecture whose capital is ${p.cap}.`, askNameCap: (i, n, p) => `Question ${i} of ${n}. What is the capital of ${p.en}?`,
@@ -2175,12 +2180,12 @@ const I18N = {
     outOfTries: (c, p) => `それは${c.ja}です。丸く囲んだのが${p.ja}です。`,
     tryAgain: (c, n) => `それは${c.ja}です。もう一度（残り${n}回）。`,
     correct: p => `正解：${p.ja}（${p.en}）。`, notQuite: p => `残念。正解は${p.ja}（${p.en}）です。`, itWas: p => `正解は${p.ja}（${p.en}）でした。`,
-    named: p => `${p.ja}（${p.en}）`, already: p => `${p.ja}はもう答えました。`, notInScope: (p, s) => `${p.ja}は${s}に含まれません。`,
+    named: p => `${p.ja}（${p.en}）`, already: p => `${p.ja}はもう答えました。`, notInScope: (p, s) => `${p.ja}は${s}に含まれません。`, notTricky: p => `${p.ja}は県名と同じなので、難しいものには入りません。`,
     noSuchNear: (v, p) => `「${v}」という都道府県はありません。${p.ja}（${p.en}）のことですか？`, noSuch: v => `「${v}」という都道府県はありません。つづりを確かめるか、漢字かかなで入力してください。`,
     notPrefNear: (v, p) => `「${v}」は都道府県名ではありません。${p.ja}（${p.en}）のことですか？`, notPref: v => `「${v}」は都道府県名ではありません。つづりを確かめるか、漢字かかなで入力してください。`,
     circled: p => `丸く囲んだのが${p.ja}です。`,
     progAll: (d, n) => `${d} / ${n} 回答`, progQ: (d, n, f) => `${d} / ${n}問 回答 · 一発正解 ${f}`,
-    setupHead: '地図をどれだけ知っていますか？', game: 'ゲーム', scope: '範囲', allOption: '全国（47）',
+    setupHead: '地図をどれだけ知っていますか？', game: 'ゲーム', scope: '範囲', allOption: n => `全国（${n}）`,
     answerBy: '答え方', choice: '選択式', typing: '入力式',
     typingNote: '入力は、長音の有無を問わないローマ字（Kyoto、Kyōto、Kyouto）、「-ken」の有無、漢字（京都府、京都）、かなで受け付けます。',
     start: title => `「${title}」を始める`, best: (p, m) => `自己ベスト：${p}%（${m}）`, noBest: 'まだ記録はありません',
@@ -2189,6 +2194,7 @@ const I18N = {
     cellAria: (title, scope, b) => `${title}、${scope}：${b ? `自己ベスト${b}` : '未プレイ'}`, inTime: (p, m) => `${p}%（${m}）`,
     findOnMap: '地図上で見つけてください。', showSkip: '答えを見てスキップ', whichCircled: '地図上で丸く囲まれた都道府県は？',
     subject: '出題', subjPref: '都道府県', subjCap: '県庁所在地',
+    trickyOnly: '難しいものだけ', trickyHint: n => `県名と違う${n}市`, subjTricky: '県庁所在地（難問）',
     qtypesCap: { find: ['地図で探す', '県庁所在地の名前が出ます。その都道府県を地図上で見つけてください。'], name: ['名前を当てる', '都道府県が光ります。その県庁所在地を選ぶか入力してください。'], all: ['全部答える', '思い出せる県庁所在地をすべて入力します。かかった時間を計ります。'] },
     capTypingNote: '入力は、長音の有無を問わないローマ字（Kofu、Kōfu、Koufu）、「-shi」や「city」の有無、漢字（甲府市、甲府）、かなで受け付けます。',
     askFindCap: p => `${p.capJa}がある都道府県を探してください。`, askNameCap: (i, n, p) => `第${i}問（全${n}問）。${p.ja}の県庁所在地は？`,
@@ -2304,7 +2310,7 @@ let exploreRegion = null;
 let dismissed = false;                          // the reader closed the card: the map stays bare until they pick again
 let viewBeforeSel = null;                       // where the map was before the card came up, for a second click to return to
 let Q = null;                                   // current quiz
-const setup = Object.assign({ type: 'find', scope: 'all', answer: 'choice', subject: 'pref' }, store.get('setup', {}));   // subject: pref | cap
+const setup = Object.assign({ type: 'find', scope: 'all', answer: 'choice', subject: 'pref', tricky: false }, store.get('setup', {}));   // subject: pref | cap
 
 /* ================= map ================= */
 const NS = 'http://www.w3.org/2000/svg';
@@ -2694,7 +2700,7 @@ function paint() {
       if (p.id === sel && cardView !== 'region') cls.push('sel');   // a region view has no single selection
       if (exploreRegion && p.region !== exploreRegion) cls.push('fade');
     } else if (!Q) {
-      if (setup.scope !== 'all' && p.region !== setup.scope) cls.push('dim');   // preview of the chosen region
+      if ((setup.scope !== 'all' && p.region !== setup.scope) || (trickyOn() && !TRICKY.has(p.id))) cls.push('dim');   // preview of the chosen region (and of the tricky capitals)
     } else {
       if (!Q.scope.has(p.id)) cls.push('dim');
       const st = Q.status[p.id];
@@ -3352,23 +3358,26 @@ const capOf = p => ({ ...p, en: p.cap, ja: p.capJa });
 const asked = id => isCapQ() ? capOf(byId[id]) : byId[id];          // what a question names: the prefecture or its capital
 const matchAns = s => isCapQ() ? matchCap(s) : matchName(s);
 const nearAns = s => isCapQ() ? nearCap(s) : nearName(s);
-const subjectPart = () => isCapQ() ? t('subjCap') + ' · ' : '';
-const scopeIds = scope => scope === 'all' ? PREFS.map(p => p.id) : PREFS.filter(p => p.region === scope).map(p => p.id);
+/* tricky capitals: the ones whose name is not the prefecture's (Sendai in Miyagi, not Okayama in Okayama) */
+const TRICKY = new Set(PREFS.filter(p => norm(p.cap.replace(/\s*\(.*\)/, '')) !== norm(p.en)).map(p => p.id));
+const trickyOn = () => Q ? !!Q.tricky : setup.subject === 'cap' && !!setup.tricky;
+const subjectPart = () => isCapQ() ? t(trickyOn() ? 'subjTricky' : 'subjCap') + ' · ' : '';
+const scopeIds = (scope, tricky = trickyOn()) => PREFS.filter(p => (scope === 'all' || p.region === scope) && (!tricky || TRICKY.has(p.id))).map(p => p.id);
 const scopeLabel = rn;
-const bestKey = (type, scope, answer, subject) => `best.${subject === 'cap' ? 'cap.' : ''}${type}.${scope}${type === 'name' ? '.' + answer : ''}`;   // prefecture scores keep their old keys
+const bestKey = (type, scope, answer, subject, tricky) => `best.${subject === 'cap' ? (tricky ? 'cap.tricky.' : 'cap.') : ''}${type}.${scope}${type === 'name' ? '.' + answer : ''}`;   // prefecture scores keep their old keys
 const mmss = ms => { const s = Math.floor(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 let timer = 0;
 
 function startQuiz(opts = {}) {
-  const ids = opts.pool ? [...opts.pool] : scopeIds(setup.scope);   // practice rounds play only the misses
+  const ids = opts.pool ? [...opts.pool] : scopeIds(setup.scope, setup.subject === 'cap' && !!setup.tricky);   // practice rounds play only the misses
   if (!ids.length) return;                                           // never a round with no questions
   Q = {
-    type: setup.type, answer: setup.answer, scopeKey: setup.scope, subject: setup.subject,
+    type: setup.type, answer: setup.answer, scopeKey: setup.scope, subject: setup.subject, tricky: setup.subject === 'cap' && !!setup.tricky,
     scope: new Set(ids), pool: opts.pool ? shuffle(opts.pool) : shuffle(ids), practice: !!opts.pool,
     idx: -1, current: null, tries: 0, status: {}, firstTry: 0, misses: [],
     t0: Date.now(), t1: 0, phase: 'running', locked: false, flash: null, reveal: null, feedback: '', fbClass: ''
   };
-  if (setup.scope === 'all') resetView(); else fitBox(unionBox(ids), 0.08);
+  if (setup.scope === 'all') resetView(); else fitBox(unionBox(opts.pool ? ids : scopeIds(setup.scope, false)), 0.08);
   clearInterval(timer);
   timer = setInterval(() => { const c = $('#clock'); if (c && Q && Q.phase === 'running') c.textContent = mmss(Date.now() - Q.t0); }, 250);
   if (Q.type === 'all') { renderQuiz(); paint(); } else nextQuestion();
@@ -3378,7 +3387,7 @@ function nextQuestion() {
   if (Q.idx >= Q.pool.length) return finishQuiz();
   Q.current = Q.pool[Q.idx];
   if (Q.type === 'name' && Q.answer === 'choice') {
-    const others = shuffle((Q.scope.size >= 4 ? [...Q.scope] : PREFS.map(p => p.id)).filter(id => id !== Q.current)).slice(0, 3);
+    const others = shuffle((Q.scope.size >= 4 ? [...Q.scope] : Q.tricky ? [...TRICKY] : PREFS.map(p => p.id)).filter(id => id !== Q.current)).slice(0, 3);
     Q.choices = shuffle([Q.current, ...others]);
   }
   Q.feedback = ''; Q.fbClass = '';
@@ -3465,6 +3474,7 @@ function allInput(val, submitted) {
   }
   if (!submitted || !val.trim()) return;
   if (id && Q.status[id]) feedback(t('already', asked(id)), '');
+  else if (id && Q.tricky && !TRICKY.has(id) && (Q.scopeKey === 'all' || byId[id].region === Q.scopeKey)) feedback(t('notTricky', asked(id)), '');   // right, but not asked this round
   else if (id) feedback(t('notInScope', asked(id), scopeLabel(Q.scopeKey)), 'bad');
   else if (cap && matchName(val)) feedback(t('isPref', byId[matchName(val)]), '');   // a prefecture's name: a nudge, not a mistake
   else {
@@ -3486,7 +3496,7 @@ function finishQuiz() {
   const correct = Q.type === 'all' ? Object.values(Q.status).filter(s => s === 'found').length : Q.firstTry;
   Q.result = { correct, total, pct: Math.round(correct / total * 100), ms: Q.t1 - Q.t0 };
   if (!Q.practice && !Q.gaveUp) {                 // a round that was given up never becomes a best score
-    const k = bestKey(Q.type, Q.scopeKey, Q.answer, Q.subject), prev = store.get(k, null), r = Q.result;
+    const k = bestKey(Q.type, Q.scopeKey, Q.answer, Q.subject, Q.tricky), prev = store.get(k, null), r = Q.result;
     if (!prev || r.pct > prev.pct || (r.pct === prev.pct && r.ms < prev.ms)) store.set(k, { pct: r.pct, ms: r.ms });
     Q.result.prevBest = prev;
   }
@@ -3509,19 +3519,20 @@ function renderRegionsLeft() {
 }
 
 function quizSetupHTML() {
-  const best = store.get(bestKey(setup.type, setup.scope, setup.answer, setup.subject), null), cap = setup.subject === 'cap';
+  const best = store.get(bestKey(setup.type, setup.scope, setup.answer, setup.subject, trickyOn()), null), cap = setup.subject === 'cap';
   return `<div class="panel-inner">
     <h2>${t('setupHead')}</h2>
     <div class="field"><span class="lbl">${t('subject')}</span><div class="seg" role="group" aria-label="${t('subject')}">
       <button type="button" data-subject="pref" aria-pressed="${!cap}">${t('subjPref')}</button>
-      <button type="button" data-subject="cap" aria-pressed="${cap}">${t('subjCap')}</button></div></div>
+      <button type="button" data-subject="cap" aria-pressed="${cap}">${t('subjCap')}</button></div>
+      ${cap ? `<label class="tricky"><input type="checkbox" id="tricky"${setup.tricky ? ' checked' : ''}> <span>${t('trickyOnly')} <span class="muted">· ${t('trickyHint', TRICKY.size)}</span></span></label>` : ''}</div>
     <fieldset class="choices-type" style="border:0;padding:0;margin:0">
       <legend class="sr-only">${t('game')}</legend>
       ${Object.entries(QTYPES).map(([k, t]) => `<label class="qtype"><input type="radio" name="qtype" value="${k}"${setup.type === k ? ' checked' : ''}><b>${t.title}</b><span>${t.desc}</span></label>`).join('')}
     </fieldset>
     <div class="field">
       <label for="scope">${t('scope')}</label>
-      <select id="scope"><option value="all"${setup.scope === 'all' ? ' selected' : ''}>${t('allOption')}</option>${REGIONS.map(r => `<option value="${esc(r.key)}"${setup.scope === r.key ? ' selected' : ''}>${esc(r.key)} ${esc(r.ja)} (${scopeIds(r.key).length})</option>`).join('')}</select>
+      <select id="scope"><option value="all"${setup.scope === 'all' ? ' selected' : ''}>${t('allOption', scopeIds('all').length)}</option>${REGIONS.map(r => `<option value="${esc(r.key)}"${setup.scope === r.key ? ' selected' : ''}>${esc(r.key)} ${esc(r.ja)} (${scopeIds(r.key).length})</option>`).join('')}</select>
     </div>
     ${setup.type === 'name' ? `<div class="field"><span class="lbl">${t('answerBy')}</span><div class="seg" role="group" aria-label="${t('answerBy')}">
       <button type="button" data-answer="choice" aria-pressed="${setup.answer === 'choice'}">${t('choice')}</button>
@@ -3538,7 +3549,7 @@ function quizSetupHTML() {
 /* the learner's ledger: best score for every game in every scope, kept in this browser. A perfect round carries the 全 seal. */
 let recordOpen = null;
 function bestOf(type, scope) {
-  const all = (type === 'name' ? ['choice', 'type'] : [setup.answer]).map(a => store.get(bestKey(type, scope, a, setup.subject), null)).filter(Boolean);
+  const all = (type === 'name' ? ['choice', 'type'] : [setup.answer]).map(a => store.get(bestKey(type, scope, a, setup.subject, trickyOn()), null)).filter(Boolean);
   return all.sort((a, b) => b.pct - a.pct || a.ms - b.ms)[0] || null;
 }
 function recordHTML() {
@@ -3555,7 +3566,7 @@ function recordHTML() {
   }).join('');
   if (recordOpen === null) recordOpen = !narrow.matches;   // folded on phones, where it would push the map down
   return `<details class="record"${recordOpen ? ' open' : ''}>
-    <summary><span>${t('record')}${setup.subject === 'cap' ? ' · ' + t('subjCap') : ''}</span><span class="best">${t('played', played, scopes.length * types.length)}</span></summary>
+    <summary><span>${t('record')}${setup.subject === 'cap' ? ' · ' + t(trickyOn() ? 'subjTricky' : 'subjCap') : ''}</span><span class="best">${t('played', played, scopes.length * types.length)}</span></summary>
     <table><thead><tr><th scope="col"><span class="sr-only">${t('region')}</span></th>${types.map(t => `<th scope="col" class="num${t === setup.type ? ' on' : ''}">${QTYPES[t].title}</th>`).join('')}</tr></thead>
     <tbody>${rows}</tbody></table>
   </details>`;
@@ -3643,7 +3654,8 @@ function renderQuizPanel() {
     panel.querySelectorAll('input[name="qtype"]').forEach(r => r.onchange = () => { setup.type = r.value; saveSetup(); });
     $('#scope').onchange = e => { setup.scope = e.target.value; saveSetup(); previewScope(); };
     panel.querySelectorAll('[data-answer]').forEach(b => b.onclick = () => { setup.answer = b.dataset.answer; saveSetup(); });
-    panel.querySelectorAll('[data-subject]').forEach(b => b.onclick = () => { setup.subject = b.dataset.subject; saveSetup(); paint(); });
+    panel.querySelectorAll('[data-subject]').forEach(b => b.onclick = () => { setup.subject = b.dataset.subject; saveSetup(); previewScope(); });
+    const tk = $('#tricky'); if (tk) tk.onchange = () => { setup.tricky = tk.checked; saveSetup(); previewScope(); };
     $('#start').onclick = () => startQuiz();
     $('.record').ontoggle = e => { recordOpen = e.target.open; };
     panel.querySelectorAll('.record [data-scope]').forEach(b => b.onclick = () => {   // a cell picks that game in that scope
@@ -3697,7 +3709,7 @@ function renderQuizPanel() {
 function previewScope() {
   if (mode !== 'quiz' || Q) return;
   paint();
-  if (setup.scope === 'all') resetView(); else fitBox(unionBox(scopeIds(setup.scope)), 0.08);
+  if (setup.scope === 'all') resetView(); else fitBox(unionBox(scopeIds(setup.scope, false)), 0.08);   // frame the whole region, tricky or not
 }
 document.addEventListener('keydown', e => {
   if (mode !== 'quiz' || !Q || Q.phase !== 'running' || Q.type !== 'name' || Q.answer !== 'choice') return;
