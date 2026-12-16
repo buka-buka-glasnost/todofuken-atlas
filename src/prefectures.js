@@ -368,7 +368,7 @@ const PREFS = [
 },
 {
   id: "13", en: "Tōkyō", ja: "東京都", kana: "とうきょうと", suf: "to", region: "Kantō",
-  cap: "Tokyo (Shinjuku)", capJa: "東京（新宿区）", capKana: "とうきょう", ll: [35.69, 139.69],
+  cap: "Tōkyō (Shinjuku)", capJa: "東京（新宿区）", capKana: "とうきょう", ll: [35.69, 139.69],
   pop: 14246219, pop20: 14047594, area: 2194.03, u15: 10.5, o65: 22.7,
   tag: "Japan's capital and one of the world's largest metropolises.",
   climate: "Humid subtropical: hot, humid summers with a June–July rainy season and typhoons in September; dry, sunny winters around 5 °C in January.",
@@ -757,7 +757,7 @@ const PREFS = [
 },
 {
   id: "26", en: "Kyōto", ja: "京都府", kana: "きょうとふ", suf: "fu", region: "Kansai",
-  cap: "Kyoto", capJa: "京都市", capKana: "きょうと", ll: [35.02, 135.76],
+  cap: "Kyōto", capJa: "京都市", capKana: "きょうと", ll: [35.02, 135.76],
   pop: 2502747, pop20: 2578087, area: 4612.20, u15: 10.6, o65: 29.8,
   tag: "Japan's imperial capital for over 1,000 years.",
   climate: "A basin climate: very muggy, hot summers and chilly winters that seem to rise from the ground ('soko-bie').",
@@ -787,7 +787,7 @@ const PREFS = [
 },
 {
   id: "27", en: "Ōsaka", ja: "大阪府", kana: "おおさかふ", suf: "fu", region: "Kansai",
-  cap: "Osaka", capJa: "大阪市", capKana: "おおさか", ll: [34.69, 135.50],
+  cap: "Ōsaka", capJa: "大阪市", capKana: "おおさか", ll: [34.69, 135.50],
   pop: 8764578, pop20: 8837685, area: 1905.32, u15: 11.1, o65: 27.6,
   tag: "'The nation's kitchen' — food, comedy and merchant spirit.",
   climate: "Hot, humid summers made hotter by the city, and mild winters.",
@@ -817,7 +817,7 @@ const PREFS = [
 },
 {
   id: "28", en: "Hyōgo", ja: "兵庫県", kana: "ひょうごけん", suf: "ken", region: "Kansai",
-  cap: "Kobe", capJa: "神戸市", capKana: "こうべ", ll: [34.69, 135.18],
+  cap: "Kōbe", capJa: "神戸市", capKana: "こうべ", ll: [34.69, 135.18],
   pop: 5323825, pop20: 5465002, area: 8401.02, u15: 11.5, o65: 30.2,
   tag: "Stretches from the Sea of Japan to the Inland Sea — Himeji Castle, Kobe and onsen.",
   climate: "Two faces: a snowy Sea of Japan coast in the north and a mild, dry Inland Sea coast in the south.",

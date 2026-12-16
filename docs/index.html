@@ -482,6 +482,7 @@ h2 { font-family: var(--f-display); font-size: 24px; font-weight: 800; margin: 0
   .app { height: auto; }
   .layout { grid-template-columns: minmax(0, 1fr); }
   .layout:not(.explore):not(.quiz-live) .panel { order: -1; }    /* setup and results lead; Start stays above the fold */
+  .qtype:not(:has(input:checked)) span { display: none; }         /* only the chosen game keeps its description, so Start still fits on the first screen */
   .layout.quiz-live .mapwrap { position: sticky; top: 0; z-index: 5; }   /* during play the map stays on screen above the answers */
   .layout.quiz-live #map { aspect-ratio: auto; height: 42vh; height: 42svh; max-height: none; }   /* svh: the URL bar sliding away does not resize the map mid-question */
   .panel { overflow: visible; }
@@ -966,7 +967,7 @@ const PREFS = [
 },
 {
   id: "13", en: "Tōkyō", ja: "東京都", kana: "とうきょうと", suf: "to", region: "Kantō",
-  cap: "Tokyo (Shinjuku)", capJa: "東京（新宿区）", capKana: "とうきょう", ll: [35.69, 139.69],
+  cap: "Tōkyō (Shinjuku)", capJa: "東京（新宿区）", capKana: "とうきょう", ll: [35.69, 139.69],
   pop: 14246219, pop20: 14047594, area: 2194.03, u15: 10.5, o65: 22.7,
   tag: "Japan's capital and one of the world's largest metropolises.",
   climate: "Humid subtropical: hot, humid summers with a June–July rainy season and typhoons in September; dry, sunny winters around 5 °C in January.",
@@ -1355,7 +1356,7 @@ const PREFS = [
 },
 {
   id: "26", en: "Kyōto", ja: "京都府", kana: "きょうとふ", suf: "fu", region: "Kansai",
-  cap: "Kyoto", capJa: "京都市", capKana: "きょうと", ll: [35.02, 135.76],
+  cap: "Kyōto", capJa: "京都市", capKana: "きょうと", ll: [35.02, 135.76],
   pop: 2502747, pop20: 2578087, area: 4612.20, u15: 10.6, o65: 29.8,
   tag: "Japan's imperial capital for over 1,000 years.",
   climate: "A basin climate: very muggy, hot summers and chilly winters that seem to rise from the ground ('soko-bie').",
@@ -1385,7 +1386,7 @@ const PREFS = [
 },
 {
   id: "27", en: "Ōsaka", ja: "大阪府", kana: "おおさかふ", suf: "fu", region: "Kansai",
-  cap: "Osaka", capJa: "大阪市", capKana: "おおさか", ll: [34.69, 135.50],
+  cap: "Ōsaka", capJa: "大阪市", capKana: "おおさか", ll: [34.69, 135.50],
   pop: 8764578, pop20: 8837685, area: 1905.32, u15: 11.1, o65: 27.6,
   tag: "'The nation's kitchen' — food, comedy and merchant spirit.",
   climate: "Hot, humid summers made hotter by the city, and mild winters.",
@@ -1415,7 +1416,7 @@ const PREFS = [
 },
 {
   id: "28", en: "Hyōgo", ja: "兵庫県", kana: "ひょうごけん", suf: "ken", region: "Kansai",
-  cap: "Kobe", capJa: "神戸市", capKana: "こうべ", ll: [34.69, 135.18],
+  cap: "Kōbe", capJa: "神戸市", capKana: "こうべ", ll: [34.69, 135.18],
   pop: 5323825, pop20: 5465002, area: 8401.02, u15: 11.5, o65: 30.2,
   tag: "Stretches from the Sea of Japan to the Inland Sea — Himeji Castle, Kobe and onsen.",
   climate: "Two faces: a snowy Sea of Japan coast in the north and a mild, dry Inland Sea coast in the south.",
@@ -2180,7 +2181,7 @@ const I18N = {
     outOfTries: (c, p) => `それは${c.ja}です。丸く囲んだのが${p.ja}です。`,
     tryAgain: (c, n) => `それは${c.ja}です。もう一度（残り${n}回）。`,
     correct: p => `正解：${p.ja}（${p.en}）。`, notQuite: p => `残念。正解は${p.ja}（${p.en}）です。`, itWas: p => `正解は${p.ja}（${p.en}）でした。`,
-    named: p => `${p.ja}（${p.en}）`, already: p => `${p.ja}はもう答えました。`, notInScope: (p, s) => `${p.ja}は${s}に含まれません。`, notTricky: p => `${p.ja}は県名と同じなので、難しいものには入りません。`,
+    named: p => `${p.ja}（${p.en}）`, already: p => `${p.ja}はもう答えました。`, notInScope: (p, s) => `${p.ja}は${s}に含まれません。`, notTricky: p => `${p.ja}は都道府県名と同じなので、難しいものには入りません。`,
     noSuchNear: (v, p) => `「${v}」という都道府県はありません。${p.ja}（${p.en}）のことですか？`, noSuch: v => `「${v}」という都道府県はありません。つづりを確かめるか、漢字かかなで入力してください。`,
     notPrefNear: (v, p) => `「${v}」は都道府県名ではありません。${p.ja}（${p.en}）のことですか？`, notPref: v => `「${v}」は都道府県名ではありません。つづりを確かめるか、漢字かかなで入力してください。`,
     circled: p => `丸く囲んだのが${p.ja}です。`,
@@ -2194,7 +2195,7 @@ const I18N = {
     cellAria: (title, scope, b) => `${title}、${scope}：${b ? `自己ベスト${b}` : '未プレイ'}`, inTime: (p, m) => `${p}%（${m}）`,
     findOnMap: '地図上で見つけてください。', showSkip: '答えを見てスキップ', whichCircled: '地図上で丸く囲まれた都道府県は？',
     subject: '出題', subjPref: '都道府県', subjCap: '県庁所在地',
-    trickyOnly: '難しいものだけ', trickyHint: n => `県名と違う${n}市`, subjTricky: '県庁所在地（難問）',
+    trickyOnly: '難しいものだけ', trickyHint: n => `都道府県名と違う${n}市`, subjTricky: '県庁所在地（難問）',
     qtypesCap: { find: ['地図で探す', '県庁所在地の名前が出ます。その都道府県を地図上で見つけてください。'], name: ['名前を当てる', '都道府県が光ります。その県庁所在地を選ぶか入力してください。'], all: ['全部答える', '思い出せる県庁所在地をすべて入力します。かかった時間を計ります。'] },
     capTypingNote: '入力は、長音の有無を問わないローマ字（Kofu、Kōfu、Koufu）、「-shi」や「city」の有無、漢字（甲府市、甲府）、かなで受け付けます。',
     askFindCap: p => `${p.capJa}がある都道府県を探してください。`, askNameCap: (i, n, p) => `第${i}問（全${n}問）。${p.ja}の県庁所在地は？`,
@@ -3537,11 +3538,11 @@ function quizSetupHTML() {
     ${setup.type === 'name' ? `<div class="field"><span class="lbl">${t('answerBy')}</span><div class="seg" role="group" aria-label="${t('answerBy')}">
       <button type="button" data-answer="choice" aria-pressed="${setup.answer === 'choice'}">${t('choice')}</button>
       <button type="button" data-answer="type" aria-pressed="${setup.answer === 'type'}">${t('typing')}</button></div></div>` : ''}
-    ${setup.type === 'all' || (setup.type === 'name' && setup.answer === 'type') ? `<p class="note">${t(cap ? 'capTypingNote' : 'typingNote')}</p>` : ''}
     <div class="row">
       <button type="button" class="btn primary" id="start">${t('start', QTYPES[setup.type].title)}</button>
       <span class="best">${best ? t('best', best.pct, mmss(best.ms)) : t('noBest')}</span>
     </div>
+    ${setup.type === 'all' || (setup.type === 'name' && setup.answer === 'type') ? `<p class="note">${t(cap ? 'capTypingNote' : 'typingNote')}</p>` : ''}
     <div class="legend-q"><span><i style="background:var(--ok-fill)"></i>${t('firstTry')}</span>${setup.type === 'find' ? `<span><i style="background:var(--late-fill)"></i>${t('foundAfter')}</span>` : ''}<span><i class="missed"></i>${t('missed')}</span></div>
     ${recordHTML()}
   </div>`;
