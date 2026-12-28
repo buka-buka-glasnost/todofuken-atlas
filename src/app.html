@@ -382,6 +382,8 @@ h2 { font-family: var(--f-display); font-size: 24px; font-weight: 800; margin: 0
 .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: var(--r-ctl); overflow: hidden; width: fit-content; }
 .seg button { border: 0; background: none; padding: 6px 14px; cursor: pointer; }
 .seg button + button { border-left: 1px solid var(--rule); }
+.weak { display: grid; gap: 6px; justify-items: start; }
+.weak .note { margin: 0; }
 .best { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 .status { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center; }
@@ -515,7 +517,7 @@ h2 { font-family: var(--f-display); font-size: 24px; font-weight: 800; margin: 0
 /* touch: every control is a comfortable thumb target */
 @media (pointer: coarse) {
   .tool-group button, .legend button, .co-list button, .callout .btn, .misslist button, .search input, .search-list [role="option"], .modes button, #drawer-close,
-  .onmap, .record button, .seg button, .tabs button, .field select { min-height: 44px; }
+  .onmap, .record button, .seg button, .tabs button, .field select, #panel .btn:not(.small) { min-height: 44px; }
   /* iOS zooms into any field under 16px and stays zoomed */
   input, select, .search input { font-size: 16px; }
   /* the capital link is inline text in the facts: a larger invisible hit area, the same layout */
@@ -691,6 +693,11 @@ const I18N = {
     cellAria: (title, scope, b) => `${title}, ${scope}: ${b ? `best ${b}` : 'not played yet'}`, inTime: (p, m) => `${p}% in ${m}`,
     findOnMap: 'Find it on the map.', showSkip: 'Show me &amp; skip', whichCircled: 'Which prefecture is circled on the map?',
     subject: 'Ask about', subjPref: 'Prefectures', subjCap: 'Capitals',
+    weakBtn: n => `Practice weak spots (${n})`, weakHint: 'Hatched on the map. Two right answers in a row take a name off the list.',
+    weakNone: 'No weak spots yet. Names you miss will collect here for practice.', weakElsewhere: (s, n) => `No weak spots in ${s}. All Japan has ${n}.`,
+    notInRound: p => `${p.en} isn't one of the names in this practice round.`,
+    weakCtx: s => `Weak spots · ${s}`, weakLeft: (c, n) => `${c ? `${c} cleared, ` : ''}${n} still to practice. Two right answers in a row clear a name.`,
+    weakDone: 'All cleared: no weak spots left here.', weakAgain: n => `Practice the ${n} left`,
     trickyOnly: 'Tricky ones only', trickyHint: n => `the ${n} not named like their prefecture`, subjTricky: 'Tricky capitals',
     qtypesCap: { find: ['Find it', 'We name a prefectural capital; you find its prefecture on the map.'], name: ['Name it', 'A prefecture lights up. Pick or type its capital.'], all: ['Name them all', 'Type every prefectural capital you can remember. The clock shows how long you take.'] },
     capTypingNote: 'Typing accepts romaji with or without long vowels (Kofu, Kōfu, Koufu), with or without -shi or “city”, as well as kanji (甲府市, 甲府) and kana.',
@@ -776,6 +783,11 @@ const I18N = {
     cellAria: (title, scope, b) => `${title}、${scope}：${b ? `自己ベスト${b}` : '未プレイ'}`, inTime: (p, m) => `${p}%（${m}）`,
     findOnMap: '地図上で見つけてください。', showSkip: '答えを見てスキップ', whichCircled: '地図上で丸く囲まれた都道府県は？',
     subject: '出題', subjPref: '都道府県', subjCap: '県庁所在地',
+    weakBtn: n => `苦手を練習（${n}）`, weakHint: '地図上の斜線が苦手なところです。2回続けて正解すると外れます。',
+    weakNone: '苦手はまだありません。間違えた名前がここに集まります。', weakElsewhere: (s, n) => `${s}に苦手はありません。全国では${n}あります。`,
+    notInRound: p => `${p.ja}は、この練習には含まれていません。`,
+    weakCtx: s => `苦手の練習 · ${s}`, weakLeft: (c, n) => `${c ? `${c}つ克服、` : ''}残り${n}。2回続けて正解すると外れます。`,
+    weakDone: 'すべて克服しました。ここに苦手はもうありません。', weakAgain: n => `残り${n}を練習`,
     trickyOnly: '難しいものだけ', trickyHint: n => `都道府県名と違う${n}市`, subjTricky: '県庁所在地（難問）',
     qtypesCap: { find: ['地図で探す', '県庁所在地の名前が出ます。その都道府県を地図上で見つけてください。'], name: ['名前を当てる', '都道府県が光ります。その県庁所在地を選ぶか入力してください。'], all: ['全部答える', '思い出せる県庁所在地をすべて入力します。かかった時間を計ります。'] },
     capTypingNote: '入力は、長音の有無を問わないローマ字（Kofu、Kōfu、Koufu）、「-shi」や「city」の有無、漢字（甲府市、甲府）、かなで受け付けます。',
@@ -1275,6 +1287,7 @@ function paint() {
     placeEl[pl.id].classList.toggle('open', !quiz && pl.id === placeOn && cardView === 'place');
   });
   if (placeOn && cardView === 'place') gPlaces.appendChild(placeEl[placeOn]);   // the open place on top of its neighbours
+  const weakNow = new Set(quiz && !Q ? weakIds(setup.scope) : []);
   PREFS.forEach(p => {
     const cls = ['pref'];
     let labOn = false;
@@ -1283,6 +1296,7 @@ function paint() {
       if (exploreRegion && p.region !== exploreRegion) cls.push('fade');
     } else if (!Q) {
       if ((setup.scope !== 'all' && p.region !== setup.scope) || (trickyOn() && !TRICKY.has(p.id))) cls.push('dim');   // preview of the chosen region (and of the tricky capitals)
+      else if (weakNow.has(p.id)) cls.push('st-missed');   // and of the weak spots in it
     } else {
       if (!Q.scope.has(p.id)) cls.push('dim');
       const st = Q.status[p.id];
@@ -1950,16 +1964,35 @@ const bestKey = (type, scope, answer, subject, tricky) => `best.${subject === 'c
 const mmss = ms => { const s = Math.floor(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 let timer = 0;
 
+/* weak spots: what the learner misses, remembered across rounds and games, one list per subject. The number is how many
+   first-try answers in a row are still needed: a miss, or a find after a wrong click, sets it to 2, and at 0 the name leaves. */
+const weakKey = () => 'weak.' + (isCapQ() ? 'cap' : 'pref');
+const weakIds = scope => { const w = store.get(weakKey(), null) || {}; return scopeIds(scope).filter(id => w[id] > 0); };
+function trackWeak(id, st) {
+  const w = store.get(weakKey(), null) || {}, had = w[id] > 0;
+  if (st !== 'found') w[id] = 2;
+  else if (had && --w[id] <= 0) { delete w[id]; Q.cleared++; }
+  else if (!had) return;
+  store.set(weakKey(), w);
+}
+/* one answer settled: found (first try), late or missed */
+function settle(id, st) {
+  Q.status[id] = st;
+  if (st === 'missed') Q.misses.push(id);
+  trackWeak(id, st);
+}
+
 function startQuiz(opts = {}) {
-  const ids = opts.pool ? [...opts.pool] : scopeIds(setup.scope, setup.subject === 'cap' && !!setup.tricky);   // practice rounds play only the misses
+  const all = scopeIds(setup.scope, setup.subject === 'cap' && !!setup.tricky);
+  const ids = opts.pool ? [...opts.pool] : all;                      // practice rounds ask only the misses or the weak spots…
   if (!ids.length) return;                                           // never a round with no questions
   Q = {
     type: setup.type, answer: setup.answer, scopeKey: setup.scope, subject: setup.subject, tricky: setup.subject === 'cap' && !!setup.tricky,
-    scope: new Set(ids), pool: opts.pool ? shuffle(opts.pool) : shuffle(ids), practice: !!opts.pool,
+    scope: new Set(setup.type === 'all' ? ids : all), pool: shuffle(ids), practice: !!opts.pool, weak: !!opts.weak, cleared: 0,   // …but the answer is still picked from the whole region
     idx: -1, current: null, tries: 0, status: {}, firstTry: 0, misses: [],
     t0: Date.now(), t1: 0, phase: 'running', locked: false, flash: null, reveal: null, feedback: '', fbClass: ''
   };
-  if (setup.scope === 'all') resetView(); else fitBox(unionBox(opts.pool ? ids : scopeIds(setup.scope, false)), 0.08);
+  if (setup.scope === 'all') resetView(); else fitBox(unionBox(scopeIds(setup.scope, false)), 0.08);
   clearInterval(timer);
   timer = setInterval(() => { const c = $('#clock'); if (c && Q && Q.phase === 'running') c.textContent = mmss(Date.now() - Q.t0); }, 250);
   if (Q.type === 'all') { renderQuiz(); paint(); } else nextQuestion();
@@ -2003,7 +2036,7 @@ function findClick(id) {
   const target = byId[Q.current];
   if (id === Q.current) {
     const first = Q.tries === 0;
-    Q.status[id] = first ? 'found' : 'late';
+    settle(id, first ? 'found' : 'late');
     if (first) Q.firstTry++;
     feedback(t((isCapQ() ? 'capF' : 'f') + (first ? 'oundFirst' : 'oundLate'), target), 'ok');
     Q.locked = true; paint(); updateProgress();
@@ -2014,7 +2047,7 @@ function findClick(id) {
   flash(id);
   const clicked = byId[id];
   if (Q.tries >= 3) {
-    Q.status[Q.current] = 'missed'; Q.misses.push(Q.current); Q.reveal = Q.current; Q.locked = true;
+    settle(Q.current, 'missed'); Q.reveal = Q.current; Q.locked = true;
     feedback(t(isCapQ() ? 'capOutOfTries' : 'outOfTries', clicked, target), 'bad');
     paint(); updateProgress();
     nextAfter(1900);
@@ -2027,10 +2060,10 @@ function nameAnswer(id) {
   const target = asked(Q.current);
   Q.locked = true;
   if (id === Q.current) {
-    Q.status[Q.current] = 'found'; Q.firstTry++;
+    settle(Q.current, 'found'); Q.firstTry++;
     feedback(t('correct', target), 'ok');
   } else {
-    Q.status[Q.current] = 'missed'; Q.misses.push(Q.current);
+    settle(Q.current, 'missed');
     feedback(id ? t('notQuite', target) : t('itWas', target), 'bad');
   }
   if (Q.answer === 'choice') {
@@ -2045,7 +2078,7 @@ function nameAnswer(id) {
 function allInput(val, submitted) {
   const id = matchAns(val), cap = isCapQ();
   if (id && Q.scope.has(id) && !Q.status[id]) {
-    Q.status[id] = 'found'; Q.lastFound = id;
+    settle(id, 'found'); Q.lastFound = id;
     $('#answer').value = '';
     feedback(cap ? t('capNamed', byId[id]) : t('named', byId[id]), 'ok');
     paint();
@@ -2056,6 +2089,7 @@ function allInput(val, submitted) {
   }
   if (!submitted || !val.trim()) return;
   if (id && Q.status[id]) feedback(t('already', asked(id)), '');
+  else if (id && Q.practice) feedback(t('notInRound', asked(id)), '');   // a practice round asks only some of the region
   else if (id && Q.tricky && !TRICKY.has(id) && (Q.scopeKey === 'all' || byId[id].region === Q.scopeKey)) feedback(t('notTricky', asked(id)), '');   // right, but not asked this round
   else if (id) feedback(t('notInScope', asked(id), scopeLabel(Q.scopeKey)), 'bad');
   else if (cap && matchName(val)) feedback(t('isPref', byId[matchName(val)]), '');   // a prefecture's name: a nudge, not a mistake
@@ -2067,7 +2101,8 @@ function allInput(val, submitted) {
 }
 function giveUp() {
   if (!Q || Q.phase !== 'running') return;
-  [...Q.scope].forEach(id => { if (!Q.status[id]) { Q.status[id] = 'missed'; Q.misses.push(id); } });
+  const tried = Object.keys(Q.status).length >= Q.scope.size / 2;   // giving up early says little about the rest, so those are not weak spots
+  [...Q.scope].forEach(id => { if (!Q.status[id]) { if (tried) settle(id, 'missed'); else { Q.status[id] = 'missed'; Q.misses.push(id); } } });
   Q.gaveUp = true;
   finishQuiz();
 }
@@ -2100,6 +2135,11 @@ function renderRegionsLeft() {
   }).join('');
 }
 
+function weakHTML() {
+  const n = weakIds(setup.scope).length, all = n ? n : weakIds('all').length;
+  return n ? `<div class="weak"><button type="button" class="btn" id="weak">${t('weakBtn', n)}</button><p class="note">${t('weakHint')}</p></div>`
+    : `<p class="note">${all ? t('weakElsewhere', esc(scopeLabel(setup.scope)), all) : t('weakNone')}</p>`;
+}
 function quizSetupHTML() {
   const best = store.get(bestKey(setup.type, setup.scope, setup.answer, setup.subject, trickyOn()), null), cap = setup.subject === 'cap';
   return `<div class="panel-inner">
@@ -2123,6 +2163,7 @@ function quizSetupHTML() {
       <button type="button" class="btn primary" id="start">${t('start', QTYPES[setup.type].title)}</button>
       <span class="best">${best ? t('best', best.pct, mmss(best.ms)) : t('noBest')}</span>
     </div>
+    ${weakHTML()}
     ${setup.type === 'all' || (setup.type === 'name' && setup.answer === 'type') ? `<p class="note">${t(cap ? 'capTypingNote' : 'typingNote')}</p>` : ''}
     <div class="legend-q"><span><i style="background:var(--ok-fill)"></i>${t('firstTry')}</span>${setup.type === 'find' ? `<span><i style="background:var(--late-fill)"></i>${t('foundAfter')}</span>` : ''}<span><i class="missed"></i>${t('missed')}</span></div>
     ${recordHTML()}
@@ -2153,6 +2194,7 @@ function recordHTML() {
     <tbody>${rows}</tbody></table>
   </details>`;
 }
+const roundLabel = () => Q.weak ? t('weakCtx', scopeLabel(Q.scopeKey)) : Q.practice ? t('practiceMisses') : scopeLabel(Q.scopeKey);
 function quizRunHTML() {
   const t = byId[Q.current], cap = isCapQ(), a = Q.current && asked(Q.current);   // Name them all has no current question
   let body = '';
@@ -2181,7 +2223,7 @@ function quizRunHTML() {
       <button type="button" class="btn small" id="quit">${tr('quit')}</button>
     </div>
     ${body}
-    <p class="context">${esc(QTYPES[Q.type].title)} · ${esc(subjectPart())}${esc(Q.practice ? tr('practiceMisses') : scopeLabel(Q.scopeKey))}</p>
+    <p class="context">${esc(QTYPES[Q.type].title)} · ${esc(subjectPart())}${esc(roundLabel())}</p>
   </div>`;
 }
 function quizDoneHTML() {
@@ -2194,16 +2236,17 @@ function quizDoneHTML() {
     .map(([g, ids]) => `<div class="missgroup"><span>${esc(g.key)} <span lang="ja">${esc(g.ja)}</span> · ${ids.length}</span><div class="misslist">${ids.map(id => `<button type="button" data-open="${id}">${esc(asked(id).en)} <span lang="ja">${esc(asked(id).ja)}</span></button>`).join('')}</div></div>`).join('');
   const missBtns = missed.length ? `<div class="missgroups">${missGroups}</div>` : '';
   const prev = r.prevBest;
-  let bestLine = Q.gaveUp ? t('gaveUpLine') : Q.practice ? t('practiceLine') : (!prev ? t('firstScore') : (r.pct > prev.pct || (r.pct === prev.pct && r.ms < prev.ms)) ? t('newBest', prev.pct, mmss(prev.ms)) : t('bestSoFar', prev.pct, mmss(prev.ms)));
+  const left = Q.weak ? weakIds(Q.scopeKey).length : 0;
+  let bestLine = Q.weak ? (left ? t('weakLeft', Q.cleared, left) : t('weakDone')) : Q.gaveUp ? t('gaveUpLine') : Q.practice ? t('practiceLine') : (!prev ? t('firstScore') : (r.pct > prev.pct || (r.pct === prev.pct && r.ms < prev.ms)) ? t('newBest', prev.pct, mmss(prev.ms)) : t('bestSoFar', prev.pct, mmss(prev.ms)));
   return `<div class="panel-inner">
     <div class="result">
-      <div><div class="score">${r.correct}<small> / ${r.total}</small></div><div class="muted">${perfect && !stamp ? t('perfectRound') : ''}${t('resultLine', r.pct, Q.type === 'all', mmss(r.ms))}</div><p class="context">${esc(QTYPES[Q.type].title)} · ${esc(subjectPart())}${esc(Q.practice ? t('practiceMisses') : scopeLabel(Q.scopeKey))}</p></div>
+      <div><div class="score">${r.correct}<small> / ${r.total}</small></div><div class="muted">${perfect && !stamp ? t('perfectRound') : ''}${t('resultLine', r.pct, Q.type === 'all', mmss(r.ms))}</div><p class="context">${esc(QTYPES[Q.type].title)} · ${esc(subjectPart())}${esc(roundLabel())}</p></div>
       ${stamp ? `<div class="hanko-wrap"><div class="hanko" lang="ja" role="img" aria-label="${t('hankoAria')}">全問<br>正解</div><span>${t('perfect')}</span></div>` : ''}
     </div>
     <p class="muted" style="margin:0">${esc(bestLine)}</p>
     <div class="row">
-      <button type="button" class="btn primary" id="again">${t('again')}</button>
-      ${missBtns ? `<button type="button" class="btn" id="practice">${t('practice', missed.length)}</button>` : ''}
+      <button type="button" class="btn primary" id="again">${left ? t('weakAgain', left) : t('again')}</button>
+      ${missBtns && !Q.weak ? `<button type="button" class="btn" id="practice">${t('practice', missed.length)}</button>` : ''}
       <button type="button" class="btn ghost" id="settings">${t('changeGame')}</button>
     </div>
     ${!missBtns ? '' : missed.length > 12
@@ -2239,6 +2282,7 @@ function renderQuizPanel() {
     panel.querySelectorAll('[data-subject]').forEach(b => b.onclick = () => { setup.subject = b.dataset.subject; saveSetup(); previewScope(); });
     const tk = $('#tricky'); if (tk) tk.onchange = () => { setup.tricky = tk.checked; saveSetup(); previewScope(); };
     $('#start').onclick = () => startQuiz();
+    if ($('#weak')) $('#weak').onclick = () => startQuiz({ pool: weakIds(setup.scope), weak: true });
     $('.record').ontoggle = e => { recordOpen = e.target.open; };
     panel.querySelectorAll('.record [data-scope]').forEach(b => b.onclick = () => {   // a cell picks that game in that scope
       const scope = b.dataset.scope, moved = scope !== setup.scope;
@@ -2250,7 +2294,7 @@ function renderQuizPanel() {
   if (Q.phase === 'running') {
     panel.innerHTML = quizRunHTML();
     twoStep($('#quit'), t('quitAsk'), () => { clearInterval(timer); Q = null; renderQuiz(); paint(); previewScope(); }, () => Object.keys(Q.status).length > 0);
-    if (Q.type === 'find') $('#skip').onclick = () => { if (Q.locked) return; Q.tries = 2; const t = byId[Q.current]; Q.status[Q.current] = 'missed'; Q.misses.push(Q.current); Q.reveal = Q.current; Q.locked = true; feedback(tr(isCapQ() ? 'capCircled' : 'circled', t), 'bad'); paint(); updateProgress(); nextAfter(1700); };
+    if (Q.type === 'find') $('#skip').onclick = () => { if (Q.locked) return; Q.tries = 2; const t = byId[Q.current]; settle(Q.current, 'missed'); Q.reveal = Q.current; Q.locked = true; feedback(tr(isCapQ() ? 'capCircled' : 'circled', t), 'bad'); paint(); updateProgress(); nextAfter(1700); };
     if (Q.type === 'name') {
       if (Q.answer === 'choice') panel.querySelectorAll('#answers button').forEach(b => b.onclick = () => nameAnswer(b.dataset.id));
       else {
@@ -2282,7 +2326,7 @@ function renderQuizPanel() {
     return;
   }
   panel.innerHTML = quizDoneHTML();
-  $('#again').onclick = () => startQuiz();
+  $('#again').onclick = () => { const left = Q.weak ? weakIds(Q.scopeKey) : []; startQuiz(left.length ? { pool: left, weak: true } : {}); };
   if ($('#practice')) $('#practice').onclick = () => startQuiz({ pool: [...new Set(Q.misses)] });
   $('#settings').onclick = () => { Q = null; renderQuiz(); paint(); previewScope(); };
   const capRound = Q.subject === 'cap';   // a missed capital opens the capital's own card

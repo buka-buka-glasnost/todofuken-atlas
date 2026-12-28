@@ -366,6 +366,9 @@ Paper panel up to 440px over the map's right edge, sliding in 300ms and out 200m
 ### Your record (quiz setup)
 The learner's ledger under the game choices: one row per scope (All Japan and the eight regions, each with its swatch and kanji) and one column per game, holding the best score kept in this browser. A ruled table in 13px with right-aligned tabular figures, a muted dash for a game not yet played, and a "n of 27 played" count in the summary. Prefectures and capitals keep separate records: the table shows the one chosen under Ask about, and its summary reads "Your record · Capitals" for the capitals ("· Tricky capitals" with the checkbox ticked, a third record of its own). The chosen game's column header and the chosen scope's row turn indigo, their shared cell sits on `ai-soft`, and every cell is a button that picks that game in that scope. A 100% cell carries a 17px vermilion 全 seal, the hanko in miniature. It is a `<details>`, open on desktop and folded on phones so the map stays near the top.
 
+### Weak spots (quiz setup)
+Under the Start row, a secondary button "Practice weak spots (n)" with a 13px note; with none in the chosen region, only a muted line saying so. The setup map previews them with the missed hatch, inside the chosen region. Practice rounds (weak spots or a round's misses) ask only those names but keep the whole region lit and clickable in Find it, so the answer is never given away; decoys in Name it come from the region too. The result line says how many were cleared and how many are left, and the primary button becomes "Practice the n left" while any remain.
+
 ### Quiz feedback
 - **Answer cards:** two-column 10px cards with a key hint, bold name and muted reading; right answers fill `ok-fill` with an `ok` border, wrong ones `bad-fill` with a `bad` border.
 - **Progress:** a 6px rule track with an indigo fill that grows 300ms.
