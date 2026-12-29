@@ -3381,9 +3381,10 @@ let timer = 0;
 /* weak spots: what the learner misses, remembered across rounds and games, one list per subject. The number is how many
    first-try answers in a row are still needed: a miss, or a find after a wrong click, sets it to 2, and at 0 the name leaves. */
 const weakKey = () => 'weak.' + (isCapQ() ? 'cap' : 'pref');
-const weakIds = scope => { const w = store.get(weakKey(), null) || {}; return scopeIds(scope).filter(id => w[id] > 0); };
+const weakList = () => { const w = store.get(weakKey(), null); return w && typeof w === 'object' && !Array.isArray(w) ? w : {}; };   // damaged data starts a fresh list
+const weakIds = scope => { const w = weakList(); return scopeIds(scope).filter(id => w[id] > 0); };
 function trackWeak(id, st) {
-  const w = store.get(weakKey(), null) || {}, had = w[id] > 0;
+  const w = weakList(), had = w[id] > 0;
   if (st !== 'found') w[id] = 2;
   else if (had && --w[id] <= 0) { delete w[id]; Q.cleared++; }
   else if (!had) return;
