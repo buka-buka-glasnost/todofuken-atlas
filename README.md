@@ -48,14 +48,17 @@ src/flags/            the 47 prefectural flags (NN.svg) and their credits (credi
 src/places.json       each capital and landmark: lat/lon, Japanese name, Wikipedia article and summary
 tools/build-map.mjs   turns boundary data into src/shapes.json
 tools/build-app.mjs   inlines everything into the template -> dist/ and docs/
+tools/build-preview.mjs  draws docs/preview.png, the picture shown when the link is shared
 dist/                 the built, self-contained page
 docs/index.html       the same page with a fuller <head>, served by GitHub Pages
+docs/preview.png      the link preview, 1200x630
 ```
 
 ## Building
 
 ```bash
 node tools/build-app.mjs           # rebuild dist/ and docs/index.html after editing src/
+node tools/build-preview.mjs       # redraw docs/preview.png (then open http://localhost:8420), only if the map or colours change
 ```
 
 The build inlines the prefecture data, the map, the flags (as data URIs) and the places, which it projects onto the map with the projection stored in `src/shapes.json`. It stops with an error if a flag file is missing or if `src/places.json` and `src/prefectures.js` disagree.

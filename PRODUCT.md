@@ -37,6 +37,7 @@ A bilingual atlas built for learners of Japanese: every prefecture is shown with
 - Places in `src/places.json`: locations, Japanese names, Wikipedia links and summaries for the 47 capitals and 282 sights (Wikidata and Wikipedia), with capital populations.
 - The 47 prefectural flags in `src/flags/` (Wikimedia Commons; Kagawa and Hiroshima redrawn from the prefectures' specifications).
 - Data sources listed in `README.md` (Statistics Bureau of Japan, GSI, JMA, Wikidata, Wikipedia, Wikimedia Commons).
+- A link-preview picture at `docs/preview.png` (title and region-coloured map), drawn from the app's own data and colours by `tools/build-preview.mjs`.
 - A screenshot at `docs/screenshot.png` (an older version of the layout, from before the drawer, flags, places, the woodblock-map look and the Japanese interface; not used by the page).
 - No user testimonials, usage numbers or reviews exist; none should be invented.
 

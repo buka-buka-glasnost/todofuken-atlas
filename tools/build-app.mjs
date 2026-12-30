@@ -14,7 +14,10 @@ fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
 fs.writeFileSync(path.join(root, 'dist/todofuken-atlas.html'), out);
 console.log('wrote dist/todofuken-atlas.html', (out.length / 1024).toFixed(0) + ' KB');
 
-// GitHub Pages serves docs/index.html: the same page with a fuller head (description, safe areas on phones)
+// GitHub Pages serves docs/index.html: the same page with a fuller head (description, link preview, safe areas on phones)
+const SITE = 'https://buka-buka-glasnost.github.io/todofuken-atlas/';   // link previews need absolute addresses
+const ABOUT = "Learn Japan's 47 prefectures with map quizzes and a clickable explorer.";
+if (!fs.existsSync(path.join(root, 'docs/preview.png'))) throw new Error('docs/preview.png is missing: run node tools/build-preview.mjs');
 const head = /^<!doctype html>\r?\n<html lang="en">\r?\n<meta charset="utf-8">\r?\n<meta name="viewport"[^\n]*\n/;
 if (!head.test(out)) throw new Error('src/app.html no longer starts with the expected doctype/charset/viewport lines');
 // the template's own head lines (title, theme colours, icon, fonts) belong in <head>: browsers ignore theme-color in <body>
@@ -25,7 +28,19 @@ const page = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Learn Japan's 47 prefectures with map quizzes and a clickable explorer.">
+<meta name="description" content="${ABOUT}">
+<link rel="canonical" href="${SITE}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Todōfuken Atlas">
+<meta property="og:title" content="Todōfuken Atlas · 都道府県">
+<meta property="og:description" content="${ABOUT}">
+<meta property="og:url" content="${SITE}">
+<meta property="og:image" content="${SITE}preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A map of Japan with its 47 prefectures coloured by region, beside the title 都道府県 Todōfuken Atlas.">
+<meta name="twitter:card" content="summary_large_image">
 ${headLines}<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
