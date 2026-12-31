@@ -104,8 +104,7 @@ Run the build after any of these.
 
 ## Data sources
 
-- Population: 2025 Population Census, preliminary counts (Statistics Bureau of Japan, May 2026); 2020 Census for change.
-- Age shares: Population Estimates, 1 October 2024 (Statistics Bureau of Japan).
+- Population and age shares: 2025 Population Census, final results (Statistics Bureau of Japan, 29 September 2026); 2020 Census for change.
 - Area: Geospatial Information Authority of Japan (GSI).
 - Boundaries: GSI Global Map Japan, via the `jpn-atlas` npm package (BSD-3-Clause).
 - Forecast links: Japan Meteorological Agency.

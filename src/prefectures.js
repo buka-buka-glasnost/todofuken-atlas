@@ -1,6 +1,6 @@
 // Prefecture data for the Japan Prefectures app.
-// Population: 2025 Population Census, preliminary counts (Statistics Bureau of Japan, May 2026) and 2020 Census.
-// Age shares (<15, 65+): Population Estimates, 1 Oct 2024 (Statistics Bureau of Japan, Table 10).
+// Population: 2025 Population Census, final counts (Statistics Bureau of Japan, 29 September 2026) and 2020 Census.
+// Age shares (<15, 15–64, 65+): the same 2025 Census, unknown ages imputed by the bureau. Each is rounded, so a row may add up to 99.9 or 100.1.
 // Area (km²): Geospatial Information Authority of Japan, via Wikipedia "Prefectures of Japan".
 // Everything else: general reference knowledge, written for this app.
 //
@@ -11,7 +11,7 @@ const PREFS = [
 {
   id: "01", en: "Hokkaidō", ja: "北海道", kana: "ほっかいどう", suf: "dō", region: "Hokkaidō",
   cap: "Sapporo", capJa: "札幌市", capKana: "さっぽろ", ll: [43.06, 141.35],
-  pop: 4985419, pop20: 5224614, area: 83424.44, u15: 9.9, o65: 33.3,
+  pop: 4980272, pop20: 5224614, area: 83424.44, u15: 9.5, mid: 56.9, o65: 33.5,
   tag: "Japan's wild northern frontier: vast farmland, powder snow and the country's best seafood and dairy.",
   climate: "Subarctic and continental. Long, snowy winters (Sapporo averages about −3 °C in January) and mild, fairly dry summers with no real rainy season. Drift ice reaches the Sea of Okhotsk coast in February–March.",
   season: "February for snow festivals and drift ice; July for lavender and cool summer escapes.",
@@ -41,7 +41,7 @@ const PREFS = [
 {
   id: "02", en: "Aomori", ja: "青森県", kana: "あおもりけん", suf: "ken", region: "Tōhoku",
   cap: "Aomori", capJa: "青森市", capKana: "あおもり", ll: [40.82, 140.74],
-  pop: 1140395, pop20: 1237984, area: 9645.64, u15: 9.8, o65: 35.7,
+  pop: 1139461, pop20: 1237984, area: 9645.64, u15: 9.4, mid: 54.3, o65: 36.3,
   tag: "Japan's apple capital at the northern tip of Honshū.",
   climate: "Aomori City is one of the snowiest cities on Earth, with several metres of snow each winter. Summers are short and mild; the Pacific side around Hachinohe is drier but gets cool, damp \"yamase\" winds.",
   season: "Late April for Hirosaki's cherry blossoms; early August for the Nebuta festival; October for Oirase's autumn leaves.",
@@ -71,7 +71,7 @@ const PREFS = [
 {
   id: "03", en: "Iwate", ja: "岩手県", kana: "いわてけん", suf: "ken", region: "Tōhoku",
   cap: "Morioka", capJa: "盛岡市", capKana: "もりおか", ll: [39.70, 141.15],
-  pop: 1125502, pop20: 1210534, area: 15275.01, u15: 10.1, o65: 35.4,
+  pop: 1124652, pop20: 1210534, area: 15275.01, u15: 9.8, mid: 54.4, o65: 35.8,
   tag: "Japan's second-largest prefecture, with a golden temple and the rugged Sanriku coast.",
   climate: "Cold winters, especially inland where Morioka regularly drops below −10 °C. The Sanriku coast has less snow but cool summer \"yamase\" winds. The coast is exposed to tsunami and was devastated in 2011.",
   season: "Spring and autumn for Hiraizumi; early June for the Chagu Chagu Umakko horse parade in Morioka.",
@@ -100,7 +100,7 @@ const PREFS = [
 {
   id: "04", en: "Miyagi", ja: "宮城県", kana: "みやぎけん", suf: "ken", region: "Tōhoku",
   cap: "Sendai", capJa: "仙台市", capKana: "せんだい", ll: [38.27, 140.87],
-  pop: 2227240, pop20: 2301996, area: 7282.29, u15: 10.8, o65: 29.6,
+  pop: 2225414, pop20: 2301996, area: 7282.29, u15: 10.5, mid: 59.7, o65: 29.8,
   tag: "Home of Sendai, the \"City of Trees\" and Tōhoku's largest city.",
   climate: "Mild for Tōhoku: Sendai sees little snow and has cool, pleasant summers, though the Pacific coast can be grey when yamase winds blow in early summer.",
   season: "6–8 August for Sendai Tanabata; autumn for Naruko Gorge.",
@@ -130,11 +130,11 @@ const PREFS = [
 {
   id: "05", en: "Akita", ja: "秋田県", kana: "あきたけん", suf: "ken", region: "Tōhoku",
   cap: "Akita", capJa: "秋田市", capKana: "あきた", ll: [39.72, 140.10],
-  pop: 882100, pop20: 959502, area: 11637.52, u15: 8.8, o65: 39.5,
+  pop: 881470, pop20: 959502, area: 11637.52, u15: 8.5, mid: 51.5, o65: 40,
   tag: "Snow country of rice, sake, samurai towns — and the namahage.",
   climate: "Sea of Japan climate: grey, snowy winters (very heavy inland around Yokote) and warm summers. Akita has some of the fewest hours of sunshine in Japan.",
   season: "Late April for Kakunodate's weeping cherries; 3–6 August for the Kantō festival; February for Yokote's snow huts (kamakura).",
-  history: "Akita Castle was founded in 733 as a frontier fort. In 1602 Tokugawa Ieyasu moved the Satake clan here from Hitachi, and they ruled until the Meiji era. Rice, cedar timber and mining made the region prosperous. Today Akita has Japan's oldest population, with almost 40% of residents aged 65 or over.",
+  history: "Akita Castle was founded in 733 as a frontier fort. In 1602 Tokugawa Ieyasu moved the Satake clan here from Hitachi, and they ruled until the Meiji era. Rice, cedar timber and mining made the region prosperous. Today Akita has Japan's oldest population, with 40% of residents aged 65 or over.",
   sights: [
     ["Kakunodate", "Samurai residences lined with black walls and weeping cherries."],
     ["Lake Tazawa", "Japan's deepest lake at 423 m, with the golden Tatsuko statue."],
@@ -160,7 +160,7 @@ const PREFS = [
 {
   id: "06", en: "Yamagata", ja: "山形県", kana: "やまがたけん", suf: "ken", region: "Tōhoku",
   cap: "Yamagata", capJa: "山形市", capKana: "やまがた", ll: [38.24, 140.36],
-  pop: 993127, pop20: 1068027, area: 9323.15, u15: 10.4, o65: 35.6,
+  pop: 992297, pop20: 1068027, area: 9323.15, u15: 10.1, mid: 53.8, o65: 36.1,
   tag: "Cherry country of mountain temples, snow monsters and onsen.",
   climate: "Inland basins with hot summers and very snowy winters. Yamagata City held Japan's national heat record (40.8 °C) from 1933 to 2007. On Mt. Zaō, frozen rime coats trees into \"snow monsters\".",
   season: "June–July for cherries; January–February for Zaō's snow monsters; winter for Ginzan Onsen under snow.",
@@ -190,7 +190,7 @@ const PREFS = [
 {
   id: "07", en: "Fukushima", ja: "福島県", kana: "ふくしまけん", suf: "ken", region: "Tōhoku",
   cap: "Fukushima", capJa: "福島市", capKana: "ふくしま", ll: [37.75, 140.47],
-  pop: 1711937, pop20: 1833152, area: 13784.14, u15: 10.5, o65: 33.7,
+  pop: 1710242, pop20: 1833152, area: 13784.14, u15: 10.3, mid: 55.6, o65: 34.1,
   tag: "Japan's third-largest prefecture — samurai Aizu, peaches and five-coloured lakes.",
   climate: "Three distinct zones: the mild Pacific coast (Hamadōri), the central basins with hot summers (Nakadōri), and snowy Aizu in the west.",
   season: "April for Hanamiyama's blossoms; July–August for peaches; October for Bandai's autumn colours.",
@@ -220,7 +220,7 @@ const PREFS = [
 {
   id: "08", en: "Ibaraki", ja: "茨城県", kana: "いばらきけん", suf: "ken", region: "Kantō",
   cap: "Mito", capJa: "水戸市", capKana: "みと", ll: [36.34, 140.45],
-  pop: 2791207, pop20: 2867009, area: 6097.39, u15: 10.8, o65: 30.9,
+  pop: 2789856, pop20: 2867009, area: 6097.39, u15: 10.5, mid: 58.5, o65: 30.9,
   tag: "Natto, melons and science city Tsukuba.",
   climate: "Mild Pacific climate with hot, humid summers and dry, sunny winters; rare snow.",
   season: "February–March for Kairakuen's plum blossoms; late April for blue nemophila at Hitachi Seaside Park.",
@@ -250,7 +250,7 @@ const PREFS = [
 {
   id: "09", en: "Tochigi", ja: "栃木県", kana: "とちぎけん", suf: "ken", region: "Kantō",
   cap: "Utsunomiya", capJa: "宇都宮市", capKana: "うつのみや", ll: [36.57, 139.88],
-  pop: 1864833, pop20: 1933146, area: 6408.09, u15: 10.8, o65: 30.5,
+  pop: 1863329, pop20: 1933146, area: 6408.09, u15: 10.5, mid: 58.7, o65: 30.8,
   tag: "Nikkō's dazzling shrines, gyōza and strawberries.",
   climate: "Inland climate with hot summers and frequent thunderstorms (Utsunomiya is called a 'thunder town') and cold, dry winters. Nikkō and Nasu are cool highlands.",
   season: "October–November for Nikkō's autumn leaves; late April–May for Ashikaga's wisteria.",
@@ -280,7 +280,7 @@ const PREFS = [
 {
   id: "10", en: "Gunma", ja: "群馬県", kana: "ぐんまけん", suf: "ken", region: "Kantō",
   cap: "Maebashi", capJa: "前橋市", capKana: "まえばし", ll: [36.39, 139.06],
-  pop: 1867582, pop20: 1939110, area: 6362.28, u15: 10.8, o65: 31.1,
+  pop: 1865934, pop20: 1939110, area: 6362.28, u15: 10.5, mid: 58.1, o65: 31.4,
   tag: "Hot-spring heaven and the historic heart of Japan's silk industry.",
   climate: "Very hot summers with thunderstorms — Isesaki set Japan's all-time record of 41.8 °C on 5 August 2025. Winters are dry with a cold northwesterly wind (karakkaze); the northern mountains get heavy snow.",
   season: "Year-round for onsen; winter for skiing at Minakami; late May–June for Oze's skunk cabbage.",
@@ -310,7 +310,7 @@ const PREFS = [
 {
   id: "11", en: "Saitama", ja: "埼玉県", kana: "さいたまけん", suf: "ken", region: "Kantō",
   cap: "Saitama", capJa: "さいたま市", capKana: "さいたま", ll: [35.86, 139.65],
-  pop: 7287169, pop20: 7344765, area: 3797.75, u15: 11.1, o65: 27.5,
+  pop: 7287325, pop20: 7344765, area: 3797.75, u15: 10.8, mid: 61.6, o65: 27.6,
   tag: "Tokyo's big northern neighbour — 'Little Edo' Kawagoe and the mountains of Chichibu.",
   climate: "Inland heat: Kumagaya reached 41.1 °C in 2018, then a national record. Winters are dry and sunny with cold winds.",
   season: "April–May for Chichibu's moss phlox; early December for the Chichibu Night Festival.",
@@ -340,7 +340,7 @@ const PREFS = [
 {
   id: "12", en: "Chiba", ja: "千葉県", kana: "ちばけん", suf: "ken", region: "Kantō",
   cap: "Chiba", capJa: "千葉市", capKana: "ちば", ll: [35.61, 140.12],
-  pop: 6258512, pop20: 6284480, area: 5157.57, u15: 11.0, o65: 28.1,
+  pop: 6257225, pop20: 6284480, area: 5157.57, u15: 10.7, mid: 61.2, o65: 28.2,
   tag: "The Bōsō Peninsula — Narita, Disney, peanuts and surf beaches.",
   climate: "Mild maritime climate; the southern Bōsō coast is warm enough for winter flower fields. Snow is rare.",
   season: "January–March for southern Bōsō's flowers; summer for Kujūkuri's beaches.",
@@ -369,7 +369,7 @@ const PREFS = [
 {
   id: "13", en: "Tōkyō", ja: "東京都", kana: "とうきょうと", suf: "to", region: "Kantō",
   cap: "Tōkyō (Shinjuku)", capJa: "東京（新宿区）", capKana: "とうきょう", ll: [35.69, 139.69],
-  pop: 14246219, pop20: 14047594, area: 2194.03, u15: 10.5, o65: 22.7,
+  pop: 14236627, pop20: 14047594, area: 2194.03, u15: 10.3, mid: 66.9, o65: 22.8,
   tag: "Japan's capital and one of the world's largest metropolises.",
   climate: "Humid subtropical: hot, humid summers with a June–July rainy season and typhoons in September; dry, sunny winters around 5 °C in January.",
   season: "Late March–early April for cherry blossoms; November for autumn leaves.",
@@ -399,7 +399,7 @@ const PREFS = [
 {
   id: "14", en: "Kanagawa", ja: "神奈川県", kana: "かながわけん", suf: "ken", region: "Kantō",
   cap: "Yokohama", capJa: "横浜市", capKana: "よこはま", ll: [35.45, 139.64],
-  pop: 9193657, pop20: 9237337, area: 2416.11, u15: 10.9, o65: 26.0,
+  pop: 9193922, pop20: 9237337, area: 2416.11, u15: 10.6, mid: 63.2, o65: 26.1,
   tag: "Port city Yokohama, samurai capital Kamakura and the hot springs of Hakone.",
   climate: "Mild Pacific climate with hot, humid summers. Hakone's mountains are cooler and often misty.",
   season: "June for Kamakura's hydrangeas; November for Hakone's autumn colours.",
@@ -429,7 +429,7 @@ const PREFS = [
 {
   id: "15", en: "Niigata", ja: "新潟県", kana: "にいがたけん", suf: "ken", region: "Chūbu",
   cap: "Niigata", capJa: "新潟市", capKana: "にいがた", ll: [37.90, 139.02],
-  pop: 2068476, pop20: 2201272, area: 12583.96, u15: 10.5, o65: 34.2,
+  pop: 2067144, pop20: 2201272, area: 12583.96, u15: 10.2, mid: 55.5, o65: 34.4,
   tag: "Snow Country — the best rice and the most sake breweries in Japan.",
   climate: "Sea of Japan climate with some of the world's heaviest snowfall in its mountains (the setting of Kawabata's novel 'Snow Country'); hot, humid summers.",
   season: "Winter for skiing at Yuzawa; autumn for new-harvest rice and sake.",
@@ -459,7 +459,7 @@ const PREFS = [
 {
   id: "16", en: "Toyama", ja: "富山県", kana: "とやまけん", suf: "ken", region: "Chūbu",
   cap: "Toyama", capJa: "富山市", capKana: "とやま", ll: [36.70, 137.21],
-  pop: 985675, pop20: 1034814, area: 4247.58, u15: 10.5, o65: 33.2,
+  pop: 982147, pop20: 1034814, area: 4247.58, u15: 10.3, mid: 56.3, o65: 33.3,
   tag: "Snow walls, sparkling seafood and the Northern Alps rising behind the bay.",
   climate: "Heavy winter snow, especially in the mountains, where the Tateyama snow walls can top 15 m. Summers are hot and humid.",
   season: "April–June for the Yuki-no-Ōtani snow corridor; winter for yellowtail from Himi.",
@@ -489,7 +489,7 @@ const PREFS = [
 {
   id: "17", en: "Ishikawa", ja: "石川県", kana: "いしかわけん", suf: "ken", region: "Chūbu",
   cap: "Kanazawa", capJa: "金沢市", capKana: "かなざわ", ll: [36.59, 136.63],
-  pop: 1088221, pop20: 1132526, area: 4190.94, u15: 11.3, o65: 30.7,
+  pop: 1086596, pop20: 1132526, area: 4190.94, u15: 11.1, mid: 58.1, o65: 30.8,
   tag: "Kanazawa — gardens, geisha districts and gold leaf — plus the Noto Peninsula.",
   climate: "Frequent rain and snow; locals joke that in Kanazawa you might forget your lunch, but never your umbrella. Summers are humid.",
   season: "Winter for crab and snow-draped Kenrokuen; spring for blossoms.",
@@ -519,7 +519,7 @@ const PREFS = [
 {
   id: "18", en: "Fukui", ja: "福井県", kana: "ふくいけん", suf: "ken", region: "Chūbu",
   cap: "Fukui", capJa: "福井市", capKana: "ふくい", ll: [36.06, 136.22],
-  pop: 729386, pop20: 766863, area: 4190.52, u15: 11.7, o65: 31.8,
+  pop: 728588, pop20: 766863, area: 4190.52, u15: 11.5, mid: 56.6, o65: 31.9,
   tag: "Dinosaurs, Zen and Echizen crab.",
   climate: "Snowy winters on the Sea of Japan with occasional record snowfalls; hot, humid summers.",
   season: "November–March for Echizen crab; summer for the Dinosaur Museum and beaches.",
@@ -549,7 +549,7 @@ const PREFS = [
 {
   id: "19", en: "Yamanashi", ja: "山梨県", kana: "やまなしけん", suf: "ken", region: "Chūbu",
   cap: "Kōfu", capJa: "甲府市", capKana: "こうふ", ll: [35.66, 138.57],
-  pop: 779912, pop20: 809974, area: 4465.27, u15: 10.8, o65: 32.0,
+  pop: 779276, pop20: 809974, area: 4465.27, u15: 10.4, mid: 57.1, o65: 32.4,
   tag: "Mt. Fuji's northern side — lakes, vineyards and orchards.",
   climate: "Inland basin with hot summers, cold dry winters, low rainfall and lots of sunshine — ideal for fruit.",
   season: "April for blossoms and Fuji views; July–September for peaches and grapes.",
@@ -579,7 +579,7 @@ const PREFS = [
 {
   id: "20", en: "Nagano", ja: "長野県", kana: "ながのけん", suf: "ken", region: "Chūbu",
   cap: "Nagano", capJa: "長野市", capKana: "ながの", ll: [36.65, 138.18],
-  pop: 1954950, pop20: 2048011, area: 13561.56, u15: 11.2, o65: 32.9,
+  pop: 1953866, pop20: 2048011, area: 13561.56, u15: 10.8, mid: 55.9, o65: 33.3,
   tag: "The roof of Japan — Alps, snow monkeys and soba.",
   climate: "Highland climate: cold winters, cool and fairly dry summers, and big swings between day and night. The Japanese Alps run through the prefecture.",
   season: "Winter for skiing and snow monkeys; summer for hiking in Kamikōchi.",
@@ -609,7 +609,7 @@ const PREFS = [
 {
   id: "21", en: "Gifu", ja: "岐阜県", kana: "ぎふけん", suf: "ken", region: "Chūbu",
   cap: "Gifu", capJa: "岐阜市", capKana: "ぎふ", ll: [35.42, 136.76],
-  pop: 1891489, pop20: 1978742, area: 10621.29, u15: 11.4, o65: 31.4,
+  pop: 1889576, pop20: 1978742, area: 10621.29, u15: 11, mid: 57.2, o65: 31.7,
   tag: "Thatched villages, old Takayama and the battlefield of Sekigahara.",
   climate: "The southern Mino plain is one of Japan's hottest areas (Tajimi hit 40.9 °C in 2007); the northern Hida mountains are cold and snowy.",
   season: "Winter for snowy Shirakawa-gō; April and October for the Takayama Festival.",
@@ -639,7 +639,7 @@ const PREFS = [
 {
   id: "22", en: "Shizuoka", ja: "静岡県", kana: "しずおかけん", suf: "ken", region: "Chūbu",
   cap: "Shizuoka", capJa: "静岡市", capKana: "しずおか", ll: [34.98, 138.38],
-  pop: 3468845, pop20: 3633202, area: 7777.35, u15: 11.1, o65: 31.2,
+  pop: 3465667, pop20: 3633202, area: 7777.35, u15: 10.7, mid: 57.6, o65: 31.6,
   tag: "Green tea, wasabi and Mt. Fuji's southern face.",
   climate: "Mild and sunny Pacific climate; snow is very rare on the coast and the Izu Peninsula stays warm in winter.",
   season: "Clear winter days for Fuji views; spring for new-season tea; February for Kawazu's early cherry blossoms.",
@@ -669,7 +669,7 @@ const PREFS = [
 {
   id: "23", en: "Aichi", ja: "愛知県", kana: "あいちけん", suf: "ken", region: "Chūbu",
   cap: "Nagoya", capJa: "名古屋市", capKana: "なごや", ll: [35.18, 136.91],
-  pop: 7449403, pop20: 7542415, area: 5173.07, u15: 12.2, o65: 25.8,
+  pop: 7448043, pop20: 7542415, area: 5173.07, u15: 11.8, mid: 62.4, o65: 25.8,
   tag: "Home of Toyota, Nagoya Castle and the three unifiers of Japan.",
   climate: "Hot, humid summers and cold, dry winters with the Ibuki-oroshi wind blowing off the mountains.",
   season: "Spring and autumn; summer is very hot.",
@@ -699,7 +699,7 @@ const PREFS = [
 {
   id: "24", en: "Mie", ja: "三重県", kana: "みえけん", suf: "ken", region: "Kansai",
   cap: "Tsu", capJa: "津市", capKana: "つ", ll: [34.73, 136.51],
-  pop: 1694896, pop20: 1770254, area: 5774.49, u15: 11.2, o65: 30.9,
+  pop: 1693225, pop20: 1770254, area: 5774.49, u15: 10.9, mid: 58, o65: 31.1,
   tag: "Ise Jingū, ninja and pearls. (Sometimes grouped with Tōkai instead of Kansai.)",
   climate: "Mild; the southern coast around Owase is one of the rainiest places in Japan, with around 4,000 mm a year.",
   season: "Spring and autumn for Ise and the Kumano Kodō.",
@@ -729,7 +729,7 @@ const PREFS = [
 {
   id: "25", en: "Shiga", ja: "滋賀県", kana: "しがけん", suf: "ken", region: "Kansai",
   cap: "Ōtsu", capJa: "大津市", capKana: "おおつ", ll: [35.00, 135.87],
-  pop: 1392439, pop20: 1413610, area: 4017.38, u15: 12.7, o65: 27.3,
+  pop: 1392008, pop20: 1413610, area: 4017.38, u15: 12.5, mid: 60.1, o65: 27.4,
   tag: "Built around Lake Biwa, Japan's largest lake.",
   climate: "Moderate; the north gets heavy snow, while the lake softens temperatures around its shore.",
   season: "April for cherry blossoms around the lake; autumn for temples.",
@@ -758,7 +758,7 @@ const PREFS = [
 {
   id: "26", en: "Kyōto", ja: "京都府", kana: "きょうとふ", suf: "fu", region: "Kansai",
   cap: "Kyōto", capJa: "京都市", capKana: "きょうと", ll: [35.02, 135.76],
-  pop: 2502747, pop20: 2578087, area: 4612.20, u15: 10.6, o65: 29.8,
+  pop: 2500173, pop20: 2578087, area: 4612.20, u15: 10.2, mid: 59.9, o65: 29.9,
   tag: "Japan's imperial capital for over 1,000 years.",
   climate: "A basin climate: very muggy, hot summers and chilly winters that seem to rise from the ground ('soko-bie').",
   season: "Late March–early April for blossoms; mid-November for autumn leaves; July for the Gion Festival.",
@@ -788,7 +788,7 @@ const PREFS = [
 {
   id: "27", en: "Ōsaka", ja: "大阪府", kana: "おおさかふ", suf: "fu", region: "Kansai",
   cap: "Ōsaka", capJa: "大阪市", capKana: "おおさか", ll: [34.69, 135.50],
-  pop: 8764578, pop20: 8837685, area: 1905.32, u15: 11.1, o65: 27.6,
+  pop: 8759312, pop20: 8837685, area: 1905.32, u15: 10.7, mid: 61.9, o65: 27.4,
   tag: "'The nation's kitchen' — food, comedy and merchant spirit.",
   climate: "Hot, humid summers made hotter by the city, and mild winters.",
   season: "Spring and autumn; summer for the Tenjin Matsuri (24–25 July).",
@@ -818,7 +818,7 @@ const PREFS = [
 {
   id: "28", en: "Hyōgo", ja: "兵庫県", kana: "ひょうごけん", suf: "ken", region: "Kansai",
   cap: "Kōbe", capJa: "神戸市", capKana: "こうべ", ll: [34.69, 135.18],
-  pop: 5323825, pop20: 5465002, area: 8401.02, u15: 11.5, o65: 30.2,
+  pop: 5317792, pop20: 5465002, area: 8401.02, u15: 11.2, mid: 58.5, o65: 30.3,
   tag: "Stretches from the Sea of Japan to the Inland Sea — Himeji Castle, Kobe and onsen.",
   climate: "Two faces: a snowy Sea of Japan coast in the north and a mild, dry Inland Sea coast in the south.",
   season: "Early April for Himeji's blossoms; winter for crab and onsen at Kinosaki.",
@@ -848,7 +848,7 @@ const PREFS = [
 {
   id: "29", en: "Nara", ja: "奈良県", kana: "ならけん", suf: "ken", region: "Kansai",
   cap: "Nara", capJa: "奈良市", capKana: "なら", ll: [34.69, 135.83],
-  pop: 1269180, pop20: 1324473, area: 3690.94, u15: 11.0, o65: 32.9,
+  pop: 1268181, pop20: 1324473, area: 3690.94, u15: 10.8, mid: 56, o65: 33.2,
   tag: "The cradle of Japan — ancient temples and bowing deer.",
   climate: "Inland basin: hot summers and cold winters. The southern mountains are some of the wettest in Japan.",
   season: "April for Yoshino's cherry blossoms; autumn for Nara Park.",
@@ -878,7 +878,7 @@ const PREFS = [
 {
   id: "30", en: "Wakayama", ja: "和歌山県", kana: "わかやまけん", suf: "ken", region: "Kansai",
   cap: "Wakayama", capJa: "和歌山市", capKana: "わかやま", ll: [34.23, 135.17],
-  pop: 864262, pop20: 922584, area: 4724.65, u15: 10.9, o65: 34.5,
+  pop: 863757, pop20: 922584, area: 4724.65, u15: 10.6, mid: 54.6, o65: 34.9,
   tag: "Sacred mountains, pilgrimage trails, mikan and ume.",
   climate: "Warm thanks to the Kuroshio current; very rainy in the south, with typhoons in late summer.",
   season: "Spring and autumn for walking the Kumano Kodō.",
@@ -908,7 +908,7 @@ const PREFS = [
 {
   id: "31", en: "Tottori", ja: "鳥取県", kana: "とっとりけん", suf: "ken", region: "Chūgoku",
   cap: "Tottori", capJa: "鳥取市", capKana: "とっとり", ll: [35.50, 134.24],
-  pop: 523732, pop20: 553407, area: 3507.14, u15: 11.8, o65: 33.7,
+  pop: 523073, pop20: 553407, area: 3507.14, u15: 11.4, mid: 54.3, o65: 34.3,
   tag: "Japan's least populous prefecture — sand dunes, crab and yōkai.",
   climate: "Sea of Japan climate with snowy winters and humid summers.",
   season: "November–March for crab; spring and autumn for the dunes.",
@@ -937,7 +937,7 @@ const PREFS = [
 {
   id: "32", en: "Shimane", ja: "島根県", kana: "しまねけん", suf: "ken", region: "Chūgoku",
   cap: "Matsue", capJa: "松江市", capKana: "まつえ", ll: [35.47, 133.05],
-  pop: 629460, pop20: 671126, area: 6707.89, u15: 11.7, o65: 35.2,
+  pop: 628887, pop20: 671126, area: 6707.89, u15: 11.4, mid: 53.1, o65: 35.4,
   tag: "Izumo, land of the gods and myths.",
   climate: "Sea of Japan climate with moderate snow and humid summers; the Oki Islands lie offshore.",
   season: "October ('Kamiarizuki') when Japan's gods are said to gather at Izumo; summer sunsets over Lake Shinji.",
@@ -967,7 +967,7 @@ const PREFS = [
 {
   id: "33", en: "Okayama", ja: "岡山県", kana: "おかやまけん", suf: "ken", region: "Chūgoku",
   cap: "Okayama", capJa: "岡山市", capKana: "おかやま", ll: [34.66, 133.93],
-  pop: 1808664, pop20: 1888432, area: 7114.33, u15: 11.7, o65: 31.2,
+  pop: 1807160, pop20: 1888432, area: 7114.33, u15: 11.4, mid: 57.2, o65: 31.3,
   tag: "'The Land of Sunshine' — peaches, Momotarō and denim.",
   climate: "Mild Inland Sea climate with very few rainy days, earning the nickname 'Hare no Kuni' (land of clear skies).",
   season: "Summer for white peaches and grapes; spring for Kōrakuen.",
@@ -997,7 +997,7 @@ const PREFS = [
 {
   id: "34", en: "Hiroshima", ja: "広島県", kana: "ひろしまけん", suf: "ken", region: "Chūgoku",
   cap: "Hiroshima", capJa: "広島市", capKana: "ひろしま", ll: [34.40, 132.46],
-  pop: 2683399, pop20: 2799702, area: 8479.65, u15: 11.8, o65: 30.4,
+  pop: 2682786, pop20: 2799702, area: 8479.65, u15: 11.5, mid: 58, o65: 30.5,
   tag: "City of peace, the floating torii and Inland Sea islands.",
   climate: "Mild Inland Sea climate; the northern mountains get snow.",
   season: "Spring and autumn; 6 August for the Peace Memorial Ceremony.",
@@ -1027,7 +1027,7 @@ const PREFS = [
 {
   id: "35", en: "Yamaguchi", ja: "山口県", kana: "やまぐちけん", suf: "ken", region: "Chūgoku",
   cap: "Yamaguchi", capJa: "山口市", capKana: "やまぐち", ll: [34.19, 131.47],
-  pop: 1264006, pop20: 1342059, area: 6112.54, u15: 10.8, o65: 35.5,
+  pop: 1262770, pop20: 1342059, area: 6112.54, u15: 10.6, mid: 53.8, o65: 35.7,
   tag: "Chōshū — cradle of the Meiji Restoration, fugu and karst.",
   climate: "Mild, with the Sea of Japan coast on one side and the Inland Sea on the other.",
   season: "Spring for Kintai-kyō's blossoms; winter for fugu.",
@@ -1057,7 +1057,7 @@ const PREFS = [
 {
   id: "36", en: "Tokushima", ja: "徳島県", kana: "とくしまけん", suf: "ken", region: "Shikoku",
   cap: "Tokushima", capJa: "徳島市", capKana: "とくしま", ll: [34.07, 134.56],
-  pop: 675489, pop20: 719559, area: 4146.75, u15: 10.4, o65: 35.7,
+  pop: 674790, pop20: 719559, area: 4146.75, u15: 10.2, mid: 54, o65: 35.8,
   tag: "Awa Odori dancing, whirlpools and indigo.",
   climate: "Warm and humid; the southern mountains are very rainy and typhoons are common.",
   season: "12–15 August for the Awa Odori; spring and autumn for Iya Valley.",
@@ -1087,7 +1087,7 @@ const PREFS = [
 {
   id: "37", en: "Kagawa", ja: "香川県", kana: "かがわけん", suf: "ken", region: "Shikoku",
   cap: "Takamatsu", capJa: "高松市", capKana: "たかまつ", ll: [34.34, 134.04],
-  pop: 907725, pop20: 950244, area: 1876.78, u15: 11.4, o65: 32.8,
+  pop: 906828, pop20: 950244, area: 1876.78, u15: 11.1, mid: 56.2, o65: 32.8,
   tag: "Japan's smallest prefecture — the 'Udon Prefecture' and art islands.",
   climate: "Dry, sunny Inland Sea climate. Rain is so scarce that farmers dug about 14,000 reservoirs over the centuries.",
   season: "Spring and autumn; Setouchi Triennale years for art islands.",
@@ -1117,7 +1117,7 @@ const PREFS = [
 {
   id: "38", en: "Ehime", ja: "愛媛県", kana: "えひめけん", suf: "ken", region: "Shikoku",
   cap: "Matsuyama", capJa: "松山市", capKana: "まつやま", ll: [33.84, 132.77],
-  pop: 1260088, pop20: 1334841, area: 5676.19, u15: 10.8, o65: 34.5,
+  pop: 1259907, pop20: 1334841, area: 5676.19, u15: 10.5, mid: 54.7, o65: 34.8,
   tag: "Citrus groves, Dōgo Onsen and 'Botchan'.",
   climate: "Mild Inland Sea climate; the south is rainier.",
   season: "Winter for citrus; spring and autumn for cycling the Shimanami Kaidō.",
@@ -1146,7 +1146,7 @@ const PREFS = [
 {
   id: "39", en: "Kōchi", ja: "高知県", kana: "こうちけん", suf: "ken", region: "Shikoku",
   cap: "Kōchi", capJa: "高知市", capKana: "こうち", ll: [33.56, 133.53],
-  pop: 643437, pop20: 691527, area: 7103.63, u15: 10.3, o65: 36.6,
+  pop: 642836, pop20: 691527, area: 7103.63, u15: 9.9, mid: 53.2, o65: 36.9,
   tag: "Wild Tosa — bonito, Sakamoto Ryōma and clear rivers.",
   climate: "Warm and very rainy, often hit by typhoons. About 84% of the land is forest, the highest share in Japan.",
   season: "August for the Yosakoi festival; any time for the Sunday market.",
@@ -1175,7 +1175,7 @@ const PREFS = [
 {
   id: "40", en: "Fukuoka", ja: "福岡県", kana: "ふくおかけん", suf: "ken", region: "Kyūshū & Okinawa",
   cap: "Fukuoka", capJa: "福岡市", capKana: "ふくおか", ll: [33.61, 130.42],
-  pop: 5081879, pop20: 5135214, area: 4986.51, u15: 12.4, o65: 28.6,
+  pop: 5077785, pop20: 5135214, area: 4986.51, u15: 12.1, mid: 59.4, o65: 28.5,
   tag: "Japan's gateway to Asia — ramen stalls and Dazaifu.",
   climate: "Mild, with hot, humid summers and a rainy season in June–July.",
   season: "July for the Hakata Gion Yamakasa; spring and autumn.",
@@ -1205,7 +1205,7 @@ const PREFS = [
 {
   id: "41", en: "Saga", ja: "佐賀県", kana: "さがけん", suf: "ken", region: "Kyūshū & Okinawa",
   cap: "Saga", capJa: "佐賀市", capKana: "さが", ll: [33.25, 130.30],
-  pop: 781214, pop20: 811442, area: 2440.69, u15: 12.7, o65: 32.0,
+  pop: 780675, pop20: 811442, area: 2440.69, u15: 12.5, mid: 55.3, o65: 32.2,
   tag: "Porcelain towns, Yayoi ruins and balloons.",
   climate: "Mild, with hot summers. The Ariake Sea has tides of up to 6 m.",
   season: "Late October–early November for the International Balloon Fiesta.",
@@ -1234,7 +1234,7 @@ const PREFS = [
 {
   id: "42", en: "Nagasaki", ja: "長崎県", kana: "ながさきけん", suf: "ken", region: "Kyūshū & Okinawa",
   cap: "Nagasaki", capJa: "長崎市", capKana: "ながさき", ll: [32.74, 129.87],
-  pop: 1232190, pop20: 1312317, area: 4130.98, u15: 11.9, o65: 34.7,
+  pop: 1232040, pop20: 1312317, area: 4130.98, u15: 11.5, mid: 53.3, o65: 35.1,
   tag: "Japan's window to the world — and the prefecture with the most islands.",
   climate: "Mild and rainy. With about 1,479 islands, Nagasaki has more islands than any other prefecture.",
   season: "Winter for the Lantern Festival; spring and autumn.",
@@ -1264,7 +1264,7 @@ const PREFS = [
 {
   id: "43", en: "Kumamoto", ja: "熊本県", kana: "くまもとけん", suf: "ken", region: "Kyūshū & Okinawa",
   cap: "Kumamoto", capJa: "熊本市", capKana: "くまもと", ll: [32.79, 130.74],
-  pop: 1678090, pop20: 1738301, area: 7409.46, u15: 12.6, o65: 32.6,
+  pop: 1677302, pop20: 1738301, area: 7409.46, u15: 12.3, mid: 55, o65: 32.7,
   tag: "Mt. Aso's giant caldera, a great castle and Kumamon.",
   climate: "Hot, humid summers in the Kumamoto basin; the Aso highlands are cool and can be snowy.",
   season: "Spring and autumn for Aso.",
@@ -1294,7 +1294,7 @@ const PREFS = [
 {
   id: "44", en: "Ōita", ja: "大分県", kana: "おおいたけん", suf: "ken", region: "Kyūshū & Okinawa",
   cap: "Ōita", capJa: "大分市", capKana: "おおいた", ll: [33.24, 131.61],
-  pop: 1076875, pop20: 1123852, area: 6340.76, u15: 11.4, o65: 34.4,
+  pop: 1076353, pop20: 1123852, area: 6340.76, u15: 11, mid: 54.5, o65: 34.5,
   tag: "Japan's 'Onsen Prefecture' — Beppu and Yufuin.",
   climate: "Mild Inland Sea climate.",
   season: "Winter for steaming onsen towns; spring and autumn for Kunisaki.",
@@ -1324,7 +1324,7 @@ const PREFS = [
 {
   id: "45", en: "Miyazaki", ja: "宮崎県", kana: "みやざきけん", suf: "ken", region: "Kyūshū & Okinawa",
   cap: "Miyazaki", capJa: "宮崎市", capKana: "みやざき", ll: [31.91, 131.42],
-  pop: 1018904, pop20: 1069576, area: 7735.22, u15: 12.5, o65: 33.9,
+  pop: 1017628, pop20: 1069576, area: 7735.22, u15: 12.2, mid: 53.5, o65: 34.3,
   tag: "Sunny Hyūga — land of myths, mangoes and chicken nanban.",
   climate: "Warm and sunny with lots of sunshine hours; summers bring heavy rain and typhoons.",
   season: "Spring and autumn; November–February for night kagura in Takachiho.",
@@ -1354,7 +1354,7 @@ const PREFS = [
 {
   id: "46", en: "Kagoshima", ja: "鹿児島県", kana: "かごしまけん", suf: "ken", region: "Kyūshū & Okinawa",
   cap: "Kagoshima", capJa: "鹿児島市", capKana: "かごしま", ll: [31.56, 130.56],
-  pop: 1512969, pop20: 1588256, area: 9187.06, u15: 12.5, o65: 34.2,
+  pop: 1511783, pop20: 1588256, area: 9187.06, u15: 12.1, mid: 53.4, o65: 34.5,
   tag: "Satsuma — volcanoes, samurai and subtropical islands.",
   climate: "Warm; Sakurajima sometimes showers the city with ash. The Amami Islands are subtropical.",
   season: "Spring and autumn; Yakushima in May or October.",
@@ -1384,7 +1384,7 @@ const PREFS = [
 {
   id: "47", en: "Okinawa", ja: "沖縄県", kana: "おきなわけん", suf: "ken", region: "Kyūshū & Okinawa",
   cap: "Naha", capJa: "那覇市", capKana: "なは", ll: [26.21, 127.68],
-  pop: 1468220, pop20: 1467480, area: 2282.59, u15: 15.8, o65: 24.2,
+  pop: 1466548, pop20: 1467480, area: 2282.59, u15: 15.3, mid: 60.2, o65: 24.5,
   tag: "The former Ryūkyū Kingdom — coral seas and a culture of its own.",
   climate: "Subtropical — warm all year (about 17 °C in Naha in January). The rainy season comes in May–June and typhoons from July to October.",
   season: "March–June and October–November.",

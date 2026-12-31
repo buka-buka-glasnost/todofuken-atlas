@@ -669,7 +669,7 @@ const I18N = {
     popSmall: (r, chg) => `${rank(r)} · ${chg} since 2020`, share: 'Share of Japan', ofPeople: n => `of ${n} people`,
     ages: 'Age structure', agesAria: (a, b, c) => `Under 15: ${a}%, 15 to 64: ${b}%, 65 and over: ${c}%`, natTitle: 'National share aged 65+',
     u15: 'Under 15', mid: '15–64', o65: '65+', marker: n => `Marker: Japan's 65+ share, ${n}%`, topics: 'Topics',
-    sources: 'Population: 2025 Census preliminary counts (Statistics Bureau of Japan, May 2026). Ages: population estimates for 1 Oct 2024. Area: GSI. Boundaries: GSI Global Map Japan.',
+    sources: 'Population and ages: 2025 Census, final results (Statistics Bureau of Japan, September 2026). Area: GSI. Boundaries: GSI Global Map Japan.',
     flagSource: link => ` Flag: ${link}.`, disclaimer: 'This atlas is not affiliated with or endorsed by any prefecture.',
     qtypes: { find: ['Find it', 'We name a prefecture; you find it on the map.'], name: ['Name it', 'A prefecture lights up. Pick or type its name.'], all: ['Name them all', 'Type every prefecture you can remember. The clock shows how long you take.'] },
     allJapan: 'All Japan',
@@ -759,7 +759,7 @@ const I18N = {
     popSmall: (r, chg) => `${rank(r)} · 2020年比 ${chg}`, share: '全国に占める割合', ofPeople: n => `総人口${n}人のうち`,
     ages: '年齢構成', agesAria: (a, b, c) => `15歳未満 ${a}%、15〜64歳 ${b}%、65歳以上 ${c}%`, natTitle: '全国の65歳以上の割合',
     u15: '15歳未満', mid: '15〜64歳', o65: '65歳以上', marker: n => `目印：全国の65歳以上の割合 ${n}%`, topics: 'トピック',
-    sources: '人口：2025年国勢調査 速報値（総務省統計局、2026年5月）。年齢：2024年10月1日現在の人口推計。面積：国土地理院。境界：国土地理院 地球地図日本。',
+    sources: '人口・年齢：2025年国勢調査 確定値（総務省統計局、2026年9月）。面積：国土地理院。境界：国土地理院 地球地図日本。',
     flagSource: link => `旗：${link}。`, disclaimer: 'このアトラスは、いずれの都道府県とも提携しておらず、承認も受けていません。',
     qtypes: { find: ['地図で探す', '都道府県名が出ます。地図上で見つけてください。'], name: ['名前を当てる', '都道府県が光ります。名前を選ぶか入力してください。'], all: ['全部答える', '思い出せる都道府県をすべて入力します。かかった時間を計ります。'] },
     allJapan: '全国',
@@ -835,7 +835,7 @@ const SUFFIX = {
   to: { ja: '都', en: 'Metropolis', kana: 'と', roma: 'to' },
   'dō': { ja: '道', en: 'Circuit (territory)', kana: 'どう', roma: 'do' }
 };
-const NATIONAL = { u15: 11.2, o65: 29.3 }; // Japan, 1 Oct 2024
+const NATIONAL = { u15: 10.9, o65: 29.4 }; // Japan, 2025 Census
 const byId = {};
 PREFS.forEach(p => {
   byId[p.id] = p;
@@ -1890,7 +1890,7 @@ function renderExplore(inkFrom) {
   const restore = rememberFocus();
   const p = byId[sel];
   const suf = SUFFIX[p.suf];
-  const mid = (100 - p.u15 - p.o65).toFixed(1);
+  const [young, mid, old] = [p.u15, p.mid, p.o65].map(v => v.toFixed(1));
   const chg = p.change;
   panel.innerHTML = `<div class="panel-inner">
     <div class="drawer-bar"><button type="button" class="btn ghost small" id="drawer-close">${t('close')}</button></div>
@@ -1913,11 +1913,11 @@ function renderExplore(inkFrom) {
     </dl>
     <div class="ages">
       <h2>${t('ages')}</h2>
-      <div class="agebar" role="img" aria-label="${t('agesAria', p.u15, mid, p.o65)}">
-        <i class="a1" style="width:${p.u15}%"></i><i class="a2" style="width:${mid}%"></i><i class="a3" style="width:${p.o65}%"></i>
+      <div class="agebar" role="img" aria-label="${t('agesAria', young, mid, old)}">
+        <i class="a1" style="width:${p.u15}%"></i><i class="a2" style="width:${100 - p.u15 - p.o65}%"></i><i class="a3" style="width:${p.o65}%"></i>
         <span class="nat" style="left:${100 - NATIONAL.o65}%" title="${t('natTitle')}"></span>
       </div>
-      <div class="agekey"><span>${t('u15')} <b>${p.u15}%</b></span><span>${t('mid')} <b>${mid}%</b></span><span>${t('o65')} <b>${p.o65}%</b></span><span>${t('marker', NATIONAL.o65)}</span></div>
+      <div class="agekey"><span>${t('u15')} <b>${young}%</b></span><span>${t('mid')} <b>${mid}%</b></span><span>${t('o65')} <b>${old}%</b></span><span>${t('marker', NATIONAL.o65)}</span></div>
     </div>
     <div class="tabbar">
       <div class="tabs" role="tablist" aria-label="${t('topics')}">${TABS.map(([k]) => `<button type="button" role="tab" id="tab-${k}" data-tab="${k}" aria-controls="tabpanel" aria-selected="${tab === k}" tabindex="${tab === k ? 0 : -1}">${t('tabs')[k]}</button>`).join('')}<span class="tab-ink" aria-hidden="true"></span></div>

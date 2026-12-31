@@ -33,7 +33,7 @@ A bilingual atlas built for learners of Japanese: every prefecture is shown with
 
 ## Evidence on Hand
 
-- Content for all 47 prefectures in `src/prefectures.js` (tagline, capital, population 2025 census preliminary and 2020, area, age shares, climate, season, history, sights, food, omiyage).
+- Content for all 47 prefectures in `src/prefectures.js` (tagline, capital, population 2025 census (final) and 2020, area, age shares, climate, season, history, sights, food, omiyage).
 - Places in `src/places.json`: locations, Japanese names, Wikipedia links and summaries for the 47 capitals and 282 sights (Wikidata and Wikipedia), with capital populations.
 - The 47 prefectural flags in `src/flags/` (Wikimedia Commons; Kagawa and Hiroshima redrawn from the prefectures' specifications).
 - Data sources listed in `README.md` (Statistics Bureau of Japan, GSI, JMA, Wikidata, Wikipedia, Wikimedia Commons).
