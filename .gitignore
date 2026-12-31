@@ -153,5 +153,5 @@ vite.config.ts.timestamp-*
 
 # Locally installed agent skills (npx skills): kept out of the repo
 .agents/
-.claude/skills/
+.claude/
 skills-lock.json

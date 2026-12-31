@@ -1,5 +1,9 @@
 # Todōfuken Atlas
 
+**[Open the atlas](https://buka-buka-glasnost.github.io/todofuken-atlas/)**
+
+[![A map of Japan with its 47 prefectures coloured by region](docs/preview.png)](https://buka-buka-glasnost.github.io/todofuken-atlas/)
+
 A single-page web app for learning Japan's 47 prefectures (都道府県).
 
 - **Explore** – click any prefecture for its capital, population, area, density, age structure, climate, history, landmarks, local food and omiyage. The chosen prefecture is drawn in its own prefectural flag. Region chips zoom to a region and fade the rest (choosing a prefecture or place outside it lets the region go); the Names toggle shows romaji or kanji labels.
@@ -9,6 +13,7 @@ A single-page web app for learning Japan's 47 prefectures (都道府県).
   - *Find it*: a prefecture (or a capital) is named, click the prefecture on the map (3 tries).
   - *Name it*: a prefecture is highlighted, pick from 4 or type its name (or its capital).
   - *Name them all*: type every prefecture (or capital) you can against the clock.
+
   Answers accept romaji with or without long vowels (Kyoto / Kyōto / Kyouto, and passport-style Kyohto or Ohsaka), with or without -ken/-fu, kanji (京都府 / 京都) and kana; capitals likewise, with or without -shi or "city" (Kōfu, Kofu-shi, 甲府市, 甲府, こうふ). For capitals, *Tricky ones only* narrows every game to the 17 capitals not named like their prefecture (Sapporo, Sendai, Matsuyama, Naha…). After a round you can practise just the ones you missed.
 
   *Practice weak spots* remembers misses across rounds: any prefecture or capital you miss, or find only after a wrong click, joins a list kept in this browser (localStorage `todofuken.weak.pref` and `todofuken.weak.cap`), and leaves it after two first-try answers in a row, in any game. The button under Start asks only those, in the chosen game and region, and the setup map hatches them. In Name them all, giving up adds the unnamed ones only if you had named at least half. Practice rounds never count for best scores.
@@ -48,17 +53,18 @@ src/flags/            the 47 prefectural flags (NN.svg) and their credits (credi
 src/places.json       each capital and landmark: lat/lon, Japanese name, Wikipedia article and summary
 tools/build-map.mjs   turns boundary data into src/shapes.json
 tools/build-app.mjs   inlines everything into the template -> dist/ and docs/
-tools/build-preview.mjs  draws docs/preview.png, the picture shown when the link is shared
+tools/build-preview.mjs  draws docs/preview.png (the picture shown when the link is shared) and docs/icon.png
 dist/                 the built, self-contained page
 docs/index.html       the same page with a fuller <head>, served by GitHub Pages
 docs/preview.png      the link preview, 1200x630
+docs/icon.png         the icon when the page is added to a phone's home screen, 180x180
 ```
 
 ## Building
 
 ```bash
 node tools/build-app.mjs           # rebuild dist/ and docs/index.html after editing src/
-node tools/build-preview.mjs       # redraw docs/preview.png (then open http://localhost:8420), only if the map or colours change
+node tools/build-preview.mjs       # redraw docs/preview.png and docs/icon.png (then open http://localhost:8420), only if the map or colours change
 ```
 
 The build inlines the prefecture data, the map, the flags (as data URIs) and the places, which it projects onto the map with the projection stored in `src/shapes.json`. It stops with an error if a flag file is missing or if `src/places.json` and `src/prefectures.js` disagree.

@@ -17,7 +17,7 @@ console.log('wrote dist/todofuken-atlas.html', (out.length / 1024).toFixed(0) + 
 // GitHub Pages serves docs/index.html: the same page with a fuller head (description, link preview, safe areas on phones)
 const SITE = 'https://buka-buka-glasnost.github.io/todofuken-atlas/';   // link previews need absolute addresses
 const ABOUT = "Learn Japan's 47 prefectures with map quizzes and a clickable explorer.";
-if (!fs.existsSync(path.join(root, 'docs/preview.png'))) throw new Error('docs/preview.png is missing: run node tools/build-preview.mjs');
+for (const f of ['preview.png', 'icon.png']) if (!fs.existsSync(path.join(root, 'docs', f))) throw new Error(`docs/${f} is missing: run node tools/build-preview.mjs`);
 const head = /^<!doctype html>\r?\n<html lang="en">\r?\n<meta charset="utf-8">\r?\n<meta name="viewport"[^\n]*\n/;
 if (!head.test(out)) throw new Error('src/app.html no longer starts with the expected doctype/charset/viewport lines');
 // the template's own head lines (title, theme colours, icon, fonts) belong in <head>: browsers ignore theme-color in <body>
@@ -30,6 +30,8 @@ const page = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="${ABOUT}">
 <link rel="canonical" href="${SITE}">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="Todōfuken">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Todōfuken Atlas">
 <meta property="og:title" content="Todōfuken Atlas · 都道府県">

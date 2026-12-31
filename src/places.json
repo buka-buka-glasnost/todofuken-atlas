@@ -1781,7 +1781,8 @@
     "lat": 33.4969,
     "lon": 133.5736,
     "ja": "桂浜",
-    "wiki": "Katsurahama"
+    "wiki": "Katsurahama (beach)",
+    "summary": "Katsurahama is a beach in Kōchi, Japan, located on Urado Bay and overlooking the Pacific Ocean. It is a local recreation spot known for its statue of Sakamoto Ryōma overlooking the beach."
    },
    {
     "name": "Shimanto River",
@@ -2612,7 +2613,7 @@
   "capital": {
    "lat": 38.2554,
    "lon": 140.3396,
-   "wiki": "Yamagata (city)",
+   "wiki": "Yamagata, Yamagata",
    "pop": 247234,
    "popYear": 2021,
    "note": "Basin city under the Zaō mountains, centre of Japan's cherry and imoni stew country.",

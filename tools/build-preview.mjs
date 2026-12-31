@@ -1,11 +1,12 @@
-// Draws docs/preview.png, the 1200x630 picture that chats and social sites show for a link to the atlas.
-// It needs a browser for the webfonts: run this, open http://localhost:8420, and the page draws the card and sends it back to be saved.
+// Draws docs/preview.png, the 1200x630 picture that chats and social sites show for a link to the atlas,
+// and docs/icon.png, the 180x180 seal shown when the page is added to a phone's home screen.
+// It needs a browser for the webfonts: run this, open http://localhost:8420, and the page draws them and sends them back to be saved.
 import fs from 'fs';
 import http from 'http';
 import path from 'path';
 import { fileURLToPath } from 'url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PORT = 8420, OUT = path.join(root, 'docs/preview.png');
+const PORT = 8420;
 const PREFS = new Function(fs.readFileSync(path.join(root, 'src/prefectures.js'), 'utf8') + '; return PREFS;')();
 const map = JSON.parse(fs.readFileSync(path.join(root, 'src/shapes.json'), 'utf8'));
 const app = fs.readFileSync(path.join(root, 'src/app.html'), 'utf8');
@@ -59,21 +60,26 @@ x.font = '800 54px ' + MINCHO; x.fillText(L2, X, 402);
 const o0 = x.measureText('Tod').width, o1 = x.measureText('Todo').width;   // Shippori Mincho has no ō: its macron is drawn
 x.fillRect(X + o0 + (o1 - o0) * .2, 402 - 37, (o1 - o0) * .6, 4);
 x.fillStyle = C.muted; x.font = '500 28px ' + GOTHIC; L3.forEach((l, i) => x.fillText(l, X, 468 + i * 42));
-const png = await new Promise(r => document.getElementById('c').toBlob(r, 'image/png'));
-document.getElementById('s').textContent = await (await fetch('/save', { method: 'POST', body: png })).text();
+// the icon: the seal filling the square, since phones round the corners themselves
+const ic = Object.assign(document.createElement('canvas'), { width: 180, height: 180 }), i = ic.getContext('2d');
+i.fillStyle = C.shu; i.fillRect(0, 0, 180, 180);
+i.fillStyle = '#fff'; i.font = '800 120px ' + MINCHO; i.textAlign = 'center'; i.textBaseline = 'middle'; i.fillText('都', 90, 93);
+const save = async (canvas, name) => (await fetch('/save/' + name, { method: 'POST', body: await new Promise(r => canvas.toBlob(r, 'image/png')) })).text();
+document.getElementById('s').textContent = [await save(document.getElementById('c'), 'preview.png'), await save(ic, 'icon.png')].join(', ');
 </script></html>`;
 
 http.createServer((req, res) => {
-  if (req.method === 'POST' && req.url === '/save') {
+  const name = ['preview.png', 'icon.png'].find(n => req.url === '/save/' + n);
+  if (req.method === 'POST' && name) {
     const parts = [];
     req.on('data', c => parts.push(c)).on('end', () => {
       const png = Buffer.concat(parts);
       if (png.readUInt32BE(0) !== 0x89504e47) { res.writeHead(400).end('not a PNG'); return; }
-      fs.writeFileSync(OUT, png);
-      console.log('wrote docs/preview.png', Math.round(png.length / 1024) + ' KB (Ctrl+C to stop)');
-      res.end('saved docs/preview.png');
+      fs.writeFileSync(path.join(root, 'docs', name), png);
+      console.log('wrote docs/' + name, Math.round(png.length / 1024) + ' KB (Ctrl+C to stop)');
+      res.end('saved docs/' + name);
     });
     return;
   }
   res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }).end(page);
-}).listen(PORT, '127.0.0.1', () => console.log(`open http://localhost:${PORT} to draw docs/preview.png`));
+}).listen(PORT, '127.0.0.1', () => console.log(`open http://localhost:${PORT} to draw docs/preview.png and docs/icon.png`));
